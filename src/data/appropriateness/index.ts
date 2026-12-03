@@ -163,13 +163,46 @@ function dedupeOptions(options: ImagingOption[]) {
   });
 }
 
+const appropriatenessOrder: Record<AppropriatenessCategory, number> = {
+  'Usually Appropriate': 0,
+  'May Be Appropriate': 1,
+  'May Be Appropriate (Disagreement)': 2,
+  'Usually Not Appropriate': 3,
+};
+
+const radiationOrder: Record<RadiationLevel, number> = {
+  O: 0,
+  '☢': 1,
+  '☢☢': 2,
+  '☢☢☢': 3,
+  '☢☢☢☢': 4,
+  '☢☢☢☢☢': 5,
+  Varies: 6,
+};
+
+function sortImagingOptions(options: ImagingOption[]): ImagingOption[] {
+  return [...options].sort((a, b) => {
+    const catDiff =
+      (appropriatenessOrder[a.appropriatenessCategory] ?? 99) -
+      (appropriatenessOrder[b.appropriatenessCategory] ?? 99);
+    if (catDiff !== 0) return catDiff;
+
+    const radDiff = (radiationOrder[a.radiationLevel] ?? 99) - (radiationOrder[b.radiationLevel] ?? 99);
+    if (radDiff !== 0) return radDiff;
+
+    return a.procedure.localeCompare(b.procedure);
+  });
+}
+
 function convertNormalizedTopic(topic: NormalizedAcrTopic): AppropriatenessTopic {
   const variants = (topic.scenarios ?? [])
     .map((scenario) => {
-      const imagingOptions = dedupeOptions(
-        (scenario.imagingOptions ?? [])
-          .map(normalizeOption)
-          .filter((option): option is ImagingOption => Boolean(option)),
+      const imagingOptions = sortImagingOptions(
+        dedupeOptions(
+          (scenario.imagingOptions ?? [])
+            .map(normalizeOption)
+            .filter((option): option is ImagingOption => Boolean(option)),
+        ),
       );
 
       const extractedQuestions = (scenario.questions ?? [])
@@ -197,11 +230,11 @@ function convertNormalizedTopic(topic: NormalizedAcrTopic): AppropriatenessTopic
     title: topic.topicTitle,
     year: topic.year || '',
     clinicalArea: topic.clinicalArea || 'General',
-    sourceLabel: 'ACR Appropriateness Criteria · Extracted table',
-    sourceUrl: '',
-    sourceNote: 'Extracted structured table summary. Validate against the original criteria and local protocol before clinical use.',
+    sourceLabel: 'ACR Appropriateness Criteria',
+    sourceUrl: `https://acsearch.acr.org/list?q=${encodeURIComponent(topic.topicTitle)}`,
+    sourceNote: 'Structured ACR Appropriateness Criteria table summary. Verify against the official ACR document and local protocol.',
     reviewStatus: 'extracted',
-    clinicalSummary: 'Appropriateness table extracted. Clinical summary pending.',
+    clinicalSummary: 'ACR Appropriateness Criteria reference table. Verify against official ACR criteria and local protocol.',
     reportingPearls: [],
     cautions: [
       'This is an educational summary, not an imaging-ordering rule.',

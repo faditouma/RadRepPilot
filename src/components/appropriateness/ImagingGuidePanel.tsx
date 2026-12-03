@@ -52,17 +52,19 @@ const radiationRank: Partial<Record<RadiationLevel, number>> = {
 
 const guideStarterSearches = [
   'Headache',
+  'Low back pain',
   'Abdominal pain',
   'RUQ pain',
+  'Right lower quadrant',
   'Renal colic',
   'Suspected PE',
   'Suspected DVT',
-  'Low back pain',
-  'Hematuria',
   'Chest pain',
   'Cough / dyspnea',
+  'Hematuria',
   'MSK trauma',
-  'Acute pancreatitis',
+  'Thyroid',
+  'Pelvic pain',
 ];
 
 function categoryClass(category: AppropriatenessCategory) {
@@ -139,7 +141,7 @@ function topicRadiationSummary(topic: AppropriatenessTopic) {
 function statusNoteForTopic(topic: AppropriatenessTopic) {
   if (topic.reviewStatus === 'manually_curated') return 'Curated clinical summary available.';
   if (topic.reviewStatus === 'reviewed') return 'Reviewed appropriateness table available.';
-  return 'Appropriateness table extracted. Clinical summary pending.';
+  return 'ACR Appropriateness Criteria reference table.';
 }
 
 function topicSearchText(topic: AppropriatenessTopic, language: InterfaceLanguage) {
@@ -569,13 +571,7 @@ export function ImagingGuidePanel({ onUseInRequisition }: ImagingGuidePanelProps
 
   const requisitionText = selectedVariantRequisitionSuggestions.length
     ? selectedVariantRequisitionSuggestions.join('\n\n')
-    : 'Requisition wording pending for this extracted table. Use the selected imaging option to generate a focused request.';
-
-  const extractedTopicCount = appropriatenessTopics.filter(
-    (topic) => topic.reviewStatus === 'extracted' || topic.reviewStatus === 'needs_validation'
-  ).length;
-
-  const curatedTopicCount = appropriatenessTopics.length - extractedTopicCount;
+    : 'Select "Use in requisition" above to pre-fill the Imaging Requisition Builder with this scenario and recommended examination.';
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
@@ -651,13 +647,8 @@ export function ImagingGuidePanel({ onUseInRequisition }: ImagingGuidePanelProps
           </div>
 
           <div className="guide-library-count" role="status">
-            <strong>{extractedTopicCount}</strong>
-            <span>{text('extracted ACR table topics available')}</span>
-            {curatedTopicCount ? (
-              <small>
-                {curatedTopicCount} {text(curatedTopicCount === 1 ? 'curated/validated summary topic' : 'curated/validated summary topics')}
-              </small>
-            ) : null}
+            <strong>{appropriatenessTopics.length}</strong>
+            <span>{text('ACR Appropriateness topics searchable')}</span>
           </div>
 
           <details className="guide-filter-disclosure">
