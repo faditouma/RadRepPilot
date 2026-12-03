@@ -1,5 +1,4 @@
-import { NavLink, useNavigate } from 'react-router-dom';
-import { useSupabaseSession } from '../auth/useSupabaseSession';
+import { NavLink } from 'react-router-dom';
 import { RadRepPilotLogo } from '../branding/RadRepPilotLogo';
 import { useI18n } from '../../i18n/I18nContext';
 import { LanguageToggle } from './LanguageToggle';
@@ -10,33 +9,17 @@ interface NavbarProps {
   variant?: NavbarVariant;
 }
 
-const publicLinks = [
+const navLinks = [
   { to: '/', label: 'Home' },
-  { to: '/workspace/requisitions', label: 'Workspace' },
-  { to: '/about', label: 'About' },
-  { to: '/disclaimer', label: 'Disclaimer' },
-  { to: '/feedback', label: 'Feedback' },
-];
-
-const appLinks = [
-  { to: '/', label: 'Home' },
-  { to: '/workspace/requisitions', label: 'Workspace' },
-  { to: '/dashboard', label: 'Dashboard' },
-  { to: '/reports', label: 'Reports' },
-  { to: '/reports/new', label: 'New Report' },
+  { to: '/workspace/imaging-guide', label: 'Imaging Guide' },
+  { to: '/workspace/reporting', label: 'Reporting' },
+  { to: '/workspace/requisitions', label: 'Requisitions' },
   { to: '/preferences', label: 'Preferences' },
+  { to: '/about', label: 'About' },
 ];
 
 export function Navbar({ variant = 'public' }: NavbarProps) {
-  const navigate = useNavigate();
-  const { session, signOut } = useSupabaseSession();
   const { text } = useI18n();
-  const links = session ? appLinks : publicLinks;
-
-  async function handleLogout() {
-    await signOut();
-    navigate('/login', { replace: true });
-  }
 
   return (
     <header className={`platform-navbar ${variant}`}>
@@ -44,13 +27,18 @@ export function Navbar({ variant = 'public' }: NavbarProps) {
         <RadRepPilotLogo variant="iconOnly" size={36} />
         <span>
           <strong>RadRepPilot</strong>
-          <small>{text('Radiology reporting education platform')}</small>
+          <small>{text('Radiology education & imaging guide')}</small>
         </span>
       </NavLink>
 
-      <nav className="platform-nav-links" aria-label={text(variant === 'app' ? 'App navigation' : 'Public navigation')}>
-        {links.map((link) => (
-          <NavLink className={({ isActive }) => (isActive ? 'active' : '')} end={link.to === '/'} key={link.to} to={link.to}>
+      <nav className="platform-nav-links" aria-label={text('Main navigation')}>
+        {navLinks.map((link) => (
+          <NavLink
+            className={({ isActive }) => (isActive ? 'active' : '')}
+            end={link.to === '/'}
+            key={link.to}
+            to={link.to}
+          >
             {text(link.label)}
           </NavLink>
         ))}
@@ -58,23 +46,6 @@ export function Navbar({ variant = 'public' }: NavbarProps) {
 
       <div className="platform-nav-actions">
         <LanguageToggle />
-        {session ? (
-          <>
-            <span className="session-pill">{session.user.email}</span>
-            <button className="ghost-link nav-button" onClick={handleLogout} type="button">
-              {text('Logout')}
-            </button>
-          </>
-        ) : (
-          <>
-            <NavLink className="ghost-link" to="/login">
-              {text('Login')}
-            </NavLink>
-            <NavLink className="button-link" to="/signup">
-              {text('Signup')}
-            </NavLink>
-          </>
-        )}
       </div>
     </header>
   );

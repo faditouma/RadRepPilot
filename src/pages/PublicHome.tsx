@@ -3,16 +3,22 @@ import { useI18n } from '../i18n/I18nContext';
 
 const featureCards = [
   {
-    title: 'Structured reporting practice',
-    text: 'Draft findings and impressions in a focused educational workspace.',
+    title: 'GP Imaging Guide (ACR Criteria)',
+    text: 'Compare imaging modalities by clinical scenario, review radiation levels, and hand off directly into a focused imaging requisition.',
+    to: '/workspace/imaging-guide',
+    cta: 'Open Imaging Guide',
   },
   {
-    title: 'Saved reports',
-    text: 'Create an account to keep a personal library of anonymized practice drafts.',
+    title: 'Resident Reporting Practice',
+    text: 'Practice structured reporting across 55 disease-focused workflows with conditional findings, completeness prompts, and editable impressions.',
+    to: '/workspace/reporting',
+    cta: 'Open Reporting Workflows',
   },
   {
-    title: 'Preferences',
-    text: 'Customize language, reporting style, and default structure when signed in.',
+    title: 'Calculators & Local Drafts',
+    text: 'Use radiology calculators, RADS previews, and browser-local drafts immediately with zero sign-in required.',
+    to: '/workspace/calculators',
+    cta: 'Open Calculators',
   },
 ];
 
@@ -22,20 +28,26 @@ export function PublicHome() {
     <main className="public-home">
       <section className="public-hero">
         <span className="eyebrow">RadRepPilot</span>
-        <h1>{text('Radiology reporting practice, organized.')}</h1>
-        <p>{text('RadRepPilot is a free educational platform that helps learners practise structured radiology reporting, save draft reports, and customize reporting preferences.')}</p>
+        <h1>{text('Radiology reporting practice & imaging selection, simplified.')}</h1>
+        <p>
+          {text(
+            'Free, no-login educational platform helping radiology residents and medical students practice structured reporting — and helping primary care clinicians choose appropriate imaging using ACR Appropriateness Criteria.',
+          )}
+        </p>
         <div className="public-safety-line" role="note">
-          {text('Educational use only. Do not enter patient-identifying information. RadRepPilot does not interpret images or provide diagnoses.')}
+          {text(
+            'Educational use only. Do not enter patient-identifying information. RadRepPilot does not interpret images or provide diagnoses.',
+          )}
         </div>
         <div className="public-home-actions">
-          <Link className="button-link" to="/workspace/requisitions">
-            {text('Start using RadRepPilot')}
+          <Link className="button-link" to="/workspace/imaging-guide">
+            {text('GP Imaging Guide (ACR)')}
           </Link>
-          <Link className="button-link" to="/signup">
-            {text('Create free account')}
+          <Link className="button-link" to="/workspace/reporting">
+            {text('Resident Reporting Practice')}
           </Link>
-          <Link className="secondary-link" to="/about">
-            {text('Learn more')}
+          <Link className="secondary-link" to="/workspace/requisitions">
+            {text('Build Imaging Requisition')}
           </Link>
         </div>
       </section>
@@ -45,6 +57,9 @@ export function PublicHome() {
           <article className="public-feature-card" key={card.title}>
             <h2>{text(card.title)}</h2>
             <p>{text(card.text)}</p>
+            <Link className="secondary-link" to={card.to}>
+              {text(card.cta)}
+            </Link>
           </article>
         ))}
       </section>

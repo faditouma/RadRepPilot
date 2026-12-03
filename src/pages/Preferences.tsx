@@ -1,165 +1,88 @@
-import { type FormEvent, useEffect, useState } from 'react';
-import { useSupabaseSession } from '../components/auth/useSupabaseSession';
+import { type FormEvent, useState } from 'react';
 import {
-  defaultPreferencesForm,
-  defaultProfileForm,
   languageOptions,
-  loadPreferences,
-  loadProfile,
-  preferencesToForm,
+  loadLocalPreferences,
   reportingStyleOptions,
-  roleOptions,
+  resetLocalPreferences,
+  saveLocalPreferences,
   structureOptions,
   type PreferencesFormState,
-  type ProfileFormState,
-  profileToForm,
-  upsertPreferences,
-  upsertProfile,
 } from '../lib/userData';
+import { useI18n } from '../i18n/I18nContext';
 import { PageShell } from './PageShell';
 
 export function Preferences() {
-  const { isLoading, session } = useSupabaseSession();
-  const [profile, setProfile] = useState<ProfileFormState>(defaultProfileForm);
-  const [preferences, setPreferences] = useState<PreferencesFormState>(defaultPreferencesForm);
+  const { setLanguage, text } = useI18n();
+  const [preferences, setPreferences] = useState<PreferencesFormState>(() => loadLocalPreferences());
   const [message, setMessage] = useState('');
-  const [isSaving, setIsSaving] = useState(false);
 
-  useEffect(() => {
-    let active = true;
-
-    async function loadSettings() {
-      if (isLoading || !session) return;
-
-      try {
-        const [savedProfile, savedPreferences] = await Promise.all([
-          loadProfile(session.user.id),
-          loadPreferences(session.user.id),
-        ]);
-        if (active) {
-          setProfile(profileToForm(savedProfile));
-          setPreferences(preferencesToForm(savedPreferences));
-        }
-      } catch (error) {
-        if (active) setMessage(error instanceof Error ? error.message : 'Unable to load preferences.');
-      }
-    }
-
-    void loadSettings();
-
-    return () => {
-      active = false;
-    };
-  }, [isLoading, session]);
-
-  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    setMessage('');
+    saveLocalPreferences(preferences);
+    setLanguage(preferences.default_language === 'French' ? 'fr' : 'en');
+    setMessage(text('Preferences saved locally in this browser.'));
+  }
 
-    if (!session) {
-      setMessage('Please sign in before saving preferences.');
-      return;
-    }
-
-    if (!profile.full_name.trim()) {
-      setMessage('Please enter your full name before saving.');
-      return;
-    }
-
-    setIsSaving(true);
-    try {
-      await upsertProfile(session.user.id, profile);
-      await upsertPreferences(session.user.id, preferences);
-      setMessage('Preferences saved.');
-    } catch (error) {
-      setMessage(error instanceof Error ? error.message : 'Unable to save preferences.');
-    } finally {
-      setIsSaving(false);
-    }
+  function handleReset() {
+    const defaults = resetLocalPreferences();
+    setPreferences(defaults);
+    setLanguage('en');
+    setMessage(text('Preferences reset to defaults.'));
   }
 
   return (
     <PageShell
-      eyebrow="Settings"
-      title="Profile and Preferences"
-      description="Manage your educational profile and default reporting preferences for RadRepPilot."
+      eyebrow={text('Settings')}
+      title={text('Local Preferences')}
+      description={text('Customize your default language and reporting style. Settings are stored locally in your browser with no account required.')}
     >
       {message ? <div className="auth-notice">{message}</div> : null}
 
       <form className="settings-form" onSubmit={handleSubmit}>
         <section className="settings-section">
-          <h2>Profile</h2>
+          <h2>{text('Reporting defaults')}</h2>
           <div className="settings-grid">
             <label>
-              Full name
-              <input
-                autoComplete="name"
-                onChange={(event) => setProfile((current) => ({ ...current, full_name: event.target.value }))}
-                required
-                value={profile.full_name}
-              />
-            </label>
-            <label>
-              Role
+              {text('Default language')}
               <select
-                onChange={(event) => setProfile((current) => ({ ...current, role: event.target.value }))}
-                value={profile.role}
-              >
-                {roleOptions.map((role) => (
-                  <option key={role} value={role}>
-                    {role}
-                  </option>
-                ))}
-              </select>
-            </label>
-            <label>
-              Institution <span>optional</span>
-              <input
-                onChange={(event) => setProfile((current) => ({ ...current, institution: event.target.value }))}
-                value={profile.institution}
-              />
-            </label>
-          </div>
-        </section>
-
-        <section className="settings-section">
-          <h2>Reporting defaults</h2>
-          <div className="settings-grid">
-            <label>
-              Default language
-              <select
-                onChange={(event) => setPreferences((current) => ({ ...current, default_language: event.target.value }))}
+                onChange={(event) =>
+                  setPreferences((current) => ({ ...current, default_language: event.target.value }))
+                }
                 value={preferences.default_language}
               >
                 {languageOptions.map((language) => (
                   <option key={language} value={language}>
-                    {language}
+                    {text(language)}
                   </option>
                 ))}
               </select>
             </label>
             <label>
-              Preferred reporting structure
+              {text('Preferred reporting structure')}
               <select
-                onChange={(event) => setPreferences((current) => ({ ...current, preferred_structure: event.target.value }))}
+                onChange={(event) =>
+                  setPreferences((current) => ({ ...current, preferred_structure: event.target.value }))
+                }
                 value={preferences.preferred_structure}
               >
                 {structureOptions.map((structure) => (
                   <option key={structure} value={structure}>
-                    {structure}
+                    {text(structure)}
                   </option>
                 ))}
               </select>
             </label>
             <label>
-              Reporting style
+              {text('Reporting style')}
               <select
-                onChange={(event) => setPreferences((current) => ({ ...current, reporting_style: event.target.value }))}
+                onChange={(event) =>
+                  setPreferences((current) => ({ ...current, reporting_style: event.target.value }))
+                }
                 value={preferences.reporting_style}
               >
                 {reportingStyleOptions.map((style) => (
                   <option key={style} value={style}>
-                    {style}
+                    {text(style)}
                   </option>
                 ))}
               </select>
@@ -174,7 +97,7 @@ export function Preferences() {
                 }
                 type="checkbox"
               />
-              Include teaching points by default
+              {text('Include teaching points by default')}
             </label>
             <label>
               <input
@@ -184,16 +107,20 @@ export function Preferences() {
                 }
                 type="checkbox"
               />
-              Include differential diagnosis prompts by default
+              {text('Include differential diagnosis prompts by default')}
             </label>
           </div>
         </section>
 
-        <button className="auth-submit" disabled={isSaving || isLoading} type="submit">
-          {isSaving ? 'Saving...' : 'Save preferences'}
-        </button>
+        <div className="public-home-actions">
+          <button className="auth-submit" type="submit">
+            {text('Save preferences')}
+          </button>
+          <button className="secondary-button" onClick={handleReset} type="button">
+            {text('Reset defaults')}
+          </button>
+        </div>
       </form>
     </PageShell>
   );
 }
-

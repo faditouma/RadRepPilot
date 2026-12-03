@@ -1,14 +1,3 @@
-import { supabase } from './supabaseClient';
-
-export const roleOptions = [
-  'Medical student',
-  'Resident',
-  'Fellow',
-  'Radiologist',
-  'Referring clinician',
-  'Other',
-] as const;
-
 export const languageOptions = ['English', 'French'] as const;
 
 export const structureOptions = [
@@ -19,40 +8,12 @@ export const structureOptions = [
 
 export const reportingStyleOptions = ['Concise', 'Standard', 'Detailed'] as const;
 
-export type UserProfile = {
-  user_id: string;
-  full_name: string;
-  role: string;
-  institution: string | null;
-};
-
-export type UserPreferences = {
-  user_id: string;
-  default_language: string;
-  preferred_structure: string;
-  reporting_style: string;
-  include_teaching_points: boolean;
-  include_differential: boolean;
-};
-
-export type ProfileFormState = {
-  full_name: string;
-  role: string;
-  institution: string;
-};
-
 export type PreferencesFormState = {
   default_language: string;
   preferred_structure: string;
   reporting_style: string;
   include_teaching_points: boolean;
   include_differential: boolean;
-};
-
-export const defaultProfileForm: ProfileFormState = {
-  full_name: '',
-  role: 'Medical student',
-  institution: '',
 };
 
 export const defaultPreferencesForm: PreferencesFormState = {
@@ -63,96 +24,37 @@ export const defaultPreferencesForm: PreferencesFormState = {
   include_differential: false,
 };
 
-export async function loadProfile(userId: string) {
-  if (!supabase) throw new Error('Supabase is not configured.');
+const LOCAL_PREFERENCES_KEY = 'radreppilot:preferences';
 
-  const { data, error } = await supabase
-    .from('profiles')
-    .select('user_id, full_name, role, institution')
-    .eq('user_id', userId)
-    .maybeSingle();
+export function loadLocalPreferences(): PreferencesFormState {
+  if (typeof window === 'undefined') return defaultPreferencesForm;
 
-  if (error) throw error;
-  return data as UserProfile | null;
+  try {
+    const raw = window.localStorage.getItem(LOCAL_PREFERENCES_KEY);
+    if (!raw) return defaultPreferencesForm;
+    const parsed = JSON.parse(raw) as Partial<PreferencesFormState>;
+    return {
+      default_language: parsed.default_language || defaultPreferencesForm.default_language,
+      preferred_structure: parsed.preferred_structure || defaultPreferencesForm.preferred_structure,
+      reporting_style: parsed.reporting_style || defaultPreferencesForm.reporting_style,
+      include_teaching_points: Boolean(parsed.include_teaching_points),
+      include_differential: Boolean(parsed.include_differential),
+    };
+  } catch {
+    return defaultPreferencesForm;
+  }
 }
 
-export async function upsertProfile(userId: string, profile: ProfileFormState) {
-  if (!supabase) throw new Error('Supabase is not configured.');
-
-  const { data, error } = await supabase
-    .from('profiles')
-    .upsert(
-      {
-        user_id: userId,
-        full_name: profile.full_name.trim(),
-        role: profile.role,
-        institution: profile.institution.trim() || null,
-      },
-      { onConflict: 'user_id' },
-    )
-    .select('user_id, full_name, role, institution')
-    .single();
-
-  if (error) throw error;
-  return data as UserProfile;
+export function saveLocalPreferences(preferences: PreferencesFormState): PreferencesFormState {
+  if (typeof window !== 'undefined') {
+    window.localStorage.setItem(LOCAL_PREFERENCES_KEY, JSON.stringify(preferences));
+  }
+  return preferences;
 }
 
-export async function loadPreferences(userId: string) {
-  if (!supabase) throw new Error('Supabase is not configured.');
-
-  const { data, error } = await supabase
-    .from('user_preferences')
-    .select(
-      'user_id, default_language, preferred_structure, reporting_style, include_teaching_points, include_differential',
-    )
-    .eq('user_id', userId)
-    .maybeSingle();
-
-  if (error) throw error;
-  return data as UserPreferences | null;
-}
-
-export async function upsertPreferences(userId: string, preferences: PreferencesFormState) {
-  if (!supabase) throw new Error('Supabase is not configured.');
-
-  const { data, error } = await supabase
-    .from('user_preferences')
-    .upsert(
-      {
-        user_id: userId,
-        default_language: preferences.default_language,
-        preferred_structure: preferences.preferred_structure,
-        reporting_style: preferences.reporting_style,
-        include_teaching_points: preferences.include_teaching_points,
-        include_differential: preferences.include_differential,
-      },
-      { onConflict: 'user_id' },
-    )
-    .select(
-      'user_id, default_language, preferred_structure, reporting_style, include_teaching_points, include_differential',
-    )
-    .single();
-
-  if (error) throw error;
-  return data as UserPreferences;
-}
-
-export function profileToForm(profile: UserProfile | null): ProfileFormState {
-  if (!profile) return defaultProfileForm;
-  return {
-    full_name: profile.full_name ?? '',
-    role: profile.role || defaultProfileForm.role,
-    institution: profile.institution ?? '',
-  };
-}
-
-export function preferencesToForm(preferences: UserPreferences | null): PreferencesFormState {
-  if (!preferences) return defaultPreferencesForm;
-  return {
-    default_language: preferences.default_language || defaultPreferencesForm.default_language,
-    preferred_structure: preferences.preferred_structure || defaultPreferencesForm.preferred_structure,
-    reporting_style: preferences.reporting_style || defaultPreferencesForm.reporting_style,
-    include_teaching_points: Boolean(preferences.include_teaching_points),
-    include_differential: Boolean(preferences.include_differential),
-  };
+export function resetLocalPreferences(): PreferencesFormState {
+  if (typeof window !== 'undefined') {
+    window.localStorage.removeItem(LOCAL_PREFERENCES_KEY);
+  }
+  return defaultPreferencesForm;
 }

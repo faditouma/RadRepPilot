@@ -5,18 +5,18 @@ export function About() {
   const { text } = useI18n();
   return (
     <PageShell
-      eyebrow="About"
-      title="About RadRepPilot"
-      description="RadRepPilot is a free educational platform designed to help medical learners, residents, and clinicians practise structured radiology reporting."
+      eyebrow={text('About')}
+      title={text('About RadRepPilot')}
+      description={text('RadRepPilot is a free, no-login educational platform built for radiology learners and primary care clinicians.')}
     >
       <p>
-        {text('The platform provides a focused workspace for organizing findings, drafting impressions, refining requisition language, and developing consistent reporting habits.')}
+        {text('For radiology residents and medical students, RadRepPilot provides structured reporting workflows, guided case exercises, calculators, and editable report drafts to build disciplined reporting habits.')}
       </p>
       <p>
-        {text('The goal is to support clear, concise, and clinically useful communication between imaging providers and referring clinicians. RadRepPilot is intended for learning, workflow practice, and report-writing support. It is not a diagnostic tool and does not replace image interpretation by a qualified radiologist.')}
+        {text('For general practitioners and referring clinicians, RadRepPilot offers an ACR Appropriateness Criteria imaging guide and requisition builder to help select appropriate examinations and communicate focused clinical questions.')}
       </p>
       <p>
-        {text('Future versions will include user accounts, saved reports, customizable reporting preferences, and a feedback pathway for users to suggest improvements.')}
+        {text('All drafts and preferences are saved locally in your browser with no account required. RadRepPilot is intended strictly for education and workflow support — it does not interpret images, establish diagnoses, or replace qualified radiologist review.')}
       </p>
     </PageShell>
   );
