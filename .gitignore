@@ -37,3 +37,14 @@ tsconfig.*.tsbuildinfo
 reports/acr-extraction/*.csv
 reports/acr-extraction/*.xlsx
 .vercel
+
+# Generated viewers, local DICOM studies, education storage, caches, and sync duplicates
+.ohif-build/
+.dicom-study/
+.education-storage/
+__pycache__/
+*.pyc
+* 2.*
+* 3.*
+* 4.*
+* 5.*
