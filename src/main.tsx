@@ -9,6 +9,7 @@ import { HomeRoute } from './pages/HomeRoute';
 import { Preferences } from './pages/Preferences';
 import { Reports } from './pages/Reports';
 import { Workspace } from './pages/Workspace';
+import { CasePracticePage } from './learning/CasePracticePage';
 import { I18nProvider } from './i18n/I18nContext';
 import './styles.css';
 
@@ -22,6 +23,7 @@ ReactDOM.createRoot(document.getElementById('root') as HTMLElement).render(
             <Route path="/about" element={<About />} />
             <Route path="/disclaimer" element={<Disclaimer />} />
             <Route path="/feedback" element={<Feedback />} />
+            <Route path="/cases" element={<CasePracticePage />} />
             <Route path="/reports" element={<Reports />} />
             <Route path="/preferences" element={<Preferences />} />
           </Route>

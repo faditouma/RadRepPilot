@@ -11,6 +11,7 @@ interface NavbarProps {
 
 const navLinks = [
   { to: '/', label: 'Home' },
+  { to: '/cases', label: 'Case Practice' },
   { to: '/workspace/imaging-guide', label: 'Imaging Guide' },
   { to: '/workspace/reporting', label: 'Reporting' },
   { to: '/workspace/requisitions', label: 'Requisitions' },

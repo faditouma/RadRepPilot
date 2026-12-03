@@ -3,22 +3,22 @@ import { useI18n } from '../i18n/I18nContext';
 
 const featureCards = [
   {
+    title: 'X-Ray Case Practice (Residents & Students)',
+    text: 'Inspect open-license radiographs with interactive zoom, pan, and windowing controls, draft a structured report, and compare against teaching feedback.',
+    to: '/cases',
+    cta: 'Start Case Practice',
+  },
+  {
     title: 'GP Imaging Guide (ACR Criteria)',
-    text: 'Compare imaging modalities by clinical scenario, review radiation levels, and hand off directly into a focused imaging requisition.',
+    text: 'Compare imaging modalities across 258 ACR topics by clinical scenario, review radiation levels, and hand off directly into a focused imaging requisition.',
     to: '/workspace/imaging-guide',
     cta: 'Open Imaging Guide',
   },
   {
-    title: 'Resident Reporting Practice',
-    text: 'Practice structured reporting across 55 disease-focused workflows with conditional findings, completeness prompts, and editable impressions.',
+    title: '55 Structured Reporting Templates',
+    text: 'Practice structured reporting across CT, MRI, ultrasound, X-ray, and PET-CT with conditional findings, calculators, and browser-local drafts.',
     to: '/workspace/reporting',
     cta: 'Open Reporting Workflows',
-  },
-  {
-    title: 'Calculators & Local Drafts',
-    text: 'Use radiology calculators, RADS previews, and browser-local drafts immediately with zero sign-in required.',
-    to: '/workspace/calculators',
-    cta: 'Open Calculators',
   },
 ];
 
@@ -40,14 +40,14 @@ export function PublicHome() {
           )}
         </div>
         <div className="public-home-actions">
+          <Link className="button-link" to="/cases">
+            {text('X-Ray Case Practice')}
+          </Link>
           <Link className="button-link" to="/workspace/imaging-guide">
             {text('GP Imaging Guide (ACR)')}
           </Link>
-          <Link className="button-link" to="/workspace/reporting">
-            {text('Resident Reporting Practice')}
-          </Link>
-          <Link className="secondary-link" to="/workspace/requisitions">
-            {text('Build Imaging Requisition')}
+          <Link className="secondary-link" to="/workspace/reporting">
+            {text('Reporting Workflows')}
           </Link>
         </div>
       </section>
