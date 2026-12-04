@@ -64,7 +64,7 @@ export function Workspace() {
 
   return (
     <div className="platform-layout workspace-platform">
-      <Navbar variant="public" />
+      <Navbar />
       <main className="workspace-route">
         <section className="workspace-route-header">
           <div>

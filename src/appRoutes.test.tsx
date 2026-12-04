@@ -7,24 +7,27 @@ import { I18nProvider } from './i18n/I18nContext';
 import { Navbar } from './components/layout/Navbar';
 import { PublicHome } from './pages/PublicHome';
 import { Preferences } from './pages/Preferences';
+import { About } from './pages/About';
 import { CasePracticePage } from './learning/CasePracticePage';
-import { ImagingGuidePanel } from './components/appropriateness/ImagingGuidePanel';
+import { ImagingSelectorPage } from './v2/ImagingSelectorPage';
+import { TemplatesHubPage } from './v2/TemplatesHubPage';
 
 let container: HTMLDivElement;
 let root: Root;
 
-function mount(ui: React.ReactElement) {
+function mount(ui: React.ReactElement, initialEntries: string[] = ['/']) {
   act(() => {
     root.render(
       <I18nProvider>
-        <MemoryRouter>{ui}</MemoryRouter>
+        <MemoryRouter initialEntries={initialEntries}>{ui}</MemoryRouter>
       </I18nProvider>,
     );
   });
 }
 
-describe('RadRepPilot open-access routes smoke tests', () => {
+describe('RadRepPilot v2 open-access routes smoke tests', () => {
   beforeEach(() => {
+    (globalThis as unknown as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
     window.localStorage.clear();
     container = document.createElement('div');
     document.body.appendChild(container);
@@ -38,7 +41,7 @@ describe('RadRepPilot open-access routes smoke tests', () => {
     container.remove();
   });
 
-  it('renders Home and Navbar without any Login or Signup prompts', () => {
+  it('renders v2 Home and minimal 4-link Navbar with zero Login/Signup or prototype clutter', () => {
     mount(
       <>
         <Navbar />
@@ -48,48 +51,45 @@ describe('RadRepPilot open-access routes smoke tests', () => {
 
     const text = container.textContent ?? '';
     expect(text).toContain('RadRepPilot');
-    expect(text).toContain('X-Ray Case Practice');
-    expect(text).toContain('GP Imaging Guide');
+    expect(text).toContain('Case Studio');
+    expect(text).toContain('30-Second Imaging Selector');
+    expect(text).toContain('Templates');
+    expect(text).toContain('Governance');
     expect(text).not.toMatch(/\bLogin\b/);
     expect(text).not.toMatch(/\bSignup\b/);
     expect(text).not.toContain('Create free account');
+    expect(text).not.toContain('portfolio prototype');
   });
 
-  it('renders Preferences and saves settings locally with zero sign-in', () => {
-    mount(<Preferences />);
+  it('renders 30-Second Imaging Selector with instant traffic-light cards, 2-line requisition, and zero robotic rationale filler', () => {
+    mount(<ImagingSelectorPage />, ['/imaging']);
 
-    const form = container.querySelector('form');
-    expect(form).toBeTruthy();
-    act(() => {
-      form!.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
-    });
-
-    expect(container.textContent).toContain('Preferences saved locally in this browser');
-    expect(window.localStorage.getItem('radreppilot:preferences')).toContain('"reporting_style":"Standard"');
-  });
-
-  it('renders GP Imaging Guide with official ACR link and clean GP copy', () => {
-    mount(<ImagingGuidePanel />);
-
-    expect(container.textContent).toContain('ACR Appropriateness topics searchable');
-    expect(container.textContent).not.toContain('extracted ACR table topics available');
-
-    const headacheBtn = Array.from(container.querySelectorAll('button')).find((b) => b.textContent === 'Headache');
-    expect(headacheBtn).toBeTruthy();
-
-    act(() => {
-      headacheBtn!.click();
-    });
+    const text = container.textContent ?? '';
+    expect(text).toContain('30-Second Imaging Selector');
+    expect(text).toContain('Headache');
+    expect(text).toContain('Usually Appropriate');
+    expect(text).toContain('Focused 2-Line Requisition');
+    expect(text).not.toContain('is listed as Usually Appropriate for this extracted ACR scenario');
+    expect(text).not.toContain('Clinical summary pending');
 
     const acrLink = Array.from(container.querySelectorAll('a')).find((a) =>
-      a.textContent?.includes('Verify against official ACR Appropriateness Criteria'),
+      a.textContent?.includes('Verify on ACR.org'),
     );
-    expect(acrLink).toBeTruthy();
     expect(acrLink?.getAttribute('href')).toMatch(/^https:\/\/(acsearch|www)\.acr\.org\//);
+
+    // Click Suspected PE quick-pick
+    const peBtn = Array.from(container.querySelectorAll('button')).find((b) => b.textContent === 'Suspected PE');
+    expect(peBtn).toBeTruthy();
+    act(() => {
+      peBtn!.click();
+    });
+    expect(container.textContent).toContain('Suspected Pulmonary Embolism');
   });
 
-  it('renders X-Ray Case Practice, evaluates selections client-side, and reveals teaching feedback', () => {
-    mount(<CasePracticePage />);
+  it('renders Case Studio with Faculty Validation badge and side-by-side Attending Review after submission', () => {
+    mount(<CasePracticePage />, ['/cases']);
+
+    expect(container.textContent).toContain('Awaiting Faculty Validation');
 
     const case3Btn = Array.from(container.querySelectorAll('button')).find((b) =>
       b.textContent?.includes('Chest radiographs 03'),
@@ -110,7 +110,7 @@ describe('RadRepPilot open-access routes smoke tests', () => {
     });
 
     const submitBtn = Array.from(container.querySelectorAll('button')).find((b) =>
-      b.textContent?.includes('Submit & Reveal Teaching Reference'),
+      b.textContent?.includes('Submit & Compare with Attending Review'),
     );
     expect(submitBtn).toBeTruthy();
     act(() => {
@@ -119,7 +119,34 @@ describe('RadRepPilot open-access routes smoke tests', () => {
 
     const text = container.textContent ?? '';
     expect(text).toContain('Rubric Alignment');
-    expect(text).toContain('Teaching Reference Draft');
+    expect(text).toContain('Your Draft Report');
+    expect(text).toContain('Attending Reference Draft');
     expect(text).toContain('Image source & license');
+  });
+
+  it('renders Templates Hub with all 55 workflows, opens CTPA cleanly, and saves local preferences', () => {
+    mount(<TemplatesHubPage />, ['/templates']);
+
+    expect(container.textContent).toContain('Templates (55)');
+
+    const ctpaBtn = Array.from(container.querySelectorAll('button')).find((b) =>
+      b.textContent?.includes('CT Pulmonary Angiography'),
+    );
+    expect(ctpaBtn).toBeTruthy();
+    act(() => {
+      ctpaBtn!.click();
+    });
+    expect(container.textContent).toContain('All Templates');
+
+    mount(<Preferences />);
+    const form = container.querySelector('form');
+    act(() => {
+      form!.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
+    });
+    expect(container.textContent).toContain('Preferences saved locally in this browser');
+
+    mount(<About />);
+    expect(container.textContent).toContain('Zero AI Hallucinations');
+    expect(container.textContent).toContain('Faculty Validation & Attribution');
   });
 });

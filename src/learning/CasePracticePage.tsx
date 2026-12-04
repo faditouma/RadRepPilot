@@ -20,6 +20,12 @@ import './learning.css';
 
 const cases = rawCases as unknown as QuizCase[];
 
+const CASE_TO_ACR_TOPIC: Record<string, { label: string; topicId: string }> = {
+  'xr-001': { label: 'Check ACR criteria: Acute Shoulder Pain', topicId: 'acute-shoulder-pain' },
+  'xr-002': { label: 'Check ACR criteria: Acute Respiratory / Chest', topicId: 'acute-respiratory-illness-in-immunocompetent-patients' },
+  'xr-003': { label: 'Check ACR criteria: Acute Respiratory / Chest', topicId: 'acute-respiratory-illness-in-immunocompetent-patients' },
+};
+
 export function CasePracticePage() {
   const { text } = useI18n();
   const [selectedCaseId, setSelectedCaseId] = useState<string>(cases[0]?.id ?? '');
@@ -68,6 +74,7 @@ export function CasePracticePage() {
   }
 
   const issues = answerIssues(activeCase, answers);
+  const acrBridge = CASE_TO_ACR_TOPIC[activeCase.id];
 
   function setSingleAnswer(questionId: string, optionId: string) {
     setErrorMessage('');
@@ -128,19 +135,20 @@ export function CasePracticePage() {
 
   return (
     <main className="lrn-page">
-      <header className="lrn-header">
+      <header className="v2-page-head">
         <div>
-          <span className="eyebrow">{text('Resident & Student Education')}</span>
-          <h1>{text('Radiograph Case Practice')}</h1>
-          <p>
-            {text(
-              'Review open-license radiographs with interactive zoom, pan, and windowing controls, build a structured draft report, and compare against a teaching reference — no sign-in required.',
-            )}
-          </p>
+          <span className="v2-door-tag">{text('Active Call Practice')}</span>
+          <h1>{text('Case Studio')}</h1>
+          <p>{text('Inspect real radiographs, commit your findings, and compare side-by-side against attending review.')}</p>
         </div>
-        <div className="lrn-header-actions">
-          <Link className="secondary-link" to="/workspace/reporting">
-            {text('Open 55 Reporting Templates')}
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', alignItems: 'center' }}>
+          <span className={`v2-status-tag ${activeCase.clinicalReview ? 'validated' : ''}`}>
+            {activeCase.clinicalReview
+              ? `${text('Validated by')} ${activeCase.clinicalReview}`
+              : text('Awaiting Faculty Validation')}
+          </span>
+          <Link className="v2-acr-link" to="/about">
+            {text('Faculty review info')}
           </Link>
         </div>
       </header>
@@ -162,7 +170,7 @@ export function CasePracticePage() {
                 </span>
                 {attempt ? (
                   <span className="lrn-status-pill done">
-                    {attempt.alignedCount}/{attempt.totalCount} aligned
+                    {attempt.alignedCount}/{attempt.totalCount} {text('aligned')}
                   </span>
                 ) : (
                   <span className="lrn-status-pill">{item.difficulty}</span>
@@ -170,7 +178,7 @@ export function CasePracticePage() {
               </div>
               <strong>{item.title}</strong>
               <small>
-                ~{item.minutes} min · {item.assets.length} {item.assets.length === 1 ? 'view' : 'views'}
+                ~{item.minutes} min · {item.assets.length} {item.assets.length === 1 ? text('view') : text('views')}
               </small>
             </button>
           );
@@ -182,23 +190,22 @@ export function CasePracticePage() {
           <RadiographViewer study={activeCase} />
 
           <div className="lrn-context-card">
-            <span className="eyebrow">{text('Case context')}</span>
+            <span className="v2-group-label">{text('Clinical vignette')}</span>
             <h2>{activeCase.title}</h2>
             <p>{activeCase.context}</p>
-            <small className="lrn-provenance">{activeCase.contextProvenance}</small>
           </div>
 
           {activeCase.hints.length > 0 ? (
             <div className="lrn-hints-card">
               <div className="lrn-hints-head">
-                <strong>{text('Progressive hints')}</strong>
+                <strong>{text('Search-pattern hints')}</strong>
                 {hintsShown < activeCase.hints.length ? (
                   <button
-                    className="secondary-button"
+                    className="v2-disclosure-btn"
                     onClick={() => setHintsShown((n) => Math.min(activeCase.hints.length, n + 1))}
                     type="button"
                   >
-                    {hintsShown === 0 ? text('Show hint 1') : `${text('Show hint')} ${hintsShown + 1}`}
+                    {hintsShown === 0 ? text('Reveal hint 1') : `${text('Reveal hint')} ${hintsShown + 1}`}
                   </button>
                 ) : null}
               </div>
@@ -209,9 +216,7 @@ export function CasePracticePage() {
                   ))}
                 </ul>
               ) : (
-                <p className="lrn-muted">
-                  {text('Try inspecting the radiograph first. Reveal hints one step at a time if needed.')}
-                </p>
+                <p className="lrn-muted">{text('Commit your own read first, or reveal hints one step at a time.')}</p>
               )}
             </div>
           ) : null}
@@ -221,11 +226,11 @@ export function CasePracticePage() {
           <div className="lrn-panel">
             <div className="lrn-panel-head">
               <div>
-                <span className="eyebrow">{text('Step 1 · Structured Observations')}</span>
-                <h2>{text('Guided Reporting Questions')}</h2>
+                <span className="v2-group-label">{text('Step 1 · Commit findings')}</span>
+                <h2>{text('Structured Observations')}</h2>
               </div>
-              <button className="ghost-button" onClick={handleResetCase} type="button">
-                {text('Reset case')}
+              <button className="v2-disclosure-btn" onClick={handleResetCase} type="button">
+                {text('Reset')}
               </button>
             </div>
 
@@ -266,23 +271,23 @@ export function CasePracticePage() {
           <div className="lrn-panel">
             <div className="lrn-panel-head">
               <div>
-                <span className="eyebrow">{text('Step 2 · Editable Report Draft')}</span>
-                <h2>{text('Your Structured Draft')}</h2>
+                <span className="v2-group-label">{text('Step 2 · Draft report')}</span>
+                <h2>{text('Your Report Draft')}</h2>
               </div>
               <div className="lrn-panel-actions">
                 {reportEdited ? (
                   <button
-                    className="ghost-button"
+                    className="v2-disclosure-btn"
                     onClick={() => {
                       setReportEdited(false);
                       setReportDraft(generateReport(activeCase, answers));
                     }}
                     type="button"
                   >
-                    {text('Regenerate from answers')}
+                    {text('Reset text')}
                   </button>
                 ) : null}
-                <CopyButton label={text('Copy draft')} text={reportDraft} />
+                <CopyButton label={text('Copy')} text={reportDraft} />
               </div>
             </div>
 
@@ -293,7 +298,7 @@ export function CasePracticePage() {
                 setReportDraft(e.target.value);
                 setReportEdited(true);
               }}
-              rows={8}
+              rows={7}
               value={reportDraft}
             />
 
@@ -305,11 +310,9 @@ export function CasePracticePage() {
 
             <div className="lrn-submit-row">
               <button className="primary-button" onClick={handleSubmit} type="button">
-                {feedback ? text('Update Teaching Feedback') : text('Submit & Reveal Teaching Reference')}
+                {feedback ? text('Update Attending Review') : text('Submit & Compare with Attending Review')}
               </button>
-              {issues.length > 0 && !errorMessage ? (
-                <small className="lrn-muted">{issues[0]}</small>
-              ) : null}
+              {issues.length > 0 && !errorMessage ? <small className="lrn-muted">{issues[0]}</small> : null}
             </div>
           </div>
 
@@ -317,7 +320,7 @@ export function CasePracticePage() {
             <section className="lrn-panel lrn-feedback-panel" aria-live="polite">
               <div className="lrn-panel-head">
                 <div>
-                  <span className="eyebrow">{text('Step 3 · Teaching Comparison')}</span>
+                  <span className="v2-group-label">{text('Step 3 · Attending Review')}</span>
                   <h2>
                     {text('Rubric Alignment')}: {feedback.alignedCount} / {feedback.totalCount}
                   </h2>
@@ -327,7 +330,7 @@ export function CasePracticePage() {
 
               {feedback.criticalErrors.length > 0 ? (
                 <div className="lrn-alert critical" role="alert">
-                  <strong>{text('High-priority learning point')}:</strong>
+                  <strong>{text('Critical / Can’t-Miss Learning Point')}:</strong>
                   <ul>
                     {feedback.criticalErrors.map((err) => (
                       <li key={err.message}>{err.message}</li>
@@ -335,6 +338,22 @@ export function CasePracticePage() {
                   </ul>
                 </div>
               ) : null}
+
+              <div className="v2-diff-grid">
+                <div className="v2-diff-pane">
+                  <span className="v2-group-label">{text('Your Draft Report')}</span>
+                  <pre>{reportDraft}</pre>
+                </div>
+                <div className="v2-diff-pane attending">
+                  <div className="lrn-panel-head">
+                    <span className="v2-group-label" style={{ margin: 0 }}>
+                      {text('Attending Reference Draft')}
+                    </span>
+                    <CopyButton label={text('Copy')} text={feedback.referenceDraft} />
+                  </div>
+                  <pre>{feedback.referenceDraft}</pre>
+                </div>
+              </div>
 
               <div className="lrn-rubric-list">
                 {feedback.items.map((item) => (
@@ -345,36 +364,30 @@ export function CasePracticePage() {
                         {item.status === 'aligned'
                           ? text('Aligned')
                           : item.status === 'uncertain'
-                            ? text('Marked uncertain')
+                            ? text('Uncertain')
                             : text('Review')}
                       </span>
                     </div>
                     <p>{item.explanation}</p>
-                    {item.wording ? <p className="lrn-muted"><em>{item.wording}</em></p> : null}
+                    {item.wording ? (
+                      <p className="lrn-muted">
+                        <em>{item.wording}</em>
+                      </p>
+                    ) : null}
                   </article>
                 ))}
               </div>
 
-              <div className="lrn-reference-box">
-                <div className="lrn-panel-head">
-                  <h3>{text('Teaching Reference Draft')}</h3>
-                  <CopyButton label={text('Copy reference')} text={feedback.referenceDraft} />
+              {acrBridge ? (
+                <div>
+                  <Link className="v2-acr-link" to={`/imaging?topic=${acrBridge.topicId}`}>
+                    {text(acrBridge.label)} →
+                  </Link>
                 </div>
-                <pre>{feedback.referenceDraft}</pre>
-                {feedback.sourceFindings.length > 0 ? (
-                  <div className="lrn-findings-summary">
-                    <strong>{text('Key documented findings')}:</strong>
-                    <ul>
-                      {feedback.sourceFindings.map((finding) => (
-                        <li key={finding}>{finding}</li>
-                      ))}
-                    </ul>
-                  </div>
-                ) : null}
-              </div>
+              ) : null}
 
               <div className="lrn-attribution-box">
-                <strong>{text('Image source & license (shown after submission)')}</strong>
+                <strong>{text('Image source & license (revealed after submission)')}</strong>
                 <ul>
                   {activeCase.assets.map((asset) => (
                     <li key={asset.path}>

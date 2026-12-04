@@ -3,50 +3,35 @@ import { RadRepPilotLogo } from '../branding/RadRepPilotLogo';
 import { useI18n } from '../../i18n/I18nContext';
 import { LanguageToggle } from './LanguageToggle';
 
-type NavbarVariant = 'public' | 'app';
-
-interface NavbarProps {
-  variant?: NavbarVariant;
-}
-
 const navLinks = [
-  { to: '/', label: 'Home' },
-  { to: '/cases', label: 'Case Practice' },
-  { to: '/workspace/imaging-guide', label: 'Imaging Guide' },
-  { to: '/workspace/reporting', label: 'Reporting' },
-  { to: '/workspace/requisitions', label: 'Requisitions' },
-  { to: '/preferences', label: 'Preferences' },
-  { to: '/about', label: 'About' },
+  { to: '/cases', label: 'Case Studio' },
+  { to: '/imaging', label: 'Imaging Selector' },
+  { to: '/templates', label: 'Templates' },
+  { to: '/about', label: 'Governance' },
 ];
 
-export function Navbar({ variant = 'public' }: NavbarProps) {
+export function Navbar() {
   const { text } = useI18n();
 
   return (
-    <header className={`platform-navbar ${variant}`}>
-      <NavLink className="platform-brand" to="/" aria-label={text('RadRepPilot home')}>
-        <RadRepPilotLogo variant="iconOnly" size={36} />
-        <span>
-          <strong>RadRepPilot</strong>
-          <small>{text('Radiology education & imaging guide')}</small>
-        </span>
-      </NavLink>
+    <header className="v2-navbar">
+      <div className="v2-navbar-inner">
+        <NavLink className="v2-brand" to="/" aria-label={text('RadRepPilot home')}>
+          <RadRepPilotLogo variant="iconOnly" size={30} />
+          <span>RadRepPilot</span>
+        </NavLink>
 
-      <nav className="platform-nav-links" aria-label={text('Main navigation')}>
-        {navLinks.map((link) => (
-          <NavLink
-            className={({ isActive }) => (isActive ? 'active' : '')}
-            end={link.to === '/'}
-            key={link.to}
-            to={link.to}
-          >
-            {text(link.label)}
-          </NavLink>
-        ))}
-      </nav>
+        <nav className="v2-nav-links" aria-label={text('Main navigation')}>
+          {navLinks.map((link) => (
+            <NavLink className={({ isActive }) => (isActive ? 'active' : '')} key={link.to} to={link.to}>
+              {text(link.label)}
+            </NavLink>
+          ))}
+        </nav>
 
-      <div className="platform-nav-actions">
-        <LanguageToggle />
+        <div className="v2-nav-right">
+          <LanguageToggle />
+        </div>
       </div>
     </header>
   );
