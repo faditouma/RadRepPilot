@@ -51,6 +51,8 @@ describe('RadRepPilot v2 open-access routes smoke tests', () => {
 
     const text = container.textContent ?? '';
     expect(text).toContain('RadRepPilot');
+    expect(text).toContain('Evidence-Based');
+    expect(text).not.toContain('Zero AI Hallucinations');
     expect(text).toContain('Case Studio');
     expect(text).toContain('30-Second Imaging Selector');
     expect(text).toContain('Templates');
@@ -61,13 +63,14 @@ describe('RadRepPilot v2 open-access routes smoke tests', () => {
     expect(text).not.toContain('portfolio prototype');
   });
 
-  it('renders 30-Second Imaging Selector with instant traffic-light cards, 2-line requisition, and zero robotic rationale filler', () => {
-    mount(<ImagingSelectorPage />, ['/imaging']);
+  it('renders 30-Second Imaging Selector with clinically meaningful "Imaging usually not indicated" state and zero robotic filler', () => {
+    mount(<ImagingSelectorPage />, ['/imaging?topic=low-back-pain']);
 
     const text = container.textContent ?? '';
     expect(text).toContain('30-Second Imaging Selector');
-    expect(text).toContain('Headache');
-    expect(text).toContain('Usually Appropriate');
+    expect(text).toContain('Low Back Pain');
+    expect(text).toContain('Imaging usually not indicated');
+    expect(text).not.toContain('Usually Appropriate (0)');
     expect(text).toContain('Focused 2-Line Requisition');
     expect(text).not.toContain('is listed as Usually Appropriate for this extracted ACR scenario');
     expect(text).not.toContain('Clinical summary pending');
@@ -77,19 +80,41 @@ describe('RadRepPilot v2 open-access routes smoke tests', () => {
     );
     expect(acrLink?.getAttribute('href')).toMatch(/^https:\/\/(acsearch|www)\.acr\.org\//);
 
-    // Click Suspected PE quick-pick
+    // Click Suspected PE quick-pick (Scenario 1 = low/intermediate + negative D-dimer -> Imaging usually not indicated)
     const peBtn = Array.from(container.querySelectorAll('button')).find((b) => b.textContent === 'Suspected PE');
     expect(peBtn).toBeTruthy();
     act(() => {
       peBtn!.click();
     });
     expect(container.textContent).toContain('Suspected Pulmonary Embolism');
+    expect(container.textContent).toContain('Imaging usually not indicated');
+
+    // Click High pretest probability scenario -> Usually Appropriate
+    const highProbBtn = Array.from(container.querySelectorAll('button')).find((b) =>
+      b.textContent?.includes('High pretest probability'),
+    );
+    expect(highProbBtn).toBeTruthy();
+    act(() => {
+      highProbBtn!.click();
+    });
+    expect(container.textContent).toContain('Usually Appropriate');
   });
 
-  it('renders Case Studio with Faculty Validation badge and side-by-side Attending Review after submission', () => {
+  it('renders Case Studio with 8 cases, Faculty Review Sheet, and side-by-side Attending Review', () => {
     mount(<CasePracticePage />, ['/cases']);
 
     expect(container.textContent).toContain('Awaiting Faculty Validation');
+    expect(container.textContent).toContain('All (8)');
+
+    // Open Faculty Review Sheet
+    const reviewSheetBtn = Array.from(container.querySelectorAll('button')).find((b) =>
+      b.textContent?.includes('Faculty Review Sheet'),
+    );
+    expect(reviewSheetBtn).toBeTruthy();
+    act(() => {
+      reviewSheetBtn!.click();
+    });
+    expect(container.textContent).toContain('RADREPPILOT · FACULTY REVIEW PACKET');
 
     const case3Btn = Array.from(container.querySelectorAll('button')).find((b) =>
       b.textContent?.includes('Chest radiographs 03'),
@@ -124,7 +149,7 @@ describe('RadRepPilot v2 open-access routes smoke tests', () => {
     expect(text).toContain('Image source & license');
   });
 
-  it('renders Templates Hub with all 55 workflows, opens CTPA cleanly, and saves local preferences', () => {
+  it('renders Templates Hub with all 55 workflows, opens CTPA cleanly, and renders Governance without AI buzzwords', () => {
     mount(<TemplatesHubPage />, ['/templates']);
 
     expect(container.textContent).toContain('Templates (55)');
@@ -146,7 +171,8 @@ describe('RadRepPilot v2 open-access routes smoke tests', () => {
     expect(container.textContent).toContain('Preferences saved locally in this browser');
 
     mount(<About />);
-    expect(container.textContent).toContain('Zero AI Hallucinations');
+    expect(container.textContent).toContain('Evidence-Based & Deterministic');
+    expect(container.textContent).not.toContain('Zero AI Hallucinations');
     expect(container.textContent).toContain('Faculty Validation & Attribution');
   });
 });

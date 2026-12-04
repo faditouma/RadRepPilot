@@ -70,7 +70,7 @@ describe('client-side X-ray quiz engine', () => {
     expect(result.alignedCount).toBe(1);
     expect(result.items[0].status).toBe('aligned');
 
-    expect(cases.length).toBeGreaterThanOrEqual(3);
+    expect(cases.length).toBeGreaterThanOrEqual(8);
     for (const study of cases) {
       expect(study.assets.length).toBeGreaterThan(0);
       expect(study.questions.length).toBeGreaterThan(0);

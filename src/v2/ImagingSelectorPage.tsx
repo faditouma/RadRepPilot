@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState, type ComponentType } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import {
   appropriatenessTopics,
@@ -10,15 +10,28 @@ import { cleanVariantTitle } from '../utils/requisitionTopicMatching';
 import { CopyButton } from '../components/radrep/RadRepComponents';
 import { useI18n } from '../i18n/I18nContext';
 import { normalizeClinicalSearchQuery } from '../i18n/clinicalFrench';
+import {
+  AbdomenIcon,
+  AlertTriangleIcon,
+  BoneIcon,
+  BrainIcon,
+  CheckCircleIcon,
+  ClipboardCheckIcon,
+  InfoCircleIcon,
+  LungsIcon,
+  PulseIcon,
+} from './V2Icons';
 
 interface QuickPickGroup {
   group: string;
+  Icon: ComponentType<{ size?: number }>;
   items: Array<{ label: string; topicId: string }>;
 }
 
 const QUICK_PICK_GROUPS: QuickPickGroup[] = [
   {
     group: 'Neuro',
+    Icon: BrainIcon,
     items: [
       { label: 'Headache', topicId: 'headache' },
       { label: 'Stroke / TIA', topicId: 'cerebrovascular-diseases-stroke-and-stroke-related-conditions' },
@@ -28,6 +41,7 @@ const QUICK_PICK_GROUPS: QuickPickGroup[] = [
   },
   {
     group: 'Chest',
+    Icon: LungsIcon,
     items: [
       { label: 'Suspected PE', topicId: 'suspected-pulmonary-embolism' },
       { label: 'Chest Pain (ACS)', topicId: 'chest-pain-possible-acute-coronary-syndrome' },
@@ -37,6 +51,7 @@ const QUICK_PICK_GROUPS: QuickPickGroup[] = [
   },
   {
     group: 'Abdomen',
+    Icon: AbdomenIcon,
     items: [
       { label: 'RLQ / Appendicitis', topicId: 'right-lower-quadrant-pain' },
       { label: 'RUQ / Biliary', topicId: 'right-upper-quadrant-pain' },
@@ -48,8 +63,10 @@ const QUICK_PICK_GROUPS: QuickPickGroup[] = [
   },
   {
     group: 'MSK & Spine',
+    Icon: BoneIcon,
     items: [
       { label: 'Low Back Pain', topicId: 'low-back-pain' },
+      { label: 'Acute Hip Pain', topicId: 'acute-hip-pain' },
       { label: 'Ankle Trauma', topicId: 'acute-trauma-to-the-ankle' },
       { label: 'Shoulder Pain', topicId: 'acute-shoulder-pain' },
       { label: 'Hand / Wrist Trauma', topicId: 'acute-hand-and-wrist-trauma' },
@@ -58,6 +75,7 @@ const QUICK_PICK_GROUPS: QuickPickGroup[] = [
   },
   {
     group: 'Vascular & GU / Gyn',
+    Icon: PulseIcon,
     items: [
       { label: 'Suspected DVT', topicId: 'suspected-lower-extremity-deep-vein-thrombosis' },
       { label: 'Hematuria', topicId: 'hematuria' },
@@ -174,8 +192,7 @@ export function ImagingSelectorPage() {
   }, [activeTopic?.id]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
-    const defaultProc =
-      groupedOptions.firstLine[0]?.procedure ?? groupedOptions.mayBe[0]?.procedure ?? '';
+    const defaultProc = groupedOptions.firstLine[0]?.procedure ?? '';
     setSelectedProcedure(defaultProc);
     setReqManuallyEdited(false);
   }, [activeVariant?.id]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -183,11 +200,29 @@ export function ImagingSelectorPage() {
   useEffect(() => {
     if (reqManuallyEdited || !activeTopic || !activeVariant) return;
     const scenarioText = cleanVariantTitle(activeVariant.title || activeVariant.clinicalScenario);
-    const studyLine = selectedProcedure ? `Requested study: ${selectedProcedure}` : 'Requested study: [Select study above]';
     const contextParts = [patientNote.trim(), scenarioText, clinicalDetail.trim()].filter(Boolean);
+
+    if (!selectedProcedure && groupedOptions.firstLine.length === 0) {
+      setRequisitionDraft(
+        `Imaging usually not indicated for this scenario.\nClinical context: ${contextParts.join(' · ')}. (Select a conditional alternative above only if clinically justified.)`,
+      );
+      return;
+    }
+
+    const studyLine = selectedProcedure
+      ? `Requested study: ${selectedProcedure}`
+      : 'Requested study: [Select study above]';
     const clinicalLine = `Clinical question: ${contextParts.join(' · ')}.`;
     setRequisitionDraft(`${studyLine}\n${clinicalLine}`);
-  }, [activeTopic, activeVariant, clinicalDetail, patientNote, reqManuallyEdited, selectedProcedure]);
+  }, [
+    activeTopic,
+    activeVariant,
+    clinicalDetail,
+    groupedOptions.firstLine.length,
+    patientNote,
+    reqManuallyEdited,
+    selectedProcedure,
+  ]);
 
   function selectTopic(topicId: string) {
     setSelectedTopicId(topicId);
@@ -208,7 +243,7 @@ export function ImagingSelectorPage() {
         <input
           aria-label={text('Search 258 ACR topics')}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder={text('Search symptom, diagnosis, or modality (e.g. headache, PE, appendicitis, ankle)...')}
+          placeholder={text('Search symptom, diagnosis, or modality (e.g. headache, PE, appendicitis, hip, ankle)...')}
           type="search"
           value={query}
         />
@@ -247,11 +282,14 @@ export function ImagingSelectorPage() {
               )}
             </div>
           ) : (
-            QUICK_PICK_GROUPS.map((group) => (
-              <div key={group.group}>
-                <p className="v2-group-label">{text(group.group)}</p>
+            QUICK_PICK_GROUPS.map(({ group, Icon, items }) => (
+              <div key={group}>
+                <p className="v2-group-heading">
+                  <Icon size={14} />
+                  <span>{text(group)}</span>
+                </p>
                 <div className="v2-chip-wrap">
-                  {group.items.map((item) => {
+                  {items.map((item) => {
                     if (!topicById.has(item.topicId)) return null;
                     return (
                       <button
@@ -310,39 +348,57 @@ export function ImagingSelectorPage() {
 
             {activeVariant ? (
               <div className="v2-card">
-                <span className="v2-group-label">{text('Step 2 · Compare studies (click any study to draft requisition)')}</span>
+                <span className="v2-group-label">
+                  {text('Step 2 · Compare studies (click any study to draft requisition)')}
+                </span>
 
-                {/* GREEN: Usually Appropriate */}
+                {/* First-Line or Imaging Usually Not Indicated */}
                 <div className="v2-tier">
-                  <div className="v2-tier-head">
-                    <span className="v2-tier-badge green">
-                      ● {text('Usually Appropriate')} ({groupedOptions.firstLine.length})
-                    </span>
-                  </div>
-                  {groupedOptions.firstLine.length ? (
-                    <div className="v2-option-grid">
-                      {groupedOptions.firstLine.map((opt) => (
-                        <button
-                          className={`v2-option-card green ${selectedProcedure === opt.procedure ? 'selected' : ''}`}
-                          key={`${opt.procedure}-${opt.radiationLevel}`}
-                          onClick={() => {
-                            setSelectedProcedure(opt.procedure);
-                            setReqManuallyEdited(false);
-                          }}
-                          type="button"
-                        >
-                          <strong>{clinicalText(opt.procedure)}</strong>
-                          <div className="v2-option-foot">
-                            <span className="v2-rad-pill">{radiationLabel(opt.radiationLevel)}</span>
-                            <span>{selectedProcedure === opt.procedure ? text('Selected ✓') : text('Use')}</span>
-                          </div>
-                        </button>
-                      ))}
-                    </div>
+                  {groupedOptions.firstLine.length > 0 ? (
+                    <>
+                      <div className="v2-tier-head">
+                        <span className="v2-tier-badge green">
+                          <CheckCircleIcon size={14} />
+                          {text('Usually Appropriate')} ({groupedOptions.firstLine.length})
+                        </span>
+                      </div>
+                      <div className="v2-option-grid">
+                        {groupedOptions.firstLine.map((opt) => (
+                          <button
+                            className={`v2-option-card green ${selectedProcedure === opt.procedure ? 'selected' : ''}`}
+                            key={`${opt.procedure}-${opt.radiationLevel}`}
+                            onClick={() => {
+                              setSelectedProcedure(opt.procedure);
+                              setReqManuallyEdited(false);
+                            }}
+                            type="button"
+                          >
+                            <strong>{clinicalText(opt.procedure)}</strong>
+                            <div className="v2-option-foot">
+                              <span className="v2-rad-pill">{radiationLabel(opt.radiationLevel)}</span>
+                              <span>{selectedProcedure === opt.procedure ? text('Selected ✓') : text('Use')}</span>
+                            </div>
+                          </button>
+                        ))}
+                      </div>
+                    </>
                   ) : (
-                    <p style={{ margin: 0, fontSize: '0.88rem', color: '#64748b' }}>
-                      {text('No study is rated Usually Appropriate for this scenario. Consider alternatives or clinical observation.')}
-                    </p>
+                    <>
+                      <div className="v2-tier-head">
+                        <span className="v2-tier-badge neutral">
+                          <InfoCircleIcon size={14} />
+                          {text('Imaging usually not indicated')}
+                        </span>
+                      </div>
+                      <div className="v2-not-indicated-box" role="status">
+                        <InfoCircleIcon size={18} style={{ flexShrink: 0, marginTop: 2 }} />
+                        <span>
+                          {text(
+                            'Imaging is usually not indicated for this scenario. Consider clinical management first; review conditional alternatives below only if red flags or clinical status change.',
+                          )}
+                        </span>
+                      </div>
+                    </>
                   )}
                 </div>
 
@@ -351,7 +407,8 @@ export function ImagingSelectorPage() {
                   <div className="v2-tier">
                     <div className="v2-tier-head">
                       <span className="v2-tier-badge amber">
-                        ● {text('May Be Appropriate')} ({groupedOptions.mayBe.length})
+                        <AlertTriangleIcon size={14} />
+                        {text('May Be Appropriate')} ({groupedOptions.mayBe.length})
                       </span>
                       <button
                         className="v2-disclosure-btn"
@@ -400,10 +457,7 @@ export function ImagingSelectorPage() {
                     {showAvoid ? (
                       <div className="v2-option-grid">
                         {groupedOptions.avoid.map((opt) => (
-                          <div
-                            className="v2-option-card red"
-                            key={`${opt.procedure}-${opt.radiationLevel}`}
-                          >
+                          <div className="v2-option-card red" key={`${opt.procedure}-${opt.radiationLevel}`}>
                             <strong>{clinicalText(opt.procedure)}</strong>
                             <div className="v2-option-foot">
                               <span className="v2-rad-pill">{radiationLabel(opt.radiationLevel)}</span>
@@ -421,9 +475,16 @@ export function ImagingSelectorPage() {
             {/* Step 3: Crisp 2-Line Requisition Composer */}
             <div className="v2-req-box">
               <div className="v2-req-head">
-                <div>
-                  <span className="v2-group-label">{text('Step 3 · Copy Requisition')}</span>
-                  <h3>{text('Focused 2-Line Requisition')}</h3>
+                <div className="v2-door-top">
+                  <span className="v2-icon-box subtle">
+                    <ClipboardCheckIcon size={16} />
+                  </span>
+                  <div>
+                    <span className="v2-group-label" style={{ marginBottom: 2 }}>
+                      {text('Step 3 · Copy Requisition')}
+                    </span>
+                    <h3>{text('Focused 2-Line Requisition')}</h3>
+                  </div>
                 </div>
                 <CopyButton className="primary-button" label={text('Copy Requisition')} text={requisitionDraft} />
               </div>

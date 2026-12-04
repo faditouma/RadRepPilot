@@ -2,12 +2,13 @@ import { NavLink } from 'react-router-dom';
 import { RadRepPilotLogo } from '../branding/RadRepPilotLogo';
 import { useI18n } from '../../i18n/I18nContext';
 import { LanguageToggle } from './LanguageToggle';
+import { CompassIcon, ScanIcon, ShieldCheckIcon, TemplateIcon } from '../../v2/V2Icons';
 
 const navLinks = [
-  { to: '/cases', label: 'Case Studio' },
-  { to: '/imaging', label: 'Imaging Selector' },
-  { to: '/templates', label: 'Templates' },
-  { to: '/about', label: 'Governance' },
+  { to: '/cases', label: 'Case Studio', Icon: ScanIcon },
+  { to: '/imaging', label: 'Imaging Selector', Icon: CompassIcon },
+  { to: '/templates', label: 'Templates', Icon: TemplateIcon },
+  { to: '/about', label: 'Governance', Icon: ShieldCheckIcon },
 ];
 
 export function Navbar() {
@@ -22,9 +23,10 @@ export function Navbar() {
         </NavLink>
 
         <nav className="v2-nav-links" aria-label={text('Main navigation')}>
-          {navLinks.map((link) => (
-            <NavLink className={({ isActive }) => (isActive ? 'active' : '')} key={link.to} to={link.to}>
-              {text(link.label)}
+          {navLinks.map(({ to, label, Icon }) => (
+            <NavLink className={({ isActive }) => (isActive ? 'active' : '')} key={to} to={to}>
+              <Icon size={16} />
+              <span>{text(label)}</span>
             </NavLink>
           ))}
         </nav>

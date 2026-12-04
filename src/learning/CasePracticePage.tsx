@@ -5,6 +5,7 @@ import {
   answerIssues,
   clearCaseAttempt,
   evaluateCaseAnswers,
+  formatReferenceDraft,
   generateReport,
   loadCaseProgress,
   saveCaseAttempt,
@@ -16,18 +17,81 @@ import {
 import { RadiographViewer } from './RadiographViewer';
 import { CopyButton } from '../components/radrep/RadRepComponents';
 import { useI18n } from '../i18n/I18nContext';
+import { AwardIcon, CompassIcon, ScanIcon } from '../v2/V2Icons';
 import './learning.css';
 
 const cases = rawCases as unknown as QuizCase[];
 
 const CASE_TO_ACR_TOPIC: Record<string, { label: string; topicId: string }> = {
   'xr-001': { label: 'Check ACR criteria: Acute Shoulder Pain', topicId: 'acute-shoulder-pain' },
-  'xr-002': { label: 'Check ACR criteria: Acute Respiratory / Chest', topicId: 'acute-respiratory-illness-in-immunocompetent-patients' },
-  'xr-003': { label: 'Check ACR criteria: Acute Respiratory / Chest', topicId: 'acute-respiratory-illness-in-immunocompetent-patients' },
+  'xr-002': {
+    label: 'Check ACR criteria: Acute Respiratory Illness',
+    topicId: 'acute-respiratory-illness-in-immunocompetent-patients',
+  },
+  'xr-003': {
+    label: 'Check ACR criteria: Acute Respiratory Illness',
+    topicId: 'acute-respiratory-illness-in-immunocompetent-patients',
+  },
+  'xr-004': {
+    label: 'Check ACR criteria: Acute Respiratory / Pneumonia',
+    topicId: 'acute-respiratory-illness-in-immunocompetent-patients',
+  },
+  'xr-005': {
+    label: 'Check ACR criteria: Acute Nonlocalized Abdominal Pain',
+    topicId: 'acute-nonlocalized-abdominal-pain',
+  },
+  'xr-006': {
+    label: 'Check ACR criteria: Suspected Small-Bowel Obstruction',
+    topicId: 'suspected-small-bowel-obstruction',
+  },
+  'xr-007': { label: 'Check ACR criteria: Acute Hip Pain', topicId: 'acute-hip-pain' },
+  'xr-008': {
+    label: 'Check ACR criteria: Suspected & Known Heart Failure',
+    topicId: 'suspected-and-known-heart-failure',
+  },
 };
+
+function buildFacultyReviewPacket(study: QuizCase): string {
+  const refText = formatReferenceDraft(study.referenceDraft, study.context);
+  const rubricLines = study.rubric.map((r, idx) => `  ${idx + 1}. ${r.title}: ${r.explanation}`).join('\n');
+  const assetLines = study.assets
+    .map((a) => `  - ${a.label}: ${a.sourceUrl} (${a.license.name})`)
+    .join('\n');
+
+  return [
+    `RADREPPILOT · FACULTY REVIEW PACKET`,
+    `Case ID: ${study.id} (v${study.version}) — ${study.title}`,
+    `Modality / System: ${study.modality} · ${study.bodySystem} · ${study.difficulty}`,
+    `Current Status: ${study.clinicalReview ? `Validated by ${study.clinicalReview}` : 'Awaiting Faculty Validation'}`,
+    ``,
+    `1. CLINICAL VIGNETTE`,
+    study.context,
+    ``,
+    `2. SOURCE DIAGNOSIS & KEY FINDINGS`,
+    `Diagnosis: ${study.sourceDiagnosis}`,
+    ...study.sourceFindings.map((f) => `  - ${f}`),
+    ``,
+    `3. ATTENDING REFERENCE DRAFT`,
+    refText,
+    ``,
+    `4. RUBRIC ITEMS`,
+    rubricLines,
+    ``,
+    `5. IMAGE PROVENANCE & LICENSE`,
+    assetLines,
+    ``,
+    `6. FACULTY SIGN-OFF (3-Minute Review)`,
+    `[ ] Image quality & de-identification acceptable for teaching`,
+    `[ ] Key findings & critical-error triggers clinically accurate`,
+    `[ ] Attending reference wording appropriate for Canadian trainees`,
+    `Reviewer Name & Affiliation (e.g., Name, MD · McGill Radiology):`,
+    `Suggested Edits / Comments:`,
+  ].join('\n');
+}
 
 export function CasePracticePage() {
   const { text } = useI18n();
+  const [bodyFilter, setBodyFilter] = useState<string>('All');
   const [selectedCaseId, setSelectedCaseId] = useState<string>(cases[0]?.id ?? '');
   const [progress, setProgress] = useState<Record<string, StoredCaseAttempt>>(() => loadCaseProgress());
   const [answers, setAnswers] = useState<Answers>({});
@@ -36,10 +100,21 @@ export function CasePracticePage() {
   const [hintsShown, setHintsShown] = useState(0);
   const [feedback, setFeedback] = useState<QuizFeedbackResult | null>(null);
   const [errorMessage, setErrorMessage] = useState('');
+  const [showReviewSheet, setShowReviewSheet] = useState(false);
+
+  const bodySystems = useMemo(
+    () => ['All', ...Array.from(new Set(cases.map((c) => c.bodySystem)))],
+    [],
+  );
+
+  const visibleCases = useMemo(
+    () => (bodyFilter === 'All' ? cases : cases.filter((c) => c.bodySystem === bodyFilter)),
+    [bodyFilter],
+  );
 
   const activeCase = useMemo(
-    () => cases.find((item) => item.id === selectedCaseId) ?? cases[0],
-    [selectedCaseId],
+    () => visibleCases.find((item) => item.id === selectedCaseId) ?? visibleCases[0] ?? cases[0],
+    [selectedCaseId, visibleCases],
   );
 
   useEffect(() => {
@@ -62,12 +137,18 @@ export function CasePracticePage() {
     }
     setHintsShown(0);
     setErrorMessage('');
+    setShowReviewSheet(false);
   }, [activeCase?.id]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     if (!activeCase || reportEdited) return;
     setReportDraft(generateReport(activeCase, answers));
   }, [activeCase, answers, reportEdited]);
+
+  const facultyReviewPacket = useMemo(
+    () => (activeCase ? buildFacultyReviewPacket(activeCase) : ''),
+    [activeCase],
+  );
 
   if (!activeCase) {
     return null;
@@ -133,28 +214,79 @@ export function CasePracticePage() {
     setErrorMessage('');
   }
 
+  const mailtoHref = `mailto:radreppilot@gmail.com?subject=${encodeURIComponent(
+    `Faculty Case Review: ${activeCase.id} (${activeCase.title})`,
+  )}&body=${encodeURIComponent(facultyReviewPacket)}`;
+
   return (
     <main className="lrn-page">
       <header className="v2-page-head">
         <div>
-          <span className="v2-door-tag">{text('Active Call Practice')}</span>
+          <span className="v2-door-tag">
+            <ScanIcon size={13} style={{ verticalAlign: '-2px', marginRight: 5 }} />
+            {text('Active Call Practice')} · {cases.length} {text('On-Call Cases')}
+          </span>
           <h1>{text('Case Studio')}</h1>
           <p>{text('Inspect real radiographs, commit your findings, and compare side-by-side against attending review.')}</p>
         </div>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', alignItems: 'center' }}>
           <span className={`v2-status-tag ${activeCase.clinicalReview ? 'validated' : ''}`}>
+            <AwardIcon size={13} />
             {activeCase.clinicalReview
               ? `${text('Validated by')} ${activeCase.clinicalReview}`
               : text('Awaiting Faculty Validation')}
           </span>
-          <Link className="v2-acr-link" to="/about">
-            {text('Faculty review info')}
-          </Link>
+          <button
+            className="v2-acr-link"
+            onClick={() => setShowReviewSheet((v) => !v)}
+            type="button"
+          >
+            <AwardIcon size={14} />
+            {showReviewSheet ? text('Close Review Sheet') : text('Faculty Review Sheet')}
+          </button>
         </div>
       </header>
 
+      {showReviewSheet ? (
+        <section className="v2-review-sheet" aria-label={text('Faculty Review Sheet')}>
+          <div className="v2-req-head">
+            <div>
+              <span className="v2-group-label" style={{ marginBottom: 2 }}>
+                {text('3-Minute Academic Peer Review')}
+              </span>
+              <h3 style={{ margin: 0 }}>
+                {text('Faculty Review Sheet')} · {activeCase.id.toUpperCase()}
+              </h3>
+            </div>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
+              <CopyButton className="primary-button" label={text('Copy Review Packet')} text={facultyReviewPacket} />
+              <a className="v2-acr-link" href={mailtoHref}>
+                {text('Email Sign-Off')} ↗
+              </a>
+            </div>
+          </div>
+          <pre>{facultyReviewPacket}</pre>
+        </section>
+      ) : null}
+
+      <div className="v2-chip-wrap" aria-label={text('Filter cases by body system')}>
+        {bodySystems.map((sys) => {
+          const count = sys === 'All' ? cases.length : cases.filter((c) => c.bodySystem === sys).length;
+          return (
+            <button
+              className={`v2-chip ${bodyFilter === sys ? 'active' : ''}`}
+              key={sys}
+              onClick={() => setBodyFilter(sys)}
+              type="button"
+            >
+              {text(sys)} ({count})
+            </button>
+          );
+        })}
+      </div>
+
       <section className="lrn-case-strip" aria-label={text('Available practice cases')}>
-        {cases.map((item) => {
+        {visibleCases.map((item) => {
           const attempt = progress[item.id];
           const isSelected = item.id === activeCase.id;
           return (
@@ -381,6 +513,7 @@ export function CasePracticePage() {
               {acrBridge ? (
                 <div>
                   <Link className="v2-acr-link" to={`/imaging?topic=${acrBridge.topicId}`}>
+                    <CompassIcon size={14} />
                     {text(acrBridge.label)} →
                   </Link>
                 </div>

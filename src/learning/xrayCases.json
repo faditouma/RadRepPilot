@@ -864,5 +864,881 @@
       "Match observations to a concise impression"
     ],
     "linkedWorkflowRoute": "/workspace/reporting"
+  },
+  {
+    "id": "xr-004",
+    "version": 1,
+    "title": "Chest radiograph 04 \u00b7 Focal airspace opacity",
+    "modality": "X-ray",
+    "bodySystem": "Chest",
+    "difficulty": "Introductory",
+    "minutes": 5,
+    "context": "67-year-old adult with cough and fever. Review the frontal chest radiograph and identify the principal parenchymal finding and anatomic localization.",
+    "contextProvenance": "Source Wikimedia description (Mikael Haggstrom, M.D., CC0); no organism inferred from imaging.",
+    "creditLimitation": "Single frontal chest radiograph; lateral view not supplied.",
+    "assessmentEligible": true,
+    "questions": [
+      {
+        "id": "finding",
+        "label": "What is the principal pulmonary parenchymal finding?",
+        "section": "findings",
+        "kind": "select",
+        "options": [
+          {
+            "id": "consolidation",
+            "label": "Focal airspace consolidation",
+            "sentence": "There is focal airspace consolidation in the right mid-to-lower lung zone."
+          },
+          {
+            "id": "pneumothorax",
+            "label": "Pneumothorax",
+            "sentence": "A pneumothorax is present."
+          },
+          {
+            "id": "none",
+            "label": "Clear lungs with no focal consolidation",
+            "sentence": "The lungs are clear without focal consolidation."
+          },
+          {
+            "id": "uncertain",
+            "label": "Uncertain",
+            "sentence": "Parenchymal evaluation is uncertain."
+          }
+        ]
+      },
+      {
+        "id": "silhouette",
+        "label": "Which anatomic border is obscured (silhouette sign), localizing the lobe?",
+        "section": "findings",
+        "kind": "select",
+        "options": [
+          {
+            "id": "right_heart_border",
+            "label": "Right heart border (Right middle lobe)",
+            "sentence": "The opacity obscures the right heart border, localizing to the right middle lobe."
+          },
+          {
+            "id": "right_hemidiaphragm",
+            "label": "Right hemidiaphragm only (Right lower lobe)",
+            "sentence": "The opacity obscures the right hemidiaphragm, localizing to the right lower lobe."
+          },
+          {
+            "id": "left_heart_border",
+            "label": "Left heart border (Lingula)",
+            "sentence": "The opacity obscures the left heart border, localizing to the lingula."
+          },
+          {
+            "id": "uncertain",
+            "label": "Uncertain / not assessable",
+            "sentence": "Lobar localization is uncertain on this single view."
+          }
+        ]
+      },
+      {
+        "id": "complications",
+        "label": "Are there overt complications such as large effusion or pneumothorax?",
+        "section": "findings",
+        "kind": "select",
+        "options": [
+          {
+            "id": "none_overt",
+            "label": "No pneumothorax or large pleural effusion",
+            "sentence": "No pneumothorax or large pleural effusion is seen."
+          },
+          {
+            "id": "pneumothorax",
+            "label": "Pneumothorax present",
+            "sentence": "An associated pneumothorax is present."
+          },
+          {
+            "id": "uncertain",
+            "label": "Uncertain",
+            "sentence": "Pleural complications are uncertain."
+          }
+        ]
+      },
+      {
+        "id": "impression",
+        "label": "Most appropriate clinical impression?",
+        "section": "impression",
+        "kind": "select",
+        "options": [
+          {
+            "id": "rml_pneumonia",
+            "label": "Right middle lobe consolidation, compatible with pneumonia in this clinical context",
+            "sentence": "Right middle lobe consolidation, compatible with pneumonia in the provided clinical setting."
+          },
+          {
+            "id": "normal",
+            "label": "Normal chest radiograph",
+            "sentence": "No acute cardiopulmonary abnormality."
+          },
+          {
+            "id": "uncertain",
+            "label": "Indeterminate opacity requiring clinical correlation",
+            "sentence": "Indeterminate right lung opacity requiring clinical correlation."
+          }
+        ]
+      }
+    ],
+    "hints": [
+      "Compare the right and left mid-to-lower lung zones side by side.",
+      "Apply the silhouette sign: does the opacity efface the right heart border or the right hemidiaphragm?",
+      "Remember: obscuring the right heart border localizes consolidation to the right middle lobe (RML)."
+    ],
+    "assets": [
+      {
+        "path": "/quiz-images/xr-004-lobar-pneumonia.jpg",
+        "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/51/X-ray_of_lobar_pneumonia.jpg",
+        "label": "Frontal chest radiograph",
+        "attribution": "X-ray of lobar pneumonia.jpg \u2014 Mikael Haggstrom, M.D. (CC0 1.0 Public Domain).",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:X-ray_of_lobar_pneumonia.jpg",
+        "license": {
+          "name": "CC0 1.0",
+          "url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+        },
+        "modifications": [
+          "Displayed unmodified from Wikimedia Commons."
+        ]
+      }
+    ],
+    "conflicts": [
+      {
+        "when": {
+          "finding": "none",
+          "impression": "rml_pneumonia"
+        },
+        "message": "Findings report clear lungs, but Impression reports pneumonia."
+      }
+    ],
+    "rubric": [
+      {
+        "id": "rml-consolidation",
+        "title": "Identify focal airspace consolidation",
+        "expected": {
+          "finding": [
+            "consolidation"
+          ]
+        },
+        "explanation": "A well-defined focal airspace opacity is present in the right lower-mid lung field.",
+        "wording": "Focal airspace consolidation is present in the right middle lobe."
+      },
+      {
+        "id": "silhouette-sign",
+        "title": "Localize via right heart border silhouette sign",
+        "expected": {
+          "silhouette": [
+            "right_heart_border"
+          ]
+        },
+        "explanation": "Effacement of the right heart border with preservation of the right hemidiaphragm is the classic silhouette sign of right middle lobe (RML) involvement.",
+        "wording": "Obscuration of the right heart border localizes the opacity to the right middle lobe."
+      },
+      {
+        "id": "impression-correlation",
+        "title": "Clinically correlated impression without naming an organism",
+        "expected": {
+          "impression": [
+            "rml_pneumonia"
+          ],
+          "complications": [
+            "none_overt"
+          ]
+        },
+        "explanation": "Radiographs identify consolidation compatible with pneumonia in a febrile coughing patient, without inferring a specific causative pathogen.",
+        "wording": "Right middle lobe consolidation, compatible with pneumonia in this clinical context."
+      }
+    ],
+    "criticalErrors": [
+      {
+        "when": {
+          "impression": "normal"
+        },
+        "message": "Missed lobar consolidation in a symptomatic patient."
+      }
+    ],
+    "referenceDraft": {
+      "technique": "Single frontal chest radiograph.",
+      "findings": "Focal airspace consolidation in the right mid-to-lower lung zone obscures the right heart border while sparing the right hemidiaphragm, localizing to the right middle lobe. Left lung is clear. No pneumothorax or large pleural effusion.",
+      "impression": "Right middle lobe consolidation, compatible with pneumonia in the clinical context of cough and fever."
+    },
+    "sourceDiagnosis": "Right middle lobe lobar pneumonia",
+    "sourceFindings": [
+      "Right middle lobe airspace consolidation",
+      "Positive silhouette sign obscuring the right heart border",
+      "Preserved right hemidiaphragm contour"
+    ],
+    "additionalInterpretations": "Consider follow-up radiograph in 6-8 weeks in older adults or smokers per local protocol to ensure resolution and exclude an underlying obstructing lesion.",
+    "clinicalReview": null,
+    "linkedWorkflowRoute": "/templates"
+  },
+  {
+    "id": "xr-005",
+    "version": 1,
+    "title": "Emergency radiograph 05 \u00b7 Acute abdominal pain",
+    "modality": "X-ray",
+    "bodySystem": "Abdomen",
+    "difficulty": "Intermediate",
+    "minutes": 5,
+    "context": "Acute severe abdominal pain. Two views are provided (upright chest and left lateral decubitus). Screen carefully for urgent surgical findings.",
+    "contextProvenance": "Teaching vignette framed for emergency call readiness; no fictional patient identifiers added.",
+    "creditLimitation": "Selected two views; clinical correlation and surgical evaluation required.",
+    "assessmentEligible": true,
+    "questions": [
+      {
+        "id": "free_air",
+        "label": "Is free intraperitoneal air (pneumoperitoneum) present?",
+        "section": "findings",
+        "kind": "select",
+        "options": [
+          {
+            "id": "yes",
+            "label": "Yes \u2014 crescentic free subdiaphragmatic air is present",
+            "sentence": "Free intraperitoneal air (pneumoperitoneum) is clearly demonstrated beneath the diaphragm and along the non-dependent abdominal wall on the decubitus view."
+          },
+          {
+            "id": "no",
+            "label": "No free air is present",
+            "sentence": "No free intraperitoneal air is identified."
+          },
+          {
+            "id": "uncertain",
+            "label": "Uncertain",
+            "sentence": "Presence of free intraperitoneal air is uncertain."
+          }
+        ]
+      },
+      {
+        "id": "decubitus",
+        "label": "What does the second (lateral decubitus) view confirm?",
+        "section": "findings",
+        "kind": "select",
+        "options": [
+          {
+            "id": "confirms_free_air",
+            "label": "Free air rising over the liver / lateral abdominal wall",
+            "sentence": "The lateral decubitus radiograph confirms mobile free intraperitoneal air collecting along the non-dependent right lateral abdominal wall over the liver."
+          },
+          {
+            "id": "chilaiditi",
+            "label": "Interposed colonic loop (Chilaiditi sign) only",
+            "sentence": "Findings represent colonic interposition rather than free air."
+          },
+          {
+            "id": "uncertain",
+            "label": "Uncertain / not assessable",
+            "sentence": "The decubitus view is uncertain."
+          }
+        ]
+      },
+      {
+        "id": "urgency",
+        "label": "What communication priority does this finding carry on call?",
+        "section": "impression",
+        "kind": "select",
+        "options": [
+          {
+            "id": "critical",
+            "label": "Critical / urgent surgical communication required",
+            "sentence": "Pneumoperitoneum, concerning for hollow viscus perforation unless explained by recent abdominal surgery. Urgent direct communication with the clinical/surgical team is warranted."
+          },
+          {
+            "id": "routine",
+            "label": "Routine outpatient follow-up",
+            "sentence": "Routine non-urgent findings."
+          },
+          {
+            "id": "uncertain",
+            "label": "Uncertain",
+            "sentence": "Urgency requires clinical correlation."
+          }
+        ]
+      }
+    ],
+    "hints": [
+      "Always inspect directly beneath BOTH hemidiaphragms on an upright chest radiograph.",
+      "Switch to View 2 (Lateral Decubitus) to confirm free gas rising to the highest non-dependent edge over the liver.",
+      "Unless the patient had recent abdominal surgery/laparoscopy, pneumoperitoneum is a critical result requiring immediate direct communication."
+    ],
+    "assets": [
+      {
+        "path": "/quiz-images/xr-005-pneumoperitoneum-upright.jpg",
+        "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/a/ae/Pneumoperitoneum_chest_X-ray.jpg",
+        "label": "View 1 \u00b7 Upright chest",
+        "attribution": "Pneumoperitoneum chest X-ray.jpg \u2014 Bill Rhodes (CC BY 2.0).",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pneumoperitoneum_chest_X-ray.jpg",
+        "license": {
+          "name": "CC BY 2.0",
+          "url": "https://creativecommons.org/licenses/by/2.0"
+        },
+        "modifications": [
+          "Displayed unmodified from Wikimedia Commons."
+        ]
+      },
+      {
+        "path": "/quiz-images/xr-005-pneumoperitoneum-decub.jpg",
+        "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c1/Pneumoperitoneum_lateral_decubitus.jpg",
+        "label": "View 2 \u00b7 Lateral decubitus",
+        "attribution": "Pneumoperitoneum lateral decubitus.jpg \u2014 Bill Rhodes (CC BY 2.0).",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pneumoperitoneum_lateral_decubitus.jpg",
+        "license": {
+          "name": "CC BY 2.0",
+          "url": "https://creativecommons.org/licenses/by/2.0"
+        },
+        "modifications": [
+          "Displayed unmodified from Wikimedia Commons."
+        ]
+      }
+    ],
+    "conflicts": [
+      {
+        "when": {
+          "free_air": "no",
+          "urgency": "critical"
+        },
+        "message": "Findings deny free air while Impression flags critical pneumoperitoneum."
+      }
+    ],
+    "rubric": [
+      {
+        "id": "subdiaphragmatic-air",
+        "title": "Detect subdiaphragmatic free intraperitoneal air",
+        "expected": {
+          "free_air": [
+            "yes"
+          ]
+        },
+        "explanation": "Crescentic lucency beneath the hemidiaphragm on the upright view is the hallmark radiographic sign of pneumoperitoneum.",
+        "wording": "Free intraperitoneal air is present beneath the hemidiaphragms."
+      },
+      {
+        "id": "decubitus-confirmation",
+        "title": "Confirm mobile free air on lateral decubitus view",
+        "expected": {
+          "decubitus": [
+            "confirms_free_air"
+          ]
+        },
+        "explanation": "On a left lateral decubitus radiograph, free gas rises between the liver margin and the right lateral abdominal wall, distinguishing it from colonic haustra (Chilaiditi).",
+        "wording": "Left lateral decubitus view confirms free intraperitoneal air over the liver margin."
+      },
+      {
+        "id": "critical-communication",
+        "title": "Flag critical result & exclude recent surgery",
+        "expected": {
+          "urgency": [
+            "critical"
+          ]
+        },
+        "explanation": "Unexpected pneumoperitoneum indicates probable hollow viscus perforation and requires immediate closed-loop communication with the treating team.",
+        "wording": "Pneumoperitoneum, concerning for hollow viscus perforation in the absence of recent surgery. Urgent clinical communication recommended."
+      }
+    ],
+    "criticalErrors": [
+      {
+        "when": {
+          "free_air": "no"
+        },
+        "message": "Can\u2019t-miss surgical emergency: missed pneumoperitoneum on upright and decubitus radiographs."
+      }
+    ],
+    "referenceDraft": {
+      "technique": "Upright chest and left lateral decubitus radiographs.",
+      "findings": "Large crescentic collections of free intraperitoneal air are present beneath the hemidiaphragms on the upright view and collect along the non-dependent right lateral abdominal wall over the liver on the lateral decubitus radiograph.",
+      "impression": "Pneumoperitoneum, concerning for hollow viscus perforation unless explained by recent abdominal surgery. Urgent direct communication with the clinical team is required."
+    },
+    "sourceDiagnosis": "Pneumoperitoneum (free intraperitoneal air)",
+    "sourceFindings": [
+      "Crescentic subdiaphragmatic free air on upright view",
+      "Mobile free intraperitoneal air over the liver on left lateral decubitus view"
+    ],
+    "additionalInterpretations": "Always verify surgical history (recent laparoscopy/laparotomy or peritoneal dialysis) before attributing pneumoperitoneum solely to perforation.",
+    "clinicalReview": null,
+    "linkedWorkflowRoute": "/templates"
+  },
+  {
+    "id": "xr-006",
+    "version": 1,
+    "title": "Abdominal radiograph 06 \u00b7 Distension and vomiting",
+    "modality": "X-ray",
+    "bodySystem": "Abdomen",
+    "difficulty": "Intermediate",
+    "minutes": 5,
+    "context": "Abdominal distension, cramping pain, and vomiting. Assess bowel gas pattern, caliber, mucosal folds, and air-fluid levels.",
+    "contextProvenance": "Educational abdominal radiograph vignette; clinical correlation and CT evaluation depend on local protocol.",
+    "creditLimitation": "Single upright abdominal radiograph; cannot exclude ischemia or pinpoint transition zone.",
+    "assessmentEligible": true,
+    "questions": [
+      {
+        "id": "bowel_type",
+        "label": "Which bowel segment is predominantly dilated?",
+        "section": "findings",
+        "kind": "select",
+        "options": [
+          {
+            "id": "small_bowel",
+            "label": "Central dilated small-bowel loops with valvulae conniventes",
+            "sentence": "Multiple centrally located dilated loops of small bowel are present with prominent valvulae conniventes."
+          },
+          {
+            "id": "colon_only",
+            "label": "Peripheral colonic dilation only (haustral folds)",
+            "sentence": "Predominant peripheral colonic dilation is seen."
+          },
+          {
+            "id": "normal",
+            "label": "Normal non-obstructive bowel gas pattern",
+            "sentence": "Normal non-obstructive bowel gas pattern."
+          },
+          {
+            "id": "uncertain",
+            "label": "Uncertain",
+            "sentence": "Bowel segment localization is uncertain."
+          }
+        ]
+      },
+      {
+        "id": "air_fluid",
+        "label": "What air-fluid level pattern is seen?",
+        "section": "findings",
+        "kind": "select",
+        "options": [
+          {
+            "id": "multiple_stepladder",
+            "label": "Multiple air-fluid levels at differential heights",
+            "sentence": "Multiple air-fluid levels at differential heights are demonstrated across dilated small-bowel loops."
+          },
+          {
+            "id": "none",
+            "label": "No air-fluid levels",
+            "sentence": "No air-fluid levels are visible."
+          },
+          {
+            "id": "uncertain",
+            "label": "Uncertain / not assessable",
+            "sentence": "Air-fluid levels cannot be reliably assessed."
+          }
+        ]
+      },
+      {
+        "id": "impression",
+        "label": "Most appropriate radiographic impression?",
+        "section": "impression",
+        "kind": "select",
+        "options": [
+          {
+            "id": "sbo",
+            "label": "Findings concerning for small-bowel obstruction; correlate clinically and consider CT if indicated",
+            "sentence": "Multiple dilated small-bowel loops with differential air-fluid levels, concerning for small-bowel obstruction. Clinical correlation and CT abdomen/pelvis may be considered to identify transition point and assess for complications."
+          },
+          {
+            "id": "constipation",
+            "label": "Fecal loading / constipation only",
+            "sentence": "Fecal loading without obstruction."
+          },
+          {
+            "id": "normal",
+            "label": "Normal abdominal radiograph",
+            "sentence": "No acute abdominal abnormality."
+          }
+        ]
+      }
+    ],
+    "hints": [
+      "Distinguish small bowel (central, thinner complete mucosal folds / valvulae conniventes) from colon (peripheral, thicker incomplete haustra).",
+      "Look for multiple horizontal air-fluid levels stacked in a step-ladder configuration.",
+      "Remember radiographic limits: plain film can suggest SBO, but CT abdomen/pelvis is needed to define the transition zone and rule out closed-loop ischemia."
+    ],
+    "assets": [
+      {
+        "path": "/quiz-images/xr-006-sbo.jpg",
+        "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/13/Duenndarmileus_Chiasamen_-_Roe_-_0001.jpg",
+        "label": "Upright abdominal radiograph",
+        "attribution": "Duenndarmileus Chiasamen - Roe - 0001.jpg \u2014 Hellerhoff (CC BY-SA 3.0).",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Duenndarmileus_Chiasamen_-_Roe_-_0001.jpg",
+        "license": {
+          "name": "CC BY-SA 3.0",
+          "url": "https://creativecommons.org/licenses/by-sa/3.0"
+        },
+        "modifications": [
+          "Displayed unmodified from Wikimedia Commons."
+        ]
+      }
+    ],
+    "conflicts": [
+      {
+        "when": {
+          "bowel_type": "normal",
+          "impression": "sbo"
+        },
+        "message": "Findings report normal bowel gas while Impression reports small-bowel obstruction."
+      }
+    ],
+    "rubric": [
+      {
+        "id": "dilated-small-bowel",
+        "title": "Recognize dilated central small-bowel loops",
+        "expected": {
+          "bowel_type": [
+            "small_bowel"
+          ]
+        },
+        "explanation": "Centrally located dilated loops with thin complete folds (valvulae conniventes) indicate small-bowel dilation.",
+        "wording": "Multiple dilated central loops of small bowel with prominent valvulae conniventes."
+      },
+      {
+        "id": "air-fluid-levels",
+        "title": "Identify multiple differential air-fluid levels",
+        "expected": {
+          "air_fluid": [
+            "multiple_stepladder"
+          ]
+        },
+        "explanation": "Multiple air-fluid levels at differing heights across dilated small-bowel loops support mechanical small-bowel obstruction over simple ileus.",
+        "wording": "Multiple step-ladder air-fluid levels at differential heights."
+      },
+      {
+        "id": "sbo-impression",
+        "title": "Suggest SBO and note role of CT for transition zone / ischemia",
+        "expected": {
+          "impression": [
+            "sbo"
+          ]
+        },
+        "explanation": "Plain radiographs cannot localize the transition point or exclude bowel ischemia; CT abdomen/pelvis with IV contrast is the ACR first-line test when SBO is suspected.",
+        "wording": "Findings concerning for small-bowel obstruction; correlate clinically and consider CT abdomen/pelvis."
+      }
+    ],
+    "criticalErrors": [
+      {
+        "when": {
+          "impression": "normal"
+        },
+        "message": "Missed radiographic signs of small-bowel obstruction."
+      }
+    ],
+    "referenceDraft": {
+      "technique": "Single upright abdominal radiograph.",
+      "findings": "Multiple centrally located dilated loops of small bowel with prominent valvulae conniventes and multiple differential air-fluid levels. Limited evaluation for free intraperitoneal air or transition point on this single view.",
+      "impression": "Radiographic findings concerning for small-bowel obstruction. Clinical correlation is advised; CT abdomen/pelvis may be considered to identify the transition point and exclude strangulation or ischemia."
+    },
+    "sourceDiagnosis": "Small-bowel obstruction (SBO)",
+    "sourceFindings": [
+      "Dilated central small-bowel loops with valvulae conniventes",
+      "Multiple differential air-fluid levels"
+    ],
+    "additionalInterpretations": "Always inspect the hernial orifices and biliary tree (pneumobilia / gallstone ileus) on abdominal radiographs for SBO.",
+    "clinicalReview": null,
+    "linkedWorkflowRoute": "/templates"
+  },
+  {
+    "id": "xr-007",
+    "version": 1,
+    "title": "Hip radiograph 07 \u00b7 Fall in an older adult",
+    "modality": "X-ray",
+    "bodySystem": "Musculoskeletal",
+    "difficulty": "Advanced",
+    "minutes": 6,
+    "context": "79-year-old woman with persistent hip pain after a fall. Carefully trace the femoral neck cortex, trabecular lines, and Shenton\u2019s line.",
+    "contextProvenance": "Source Wikimedia clinical note (Mikael Haggstrom, M.D., CC0).",
+    "creditLimitation": "Single frontal hip view; lateral/cross-table view not supplied.",
+    "assessmentEligible": true,
+    "questions": [
+      {
+        "id": "fracture",
+        "label": "Is an acute or subacute proximal femoral fracture visible?",
+        "section": "findings",
+        "kind": "select",
+        "options": [
+          {
+            "id": "femoral_neck_impacted",
+            "label": "Yes \u2014 subtle impacted / compressive femoral neck fracture",
+            "sentence": "There is subtle cortical buckling and linear trabecular impaction/sclerosis across the femoral neck, consistent with an impacted femoral neck fracture."
+          },
+          {
+            "id": "displaced_shaft",
+            "label": "Displaced femoral shaft fracture",
+            "sentence": "There is a displaced femoral shaft fracture."
+          },
+          {
+            "id": "no_fracture",
+            "label": "No fracture visible",
+            "sentence": "No acute fracture is identified."
+          },
+          {
+            "id": "uncertain",
+            "label": "Equivocal / uncertain on single view",
+            "sentence": "Findings at the femoral neck are equivocal on this single view."
+          }
+        ]
+      },
+      {
+        "id": "pitfall",
+        "label": "If radiographs are equivocal or negative in an older patient who cannot bear weight after a fall, what is the ACR-preferred next step?",
+        "section": "impression",
+        "kind": "select",
+        "options": [
+          {
+            "id": "mri_hip",
+            "label": "MRI hip without IV contrast (or CT if MRI unavailable)",
+            "sentence": "If radiographic findings remain equivocal with persistent clinical suspicion for occult hip fracture, MRI hip without IV contrast is recommended."
+          },
+          {
+            "id": "discharge",
+            "label": "No further imaging is ever needed",
+            "sentence": "No further imaging indicated."
+          },
+          {
+            "id": "uncertain",
+            "label": "Uncertain",
+            "sentence": "Further imaging depends on clinical reassessment."
+          }
+        ]
+      }
+    ],
+    "hints": [
+      "Zoom in (+) on the superior and inferior cortex of the femoral neck \u2014 look for a subtle step-off or band of impaction sclerosis.",
+      "Impacted subcapital / femoral neck fractures frequently lack gross displacement and are one of the highest-stakes missed fractures on call.",
+      "Per ACR Appropriateness Criteria for Acute Hip Pain, MRI without IV contrast is Usually Appropriate when initial radiographs are negative/equivocal for suspected occult fracture."
+    ],
+    "assets": [
+      {
+        "path": "/quiz-images/xr-007-subtle-hip-fracture.jpg",
+        "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9a/X-ray_of_subtle_compressive_hip_fracture.jpg",
+        "label": "AP hip radiograph",
+        "attribution": "X-ray of subtle compressive hip fracture.jpg \u2014 Mikael Haggstrom, M.D. (CC0 1.0 Public Domain).",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:X-ray_of_subtle_compressive_hip_fracture.jpg",
+        "license": {
+          "name": "CC0 1.0",
+          "url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+        },
+        "modifications": [
+          "Displayed unmodified from Wikimedia Commons."
+        ]
+      }
+    ],
+    "conflicts": [],
+    "rubric": [
+      {
+        "id": "impacted-neck",
+        "title": "Detect subtle impacted femoral neck fracture",
+        "expected": {
+          "fracture": [
+            "femoral_neck_impacted"
+          ]
+        },
+        "explanation": "Subtle cortical discontinuity and a sclerotic band of trabecular impaction across the femoral neck indicate a compressive/impacted fracture.",
+        "wording": "Subtle impacted femoral neck fracture with trabecular impaction and cortical step-off."
+      },
+      {
+        "id": "occult-hip-pathway",
+        "title": "Know the occult hip fracture escalation pathway (MRI)",
+        "expected": {
+          "pitfall": [
+            "mri_hip"
+          ]
+        },
+        "explanation": "Even when radiographs look subtle or negative, persistent pain/inability to bear weight after a fall warrants MRI hip without IV contrast (or CT if MRI is contraindicated).",
+        "wording": "Consider orthopedic evaluation; MRI hip without IV contrast is preferred when radiographic findings are equivocal for occult hip fracture."
+      }
+    ],
+    "criticalErrors": [
+      {
+        "when": {
+          "fracture": "no_fracture",
+          "pitfall": "discharge"
+        },
+        "message": "High-risk miss: occult or impacted femoral neck fracture can displace if missed and discharged without MRI/CT escalation."
+      }
+    ],
+    "referenceDraft": {
+      "technique": "Single frontal radiograph of the hip; orthogonal lateral view is not supplied.",
+      "findings": "Subtle cortical disruption and a linear band of trabecular impaction/sclerosis traverse the femoral neck, consistent with an impacted femoral neck fracture. No hip dislocation.",
+      "impression": "Subtle impacted femoral neck fracture. Urgent orthopedic correlation is advised. (Note: when radiographs are equivocal for occult hip fracture, MRI hip without IV contrast is the preferred next study.)"
+    },
+    "sourceDiagnosis": "Subtle impacted (compressive) femoral neck fracture",
+    "sourceFindings": [
+      "Subtle femoral neck cortical disruption",
+      "Band of trabecular impaction/sclerosis across the femoral neck"
+    ],
+    "additionalInterpretations": "Always request orthogonal AP pelvis + cross-table lateral views in acute hip trauma.",
+    "clinicalReview": null,
+    "linkedWorkflowRoute": "/templates"
+  },
+  {
+    "id": "xr-008",
+    "version": 1,
+    "title": "Chest radiograph 08 \u00b7 Acute dyspnea",
+    "modality": "X-ray",
+    "bodySystem": "Chest",
+    "difficulty": "Intermediate",
+    "minutes": 5,
+    "context": "Acute dyspnea and hypoxemia. Describe the parenchymal distribution, pleural space, and avoid over-stating a single etiology without clinical context.",
+    "contextProvenance": "Educational radiograph adapted from Wikimedia Commons (CC BY-SA 4.0); clinical history intentionally concise.",
+    "creditLimitation": "Single frontal chest radiograph without prior comparison.",
+    "assessmentEligible": true,
+    "questions": [
+      {
+        "id": "pattern",
+        "label": "How is the pulmonary parenchymal abnormality best characterized?",
+        "section": "findings",
+        "kind": "select",
+        "options": [
+          {
+            "id": "bilateral_diffuse",
+            "label": "Diffuse bilateral perihilar / alveolar airspace opacities",
+            "sentence": "There are diffuse bilateral perihilar and lower-zone airspace opacities."
+          },
+          {
+            "id": "focal_mass",
+            "label": "Solitary peripheral pulmonary nodule",
+            "sentence": "A solitary peripheral pulmonary nodule is present."
+          },
+          {
+            "id": "clear",
+            "label": "Clear lungs",
+            "sentence": "The lungs are clear."
+          },
+          {
+            "id": "uncertain",
+            "label": "Uncertain",
+            "sentence": "Parenchymal evaluation is uncertain."
+          }
+        ]
+      },
+      {
+        "id": "pleura",
+        "label": "Assess the pleural spaces:",
+        "section": "findings",
+        "kind": "select",
+        "options": [
+          {
+            "id": "small_right_effusion",
+            "label": "Mild right pleural effusion; no pneumothorax",
+            "sentence": "There is mild blunting of the right costophrenic angle consistent with a small right pleural effusion. No pneumothorax is seen."
+          },
+          {
+            "id": "pneumothorax",
+            "label": "Large pneumothorax",
+            "sentence": "A large pneumothorax is present."
+          },
+          {
+            "id": "uncertain",
+            "label": "Uncertain",
+            "sentence": "Pleural spaces are difficult to assess."
+          }
+        ]
+      },
+      {
+        "id": "impression",
+        "label": "Most disciplined clinical impression?",
+        "section": "impression",
+        "kind": "select",
+        "options": [
+          {
+            "id": "edema_differential",
+            "label": "Diffuse bilateral airspace opacities with mild right effusion \u2014 pulmonary edema vs. ARDS / multifocal infection",
+            "sentence": "Diffuse bilateral airspace opacities with a small right pleural effusion, most compatible with pulmonary edema (cardiogenic or non-cardiogenic); multifocal pneumonia or aspiration are secondary considerations depending on clinical context."
+          },
+          {
+            "id": "normal",
+            "label": "Normal chest radiograph",
+            "sentence": "Normal chest radiograph."
+          },
+          {
+            "id": "uncertain",
+            "label": "Indeterminate study",
+            "sentence": "Indeterminate chest radiograph."
+          }
+        ]
+      }
+    ],
+    "hints": [
+      "Evaluate symmetry: are the opacities unilateral/lobar or diffuse and bilateral?",
+      "Check both costophrenic angles \u2014 note mild blunting on the right.",
+      "Good radiology reporting gives the imaging pattern first (pulmonary edema) while acknowledging that cardiogenic vs. non-cardiogenic causes (e.g., neurogenic edema, ARDS) require clinical correlation."
+    ],
+    "assets": [
+      {
+        "path": "/quiz-images/xr-008-pulmonary-edema.jpg",
+        "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c2/Neurogenic_Pulmonary_Edema.jpg",
+        "label": "Frontal chest radiograph",
+        "attribution": "Neurogenic Pulmonary Edema.jpg \u2014 Moustafa A. Mansour (CC BY-SA 4.0).",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Neurogenic_Pulmonary_Edema.jpg",
+        "license": {
+          "name": "CC BY-SA 4.0",
+          "url": "https://creativecommons.org/licenses/by-sa/4.0"
+        },
+        "modifications": [
+          "Displayed unmodified from Wikimedia Commons."
+        ]
+      }
+    ],
+    "conflicts": [
+      {
+        "when": {
+          "pattern": "clear",
+          "impression": "edema_differential"
+        },
+        "message": "Findings describe clear lungs while Impression reports diffuse pulmonary edema."
+      }
+    ],
+    "rubric": [
+      {
+        "id": "bilateral-opacities",
+        "title": "Identify diffuse bilateral airspace opacities",
+        "expected": {
+          "pattern": [
+            "bilateral_diffuse"
+          ]
+        },
+        "explanation": "Bilateral symmetric perihilar and alveolar opacities represent a classic pulmonary edema pattern.",
+        "wording": "Diffuse bilateral airspace opacities, most pronounced centrally."
+      },
+      {
+        "id": "right-effusion",
+        "title": "Note small right pleural effusion and exclude pneumothorax",
+        "expected": {
+          "pleura": [
+            "small_right_effusion"
+          ]
+        },
+        "explanation": "Mild blunting of the right costophrenic angle indicates a small right pleural effusion without pneumothorax.",
+        "wording": "Mild right costophrenic blunting consistent with a small right pleural effusion; no pneumothorax."
+      },
+      {
+        "id": "disciplined-differential",
+        "title": "Keep differential clinically anchored (edema vs. non-cardiogenic / infection)",
+        "expected": {
+          "impression": [
+            "edema_differential"
+          ]
+        },
+        "explanation": "Cardiogenic and non-cardiogenic pulmonary edema (such as neurogenic edema or ARDS) can appear identical radiographically; stating the pattern with clinical correlation is gold-standard attending style.",
+        "wording": "Diffuse bilateral airspace opacities with mild right pleural effusion, favoring pulmonary edema (cardiogenic vs. non-cardiogenic); correlate clinically."
+      }
+    ],
+    "criticalErrors": [
+      {
+        "when": {
+          "impression": "normal"
+        },
+        "message": "Missed diffuse bilateral airspace disease / pulmonary edema."
+      }
+    ],
+    "referenceDraft": {
+      "technique": "Single frontal chest radiograph.",
+      "findings": "Diffuse bilateral airspace and ground-glass opacities are present throughout both lungs. Mild blunting of the right costophrenic angle suggests a small right pleural effusion. No pneumothorax.",
+      "impression": "Diffuse bilateral airspace opacities with a small right pleural effusion, most compatible with pulmonary edema (cardiogenic or non-cardiogenic); multifocal infection is a secondary consideration depending on clinical context."
+    },
+    "sourceDiagnosis": "Diffuse bilateral pulmonary edema",
+    "sourceFindings": [
+      "Diffuse bilateral alveolar/ground-glass opacities",
+      "Small right pleural effusion",
+      "No pneumothorax"
+    ],
+    "additionalInterpretations": "Without clinical history, radiographs cannot reliably separate cardiogenic from non-cardiogenic (e.g., neurogenic) pulmonary edema.",
+    "clinicalReview": null,
+    "linkedWorkflowRoute": "/templates"
   }
 ]
