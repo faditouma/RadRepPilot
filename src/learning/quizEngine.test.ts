@@ -65,12 +65,22 @@ describe('client-side X-ray quiz engine', () => {
     expect(answerIssues(fixtureCase, { finding: 'none', impression: 'positive' })).toContain('Incompatible selections');
   });
 
-  it('evaluates rubric alignment client-side and loads all verified X-ray cases with valid image URLs', () => {
+  it('evaluates rubric alignment client-side and loads all verified multi-modality cases with valid image URLs and CT/MRI stacks', () => {
     const result = evaluateCaseAnswers(fixtureCase, { finding: 'present' });
     expect(result.alignedCount).toBe(1);
     expect(result.items[0].status).toBe('aligned');
 
-    expect(cases.length).toBeGreaterThanOrEqual(8);
+    expect(cases.length).toBeGreaterThanOrEqual(16);
+
+    const modalities = new Set(cases.map((c) => c.modality));
+    expect(modalities.has('CT')).toBe(true);
+    expect(modalities.has('MRI')).toBe(true);
+    expect(modalities.has('Ultrasound')).toBe(true);
+    expect(modalities.has('X-ray')).toBe(true);
+
+    const ctPe = cases.find((c) => c.id === 'ct-001');
+    expect(ctPe?.assets[0]?.slices?.length ?? 0).toBeGreaterThanOrEqual(20);
+
     for (const study of cases) {
       expect(study.assets.length).toBeGreaterThan(0);
       expect(study.questions.length).toBeGreaterThan(0);
@@ -79,6 +89,12 @@ describe('client-side X-ray quiz engine', () => {
         expect(asset.imageUrl).toMatch(/^https:\/\/upload\.wikimedia\.org\//);
         expect(asset.license.name).toBeTruthy();
         expect(asset.sourceUrl).toMatch(/^https:\/\//);
+        if (asset.slices) {
+          expect(asset.slices.length).toBeGreaterThan(1);
+          for (const sliceUrl of asset.slices) {
+            expect(sliceUrl).toMatch(/^https:\/\/upload\.wikimedia\.org\//);
+          }
+        }
       }
     }
   });

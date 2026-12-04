@@ -23,7 +23,7 @@ export function PublicHome() {
           <h1>{text('Active radiology practice and imaging selection.')}</h1>
           <p>
             {text(
-              'Choose the right study with evidence-based guidance, read real radiographs, and compare your draft report side-by-side against attending review.',
+              'Choose the right study with evidence-based guidance, scroll real CT & MRI stacks and read radiographs, and compare your draft report side-by-side against attending review.',
             )}
           </p>
           <div className="v2-hero-actions">
@@ -52,12 +52,13 @@ export function PublicHome() {
           <h2>{text('Case Studio')}</h2>
           <p>
             {text(
-              'Inspect 8 on-call radiographs with PACS-style windowing, commit findings, and compare against attending reference reports.',
+              'Scroll real CT & MRI stacks, inspect ultrasound and on-call radiographs with PACS-style windowing, commit findings, and compare against attending reference reports.',
             )}
           </p>
           <div className="v2-door-meta">
-            <span>{text('8 On-call cases')}</span>
-            <span>{text('Side-by-side attending diff')}</span>
+            <span>{text('16 Multi-modality cases')}</span>
+            <span>{text('Scrollable CT & MRI')}</span>
+            <span>{text('US & X-ray')}</span>
             <span>{text('Faculty review sheet')}</span>
           </div>
           <span className="v2-door-cta">{text('Start practicing cases →')}</span>

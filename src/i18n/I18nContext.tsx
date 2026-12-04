@@ -562,6 +562,58 @@ const frenchText: Record<string, string> = {
   'Target lesion': 'Lésion cible',
   'Baseline (mm)': 'Initial (mm)',
   'Current (mm)': 'Actuel (mm)',
+
+  // v2 Multi-Modality Scrollable Case Studio
+  CT: 'TDM',
+  'Choose the right study with evidence-based guidance, scroll real CT & MRI stacks and read radiographs, and compare your draft report side-by-side against attending review.':
+    "Choisissez l'examen approprié grâce à des repères fondés sur les preuves, parcourez de vraies séries TDM et IRM ainsi que des radiographies, et comparez votre rapport à la révision du patron.",
+  'Scroll real CT & MRI stacks, inspect ultrasound and on-call radiographs with PACS-style windowing, commit findings, and compare against attending reference reports.':
+    "Parcourez de vraies coupes TDM et IRM, analysez des échographies et radiographies de garde avec fenêtrage PACS, consignez vos constatations et comparez-les aux rapports de référence.",
+  '16 Multi-modality cases': '16 cas multimodaux',
+  'Scrollable CT & MRI': 'Séries TDM et IRM',
+  'US & X-ray': 'Écho et radiographie',
+  'Multi-Modality Call Practice': 'Pratique multimodale de garde',
+  Cases: 'cas',
+  'Scroll real CT & MRI stacks, inspect ultrasound and radiographs, commit findings, and compare side-by-side against attending review.':
+    'Parcourez de vraies séries TDM et IRM, inspectez des échographies et radiographies, consignez vos constatations et comparez-les à la révision du patron.',
+  'Filter cases by modality': 'Filtrer les cas par modalité',
+  slices: 'coupes',
+  'Scrollable stack': 'Série déroulante',
+  Slice: 'Coupe',
+  Image: 'Image',
+  Cine: 'Ciné',
+  Pause: 'Pause',
+  Invert: 'Inverser',
+  'Exit fullscreen': 'Quitter le plein écran',
+  Fullscreen: 'Plein écran',
+  Brightness: 'Luminosité',
+  Contrast: 'Contraste',
+  Default: 'Par défaut',
+  'High Contrast': 'Contraste élevé',
+  Soft: 'Doux',
+  Bright: 'Lumineux',
+  'Loading study…': "Chargement de l'examen…",
+  'The image could not load. Check your connection or retry.':
+    "L'image n'a pas pu se charger. Vérifiez votre connexion ou réessayez.",
+  'Retry image': "Réessayer l'image",
+  'Scroll through slices': 'Parcourir les coupes',
+  'SCROLL WHEEL · SLIDER · SPACE CINE': 'MOLETTE · CURSEUR · ESPACE CINÉ',
+  'DRAG TO PAN · +/− ZOOM': 'GLISSER · +/− ZOOM',
+  'Mouse wheel or slider to scroll slices · Drag to pan · 0 to reset':
+    'Molette ou curseur pour défiler les coupes · Glisser pour déplacer · 0 pour réinitialiser',
+  'Drag to pan · +/− to zoom · 0 to reset':
+    'Glisser pour déplacer · +/− pour zoomer · 0 pour réinitialiser',
+  'Check imaging guidance: Suspected Pulmonary Embolism':
+    "Voir l'orientation clinique : Embolie pulmonaire suspectée",
+  'Check imaging guidance: Right Lower Quadrant Pain':
+    "Voir l'orientation clinique : Douleur de la fosse iliaque droite",
+  'Check imaging guidance: Headache': "Voir l'orientation clinique : Céphalée",
+  'Check imaging guidance: Brain Tumors': "Voir l'orientation clinique : Tumeurs cérébrales",
+  'Check imaging guidance: Knee Pain': "Voir l'orientation clinique : Douleur du genou",
+  'Check imaging guidance: Right Upper Quadrant Pain':
+    "Voir l'orientation clinique : Douleur de l'hypochondre droit",
+  'Check imaging guidance: Flank Pain / Renal Colic':
+    "Voir l'orientation clinique : Douleur du flanc / colique néphrétique",
 };
 
 export function translateInterfaceText(english: string, language: InterfaceLanguage): string {

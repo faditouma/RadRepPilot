@@ -1,10 +1,21 @@
 import { useEffect, useRef, useState } from 'react';
 import type { QuizCase } from './quizEngine';
+import { useI18n } from '../i18n/I18nContext';
+
+const WINDOW_PRESETS = [
+  { id: 'default', label: 'Default', brightness: 100, contrast: 100 },
+  { id: 'contrast', label: 'High Contrast', brightness: 96, contrast: 138 },
+  { id: 'soft', label: 'Soft', brightness: 108, contrast: 92 },
+  { id: 'bright', label: 'Bright', brightness: 128, contrast: 118 },
+] as const;
 
 export function RadiographViewer({ study }: { study: QuizCase }) {
+  const { text } = useI18n();
   const box = useRef<HTMLDivElement>(null);
   const drag = useRef<{ x: number; y: number; px: number; py: number } | null>(null);
   const [view, setView] = useState(0);
+  const [sliceIndex, setSliceIndex] = useState(0);
+  const [cinePlaying, setCinePlaying] = useState(false);
   const [scale, setScale] = useState(1);
   const [pan, setPan] = useState({ x: 0, y: 0 });
   const [brightness, setBrightness] = useState(100);
@@ -14,6 +25,11 @@ export function RadiographViewer({ study }: { study: QuizCase }) {
   const [error, setError] = useState(false);
   const [fullscreen, setFullscreen] = useState(false);
   const [retry, setRetry] = useState(0);
+
+  const asset = study.assets[view] || study.assets[0];
+  const slices = asset?.slices && asset.slices.length > 1 ? asset.slices : null;
+  const isStack = Boolean(slices && slices.length > 1);
+  const totalSlices = slices ? slices.length : 1;
 
   const resetView = () => {
     setScale(1);
@@ -25,15 +41,55 @@ export function RadiographViewer({ study }: { study: QuizCase }) {
 
   useEffect(() => {
     setView(0);
+    setCinePlaying(false);
     resetView();
   }, [study.id]);
 
   useEffect(() => {
+    const startSlice = slices ? Math.floor(slices.length / 2) : 0;
+    setSliceIndex(startSlice);
+    setCinePlaying(false);
     setScale(1);
     setPan({ x: 0, y: 0 });
     setLoaded(false);
     setError(false);
-  }, [view, study.id]);
+  }, [view, study.id]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Preload neighboring stack slices for smooth mouse-wheel scrolling
+  useEffect(() => {
+    if (!slices || typeof Image === 'undefined') return;
+    const indices: number[] = [];
+    for (let offset = -4; offset <= 6; offset += 1) {
+      const idx = sliceIndex + offset;
+      if (idx >= 0 && idx < slices.length) indices.push(idx);
+    }
+    indices.forEach((idx) => {
+      const img = new Image();
+      img.src = slices[idx];
+    });
+  }, [sliceIndex, slices]);
+
+  // Background warm-up of all slices when a stack case opens
+  useEffect(() => {
+    if (!slices || typeof Image === 'undefined') return;
+    const preloads = slices.map((url) => {
+      const img = new Image();
+      img.src = url;
+      return img;
+    });
+    return () => {
+      preloads.length = 0;
+    };
+  }, [slices]);
+
+  // Cine loop timer
+  useEffect(() => {
+    if (!cinePlaying || !isStack) return;
+    const timer = window.setInterval(() => {
+      setSliceIndex((prev) => (prev + 1) % totalSlices);
+    }, 220);
+    return () => window.clearInterval(timer);
+  }, [cinePlaying, isStack, totalSlices]);
 
   useEffect(() => {
     const update = () => setFullscreen(document.fullscreenElement === box.current);
@@ -41,7 +97,13 @@ export function RadiographViewer({ study }: { study: QuizCase }) {
     return () => document.removeEventListener('fullscreenchange', update);
   }, []);
 
-  const changeScale = (delta: number) => setScale((s) => Math.max(0.5, Math.min(5, Number((s + delta).toFixed(2)))));
+  const changeScale = (delta: number) =>
+    setScale((s) => Math.max(0.5, Math.min(5, Number((s + delta).toFixed(2)))));
+
+  const stepSlice = (delta: number) => {
+    if (!isStack) return;
+    setSliceIndex((prev) => Math.max(0, Math.min(totalSlices - 1, prev + delta)));
+  };
 
   const clampPan = (x: number, y: number) => {
     const r = box.current?.getBoundingClientRect();
@@ -53,18 +115,32 @@ export function RadiographViewer({ study }: { study: QuizCase }) {
     });
   };
 
-  const asset = study.assets[view] || study.assets[0];
-  const srcBase = asset?.imageUrl || asset?.path || '';
-  const imageSrc = retry ? `${srcBase}${srcBase.includes('?') ? '&' : '?'}retry=${retry}` : srcBase;
+  const currentSrcBase = isStack && slices ? slices[Math.min(sliceIndex, slices.length - 1)] : asset?.imageUrl || asset?.path || '';
+  const imageSrc = retry
+    ? `${currentSrcBase}${currentSrcBase.includes('?') ? '&' : '?'}retry=${retry}`
+    : currentSrcBase;
   const filterCss = `brightness(${brightness}%) contrast(${contrast}%)${inverted ? ' invert(1)' : ''}`;
 
   return (
     <div className="lrn-viewer" ref={box}>
       <div className="lrn-viewer-toolbar">
         <span>
-          Image {view + 1} of {study.assets.length} · {Math.round(scale * 100)}%
+          {isStack
+            ? `${text(study.modality)} · ${text('Slice')} ${sliceIndex + 1} / ${totalSlices}`
+            : `${text(study.modality)} · ${text('Image')} ${view + 1} / ${study.assets.length}`}{' '}
+          · {Math.round(scale * 100)}%
         </span>
         <div className="lrn-viewer-controls">
+          {isStack ? (
+            <button
+              aria-pressed={cinePlaying}
+              className={cinePlaying ? 'active' : ''}
+              onClick={() => setCinePlaying((p) => !p)}
+              type="button"
+            >
+              {cinePlaying ? `⏸ ${text('Pause')}` : `▶ ${text('Cine')}`}
+            </button>
+          ) : null}
           <button aria-label="Zoom out" onClick={() => changeScale(-0.25)} type="button">
             −
           </button>
@@ -72,10 +148,10 @@ export function RadiographViewer({ study }: { study: QuizCase }) {
             +
           </button>
           <button aria-pressed={inverted} onClick={() => setInverted((v) => !v)} type="button">
-            Invert
+            {text('Invert')}
           </button>
           <button onClick={resetView} type="button">
-            Reset
+            {text('Reset')}
           </button>
           <button
             onClick={async () => {
@@ -83,57 +159,90 @@ export function RadiographViewer({ study }: { study: QuizCase }) {
                 if (fullscreen) await document.exitFullscreen();
                 else await box.current?.requestFullscreen();
               } catch {
-                // Fullscreen not supported in current browser context.
+                // Fullscreen unavailable
               }
             }}
             type="button"
           >
-            {fullscreen ? 'Exit fullscreen' : 'Fullscreen'}
+            {fullscreen ? text('Exit fullscreen') : text('Fullscreen')}
           </button>
         </div>
       </div>
 
       <div className="lrn-window-bar">
-        <label>
-          <span>Brightness</span>
-          <input
-            aria-label="Brightness"
-            max={180}
-            min={40}
-            onChange={(e) => setBrightness(Number(e.target.value))}
-            type="range"
-            value={brightness}
-          />
-        </label>
-        <label>
-          <span>Contrast</span>
-          <input
-            aria-label="Contrast"
-            max={200}
-            min={50}
-            onChange={(e) => setContrast(Number(e.target.value))}
-            type="range"
-            value={contrast}
-          />
-        </label>
+        <div className="lrn-window-sliders">
+          <label>
+            <span>{text('Brightness')}</span>
+            <input
+              aria-label="Brightness"
+              max={180}
+              min={40}
+              onChange={(e) => setBrightness(Number(e.target.value))}
+              type="range"
+              value={brightness}
+            />
+          </label>
+          <label>
+            <span>{text('Contrast')}</span>
+            <input
+              aria-label="Contrast"
+              max={200}
+              min={50}
+              onChange={(e) => setContrast(Number(e.target.value))}
+              type="range"
+              value={contrast}
+            />
+          </label>
+        </div>
+        <div className="lrn-preset-pills">
+          {WINDOW_PRESETS.map((preset) => (
+            <button
+              className={brightness === preset.brightness && contrast === preset.contrast ? 'active' : ''}
+              key={preset.id}
+              onClick={() => {
+                setBrightness(preset.brightness);
+                setContrast(preset.contrast);
+              }}
+              type="button"
+            >
+              {text(preset.label)}
+            </button>
+          ))}
+        </div>
       </div>
 
       <div
         className="lrn-image-canvas"
         role="region"
-        aria-label="Radiograph: zoom with controls, drag to pan"
+        aria-label={
+          isStack
+            ? 'Cross-sectional stack: scroll mouse wheel to change slices, drag to pan'
+            : 'Medical image: zoom with controls, drag to pan'
+        }
         tabIndex={0}
+        onWheel={(e) => {
+          if (!isStack) return;
+          e.preventDefault();
+          setCinePlaying(false);
+          stepSlice(e.deltaY > 0 ? 1 : -1);
+        }}
         onKeyDown={(e) => {
-          if (['+', '=', '-', '0', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(e.key)) {
+          if (['+', '=', '-', '0', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', ' '].includes(e.key)) {
             e.preventDefault();
           }
           if (['+', '='].includes(e.key)) changeScale(0.25);
           if (e.key === '-') changeScale(-0.25);
           if (e.key === '0') resetView();
-          if (e.key === 'ArrowLeft') clampPan(pan.x - 40, pan.y);
-          if (e.key === 'ArrowRight') clampPan(pan.x + 40, pan.y);
-          if (e.key === 'ArrowUp') clampPan(pan.x, pan.y - 40);
-          if (e.key === 'ArrowDown') clampPan(pan.x, pan.y + 40);
+          if (e.key === ' ' && isStack) setCinePlaying((p) => !p);
+          if (isStack) {
+            if (e.key === 'ArrowDown' || e.key === 'ArrowRight') stepSlice(1);
+            if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') stepSlice(-1);
+          } else {
+            if (e.key === 'ArrowLeft') clampPan(pan.x - 40, pan.y);
+            if (e.key === 'ArrowRight') clampPan(pan.x + 40, pan.y);
+            if (e.key === 'ArrowUp') clampPan(pan.x, pan.y - 40);
+            if (e.key === 'ArrowDown') clampPan(pan.x, pan.y + 40);
+          }
         }}
         onPointerDown={(e) => {
           e.currentTarget.setPointerCapture(e.pointerId);
@@ -153,12 +262,12 @@ export function RadiographViewer({ study }: { study: QuizCase }) {
       >
         {!loaded && !error ? (
           <p className="lrn-image-status" role="status">
-            Loading radiograph…
+            {text('Loading study…')}
           </p>
         ) : null}
         {error ? (
           <div className="lrn-image-status" role="alert">
-            <p>The radiograph could not load. Check your internet connection or retry.</p>
+            <p>{text('The image could not load. Check your connection or retry.')}</p>
             <button
               onClick={() => {
                 setError(false);
@@ -167,17 +276,20 @@ export function RadiographViewer({ study }: { study: QuizCase }) {
               }}
               type="button"
             >
-              Retry image
+              {text('Retry image')}
             </button>
           </div>
         ) : null}
         {asset ? (
           <img
-            key={`${asset.path}-${retry}`}
+            key={`${isStack ? asset.path : currentSrcBase}-${retry}`}
             src={imageSrc}
-            alt={`${study.title} — ${asset.label}`}
+            alt={`${study.title} — ${asset.label}${isStack ? ` (${sliceIndex + 1}/${totalSlices})` : ''}`}
             draggable={false}
-            onLoad={() => setLoaded(true)}
+            onLoad={() => {
+              setLoaded(true);
+              setError(false);
+            }}
             onError={() => setError(true)}
             style={{
               transform: `translate(${pan.x}px, ${pan.y}px) scale(${scale})`,
@@ -187,7 +299,62 @@ export function RadiographViewer({ study }: { study: QuizCase }) {
             }}
           />
         ) : null}
+
+        {/* DICOM-style corner HUD */}
+        <span className="lrn-hud tl" aria-hidden="true">
+          {study.modality.toUpperCase()} · {asset?.seriesLabel || asset?.label}
+        </span>
+        {isStack ? (
+          <span className="lrn-hud tr" aria-hidden="true">
+            IM {sliceIndex + 1}/{totalSlices}
+          </span>
+        ) : null}
+        <span className="lrn-hud bl" aria-hidden="true">
+          {isStack ? text('SCROLL WHEEL · SLIDER · SPACE CINE') : text('DRAG TO PAN · +/− ZOOM')}
+        </span>
       </div>
+
+      {isStack ? (
+        <div className="lrn-stack-bar">
+          <button
+            aria-label="Previous slice"
+            disabled={sliceIndex <= 0}
+            onClick={() => {
+              setCinePlaying(false);
+              stepSlice(-1);
+            }}
+            type="button"
+          >
+            ◀
+          </button>
+          <input
+            aria-label={text('Scroll through slices')}
+            className="lrn-slice-slider"
+            max={totalSlices - 1}
+            min={0}
+            onChange={(e) => {
+              setCinePlaying(false);
+              setSliceIndex(Number(e.target.value));
+            }}
+            type="range"
+            value={sliceIndex}
+          />
+          <button
+            aria-label="Next slice"
+            disabled={sliceIndex >= totalSlices - 1}
+            onClick={() => {
+              setCinePlaying(false);
+              stepSlice(1);
+            }}
+            type="button"
+          >
+            ▶
+          </button>
+          <span className="lrn-slice-counter">
+            {sliceIndex + 1} / {totalSlices}
+          </span>
+        </div>
+      ) : null}
 
       <div className="lrn-view-bar">
         <div className="lrn-view-buttons">
@@ -203,7 +370,11 @@ export function RadiographViewer({ study }: { study: QuizCase }) {
             </button>
           ))}
         </div>
-        <span className="lrn-viewer-hint">Drag to pan · +/− to zoom · 0 to reset</span>
+        <span className="lrn-viewer-hint">
+          {isStack
+            ? text('Mouse wheel or slider to scroll slices · Drag to pan · 0 to reset')
+            : text('Drag to pan · +/− to zoom · 0 to reset')}
+        </span>
       </div>
     </div>
   );

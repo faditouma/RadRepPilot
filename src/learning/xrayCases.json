@@ -1,5 +1,1357 @@
 [
   {
+    "id": "ct-001",
+    "version": 1,
+    "title": "CTPA Chest \u00b7 Acute dyspnea and tachycardia",
+    "modality": "CT",
+    "bodySystem": "Chest",
+    "difficulty": "Intermediate",
+    "minutes": 6,
+    "context": "Acute dyspnea, pleuritic chest pain, and tachycardia. Scroll through the axial CT pulmonary angiogram (23 slices) to evaluate the central pulmonary arteries and cardiac chambers.",
+    "contextProvenance": "Educational call vignette paired with open-license CTPA stack (Hellerhoff, CC BY-SA 3.0).",
+    "creditLimitation": "Selected axial mediastinal-window CTPA stack; lung windows and full thorax not supplied.",
+    "assessmentEligible": true,
+    "questions": [
+      {
+        "id": "pe_status",
+        "label": "Is pulmonary embolism present on this CTPA stack?",
+        "section": "findings",
+        "kind": "select",
+        "options": [
+          {
+            "id": "saddle_pe",
+            "label": "Yes \u2014 large central saddle embolus straddling the pulmonary artery bifurcation",
+            "sentence": "A large saddle pulmonary embolus straddles the main pulmonary artery bifurcation with extension into the right and left main pulmonary arteries."
+          },
+          {
+            "id": "subsegmental_only",
+            "label": "Isolated peripheral subsegmental PE only",
+            "sentence": "Isolated subsegmental pulmonary embolism is present."
+          },
+          {
+            "id": "none",
+            "label": "No pulmonary embolism identified",
+            "sentence": "No pulmonary embolism is identified."
+          },
+          {
+            "id": "uncertain",
+            "label": "Uncertain / limited opacification",
+            "sentence": "Evaluation for pulmonary embolism is uncertain."
+          }
+        ]
+      },
+      {
+        "id": "distribution",
+        "label": "Describe laterality and proximal extent:",
+        "section": "findings",
+        "kind": "select",
+        "options": [
+          {
+            "id": "bilateral_central",
+            "label": "Bilateral central (main pulmonary artery bifurcation into right & left pulmonary arteries)",
+            "sentence": "Bilateral central thrombus extends across the main pulmonary artery bifurcation into the right and left main and lobar branches."
+          },
+          {
+            "id": "unilateral_right",
+            "label": "Unilateral right lobar branch only",
+            "sentence": "Thrombus is isolated to the right lobar pulmonary artery."
+          },
+          {
+            "id": "none",
+            "label": "No filling defect",
+            "sentence": "No intraluminal filling defect."
+          }
+        ]
+      },
+      {
+        "id": "communication",
+        "label": "What action belongs in the Impression / workflow on call?",
+        "section": "impression",
+        "kind": "select",
+        "options": [
+          {
+            "id": "urgent_pe",
+            "label": "Acute bilateral saddle pulmonary embolism \u2014 assess for right-heart strain & urgent clinical communication",
+            "sentence": "Acute large saddle pulmonary embolism with bilateral central extension. Correlate clinically for hemodynamic instability and right-heart strain; urgent direct communication with the treating team is indicated."
+          },
+          {
+            "id": "routine",
+            "label": "Routine non-urgent incidental finding",
+            "sentence": "Incidental non-urgent finding."
+          },
+          {
+            "id": "normal",
+            "label": "Negative CTPA",
+            "sentence": "No acute pulmonary embolism."
+          }
+        ]
+      }
+    ],
+    "hints": [
+      "Scroll through slices 5 to 14 at the level of the main pulmonary artery bifurcation (just below the aortic arch).",
+      "Look for a large low-attenuation filling defect straddling the bifurcation into both the right and left main pulmonary arteries (classic saddle embolus).",
+      "On every positive CTPA, check the RV/LV ratio, interventricular septal bowing, and IVC contrast reflux, and communicate immediately."
+    ],
+    "assets": [
+      {
+        "path": "/stack/File:Reitender Thrombus bei Lungenembolie - CT - axial - 001.jpg",
+        "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7f/Reitender_Thrombus_bei_Lungenembolie_-_CT_-_axial_-_012.jpg",
+        "slices": [
+          "https://upload.wikimedia.org/wikipedia/commons/5/56/Reitender_Thrombus_bei_Lungenembolie_-_CT_-_axial_-_001.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/6/68/Reitender_Thrombus_bei_Lungenembolie_-_CT_-_axial_-_002.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/9/9d/Reitender_Thrombus_bei_Lungenembolie_-_CT_-_axial_-_003.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/7/76/Reitender_Thrombus_bei_Lungenembolie_-_CT_-_axial_-_004.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/3/35/Reitender_Thrombus_bei_Lungenembolie_-_CT_-_axial_-_005.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/1/1a/Reitender_Thrombus_bei_Lungenembolie_-_CT_-_axial_-_006.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/1/1c/Reitender_Thrombus_bei_Lungenembolie_-_CT_-_axial_-_007.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/a/aa/Reitender_Thrombus_bei_Lungenembolie_-_CT_-_axial_-_008.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/d/dd/Reitender_Thrombus_bei_Lungenembolie_-_CT_-_axial_-_009.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/7/78/Reitender_Thrombus_bei_Lungenembolie_-_CT_-_axial_-_010.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/5/52/Reitender_Thrombus_bei_Lungenembolie_-_CT_-_axial_-_011.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/7/7f/Reitender_Thrombus_bei_Lungenembolie_-_CT_-_axial_-_012.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/d/d8/Reitender_Thrombus_bei_Lungenembolie_-_CT_-_axial_-_013.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/0/00/Reitender_Thrombus_bei_Lungenembolie_-_CT_-_axial_-_014.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/d/dd/Reitender_Thrombus_bei_Lungenembolie_-_CT_-_axial_-_015.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/5/56/Reitender_Thrombus_bei_Lungenembolie_-_CT_-_axial_-_016.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/0/0a/Reitender_Thrombus_bei_Lungenembolie_-_CT_-_axial_-_017.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/c/c3/Reitender_Thrombus_bei_Lungenembolie_-_CT_-_axial_-_018.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/a/a4/Reitender_Thrombus_bei_Lungenembolie_-_CT_-_axial_-_019.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/c/c5/Reitender_Thrombus_bei_Lungenembolie_-_CT_-_axial_-_020.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/c/ce/Reitender_Thrombus_bei_Lungenembolie_-_CT_-_axial_-_021.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/5/54/Reitender_Thrombus_bei_Lungenembolie_-_CT_-_axial_-_022.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/c/cf/Reitender_Thrombus_bei_Lungenembolie_-_CT_-_axial_-_023.jpg"
+        ],
+        "seriesLabel": "Axial CTPA (23 slices)",
+        "label": "Axial CTPA (23 slices)",
+        "attribution": "Reitender Thrombus bei Lungenembolie (CT axial series) \u2014 Hellerhoff (CC BY-SA 3.0).",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Reitender_Thrombus_bei_Lungenembolie_-_CT_-_axial_-_001.jpg",
+        "license": {
+          "name": "CC BY-SA 3.0",
+          "url": "https://creativecommons.org/licenses/by-sa/3.0"
+        },
+        "modifications": [
+          "Scrollable 23-slice stack streamed unmodified from Wikimedia Commons."
+        ]
+      }
+    ],
+    "conflicts": [
+      {
+        "when": {
+          "pe_status": "none",
+          "communication": "urgent_pe"
+        },
+        "message": "Findings report no PE while Impression reports saddle PE."
+      }
+    ],
+    "rubric": [
+      {
+        "id": "saddle-pe",
+        "title": "Identify central saddle pulmonary embolism",
+        "expected": {
+          "pe_status": [
+            "saddle_pe"
+          ],
+          "distribution": [
+            "bilateral_central"
+          ]
+        },
+        "explanation": "A large hypodense filling defect straddles the main pulmonary artery bifurcation and extends bilaterally into the right and left main pulmonary arteries.",
+        "wording": "Large acute saddle pulmonary embolus extending into the right and left main pulmonary arteries."
+      },
+      {
+        "id": "ctpa-action",
+        "title": "Assess right-heart strain & flag urgent communication",
+        "expected": {
+          "communication": [
+            "urgent_pe"
+          ]
+        },
+        "explanation": "Central/saddle PE carries high risk of hemodynamic decompensation; explicitly evaluate RV/LV enlargement and perform closed-loop urgent communication.",
+        "wording": "Acute saddle pulmonary embolism. Correlate for right-heart strain and hemodynamic stability; urgent direct communication performed."
+      }
+    ],
+    "criticalErrors": [
+      {
+        "when": {
+          "pe_status": "none"
+        },
+        "message": "Can\u2019t-miss life-threatening emergency: missed central saddle pulmonary embolism."
+      }
+    ],
+    "referenceDraft": {
+      "technique": "CT pulmonary angiogram (selected axial mediastinal-window stack).",
+      "findings": "A large low-attenuation saddle embolus straddles the main pulmonary artery bifurcation with bilateral extension into the right and left main and lobar pulmonary arteries. Assess cardiac chambers and full lung windows on complete dataset.",
+      "impression": "Acute large saddle pulmonary embolism with bilateral central pulmonary arterial involvement. Urgent direct clinical communication is indicated to guide immediate management and right-heart strain correlation."
+    },
+    "sourceDiagnosis": "Saddle pulmonary embolism",
+    "sourceFindings": [
+      "Large saddle thrombus straddling the main pulmonary artery bifurcation",
+      "Bilateral central extension into right and left pulmonary arteries"
+    ],
+    "additionalInterpretations": "Pair this case with the CTPA Structured Playbook and RV/LV Calculator in RadRepPilot Templates.",
+    "clinicalReview": null,
+    "linkedWorkflowRoute": "/templates"
+  },
+  {
+    "id": "ct-002",
+    "version": 1,
+    "title": "CT Abdomen/Pelvis \u00b7 RLQ pain (Satisfaction-of-Search)",
+    "modality": "CT",
+    "bodySystem": "Abdomen",
+    "difficulty": "Intermediate",
+    "minutes": 7,
+    "context": "Right lower quadrant pain and fever. Scroll through the full axial CT abdomen/pelvis stack (28 slices) \u2014 catch BOTH the acute surgical cause AND the notable congenital renal variant.",
+    "contextProvenance": "Educational call case paired with open-license axial CT stack (Hellerhoff, CC BY-SA 3.0).",
+    "creditLimitation": "Sampled axial IV-contrast CT stack; coronal reformats not supplied.",
+    "assessmentEligible": true,
+    "questions": [
+      {
+        "id": "rlq",
+        "label": "What acute inflammatory finding is present in the right lower quadrant?",
+        "section": "findings",
+        "kind": "select",
+        "options": [
+          {
+            "id": "appendicitis",
+            "label": "Dilated, thickened appendix with periappendiceal inflammatory stranding (acute appendicitis)",
+            "sentence": "In the right lower quadrant, the appendix is dilated and thick-walled with surrounding mesenteric fat stranding, consistent with acute appendicitis."
+          },
+          {
+            "id": "normal_rlq",
+            "label": "Normal appendix without RLQ inflammation",
+            "sentence": "No right lower quadrant inflammatory process is seen."
+          },
+          {
+            "id": "uncertain",
+            "label": "Uncertain",
+            "sentence": "Right lower quadrant evaluation is uncertain."
+          }
+        ]
+      },
+      {
+        "id": "incidental_renal",
+        "label": "Satisfaction-of-search check: What congenital renal anomaly is visible in the mid-abdomen?",
+        "section": "findings",
+        "kind": "select",
+        "options": [
+          {
+            "id": "horseshoe_kidney",
+            "label": "Horseshoe kidney (lower poles fused across midline anterior to the aorta/IVC)",
+            "sentence": "There is a horseshoe kidney with fusion of the lower renal poles by a parenchymal isthmus crossing anterior to the abdominal aorta and IVC."
+          },
+          {
+            "id": "solitary_kidney",
+            "label": "Absent left kidney (solitary right kidney)",
+            "sentence": "Solitary right kidney."
+          },
+          {
+            "id": "normal_kidneys",
+            "label": "Normal separate bilateral kidneys",
+            "sentence": "Both kidneys are normal in position and configuration."
+          },
+          {
+            "id": "uncertain",
+            "label": "Uncertain",
+            "sentence": "Renal configuration is uncertain."
+          }
+        ]
+      },
+      {
+        "id": "impression",
+        "label": "Complete attending impression?",
+        "section": "impression",
+        "kind": "select",
+        "options": [
+          {
+            "id": "both",
+            "label": "Acute appendicitis + incidental horseshoe kidney",
+            "sentence": "1. Acute appendicitis.\n2. Incidental horseshoe kidney."
+          },
+          {
+            "id": "appy_only",
+            "label": "Acute appendicitis only (omits renal variant)",
+            "sentence": "Acute appendicitis."
+          },
+          {
+            "id": "normal",
+            "label": "Normal CT abdomen/pelvis",
+            "sentence": "No acute abdominal abnormality."
+          }
+        ]
+      }
+    ],
+    "hints": [
+      "Scroll inferiorly into the right iliac fossa (slices 17\u201326) to trace the cecum and dilated thick-walled appendix with fat stranding.",
+      "Do NOT stop scrolling once you spot appendicitis! Scroll back up to the mid-abdomen (slices 6\u201314) and inspect the kidneys anterior to the aorta.",
+      "Notice the renal parenchyma crossing the midline anterior to the abdominal aorta \u2014 classic horseshoe kidney (important to document prior to any abdominal/pelvic surgery!)."
+    ],
+    "assets": [
+      {
+        "path": "/stack/File:Hufeisenniere 05 mit Appendizitis - CT - axial - 001.jpg",
+        "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/05/Hufeisenniere_05_mit_Appendizitis_-_CT_-_axial_-_029.jpg",
+        "slices": [
+          "https://upload.wikimedia.org/wikipedia/commons/c/cc/Hufeisenniere_05_mit_Appendizitis_-_CT_-_axial_-_001.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/4/40/Hufeisenniere_05_mit_Appendizitis_-_CT_-_axial_-_003.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/c/cd/Hufeisenniere_05_mit_Appendizitis_-_CT_-_axial_-_005.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/f/f0/Hufeisenniere_05_mit_Appendizitis_-_CT_-_axial_-_007.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/8/8e/Hufeisenniere_05_mit_Appendizitis_-_CT_-_axial_-_009.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/6/6b/Hufeisenniere_05_mit_Appendizitis_-_CT_-_axial_-_011.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/e/e7/Hufeisenniere_05_mit_Appendizitis_-_CT_-_axial_-_013.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/1/1c/Hufeisenniere_05_mit_Appendizitis_-_CT_-_axial_-_015.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/6/67/Hufeisenniere_05_mit_Appendizitis_-_CT_-_axial_-_017.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/0/07/Hufeisenniere_05_mit_Appendizitis_-_CT_-_axial_-_019.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/a/aa/Hufeisenniere_05_mit_Appendizitis_-_CT_-_axial_-_021.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/6/6e/Hufeisenniere_05_mit_Appendizitis_-_CT_-_axial_-_023.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/7/77/Hufeisenniere_05_mit_Appendizitis_-_CT_-_axial_-_025.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/9/98/Hufeisenniere_05_mit_Appendizitis_-_CT_-_axial_-_027.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/0/05/Hufeisenniere_05_mit_Appendizitis_-_CT_-_axial_-_029.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/d/d7/Hufeisenniere_05_mit_Appendizitis_-_CT_-_axial_-_031.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/b/b6/Hufeisenniere_05_mit_Appendizitis_-_CT_-_axial_-_033.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/3/31/Hufeisenniere_05_mit_Appendizitis_-_CT_-_axial_-_035.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/3/3c/Hufeisenniere_05_mit_Appendizitis_-_CT_-_axial_-_037.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/8/8f/Hufeisenniere_05_mit_Appendizitis_-_CT_-_axial_-_039.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/f/fc/Hufeisenniere_05_mit_Appendizitis_-_CT_-_axial_-_041.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/6/6a/Hufeisenniere_05_mit_Appendizitis_-_CT_-_axial_-_043.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/8/89/Hufeisenniere_05_mit_Appendizitis_-_CT_-_axial_-_045.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/9/90/Hufeisenniere_05_mit_Appendizitis_-_CT_-_axial_-_047.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/0/0e/Hufeisenniere_05_mit_Appendizitis_-_CT_-_axial_-_049.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/7/79/Hufeisenniere_05_mit_Appendizitis_-_CT_-_axial_-_051.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/e/ec/Hufeisenniere_05_mit_Appendizitis_-_CT_-_axial_-_053.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/c/ce/Hufeisenniere_05_mit_Appendizitis_-_CT_-_axial_-_056.jpg"
+        ],
+        "seriesLabel": "Axial CT Abdomen/Pelvis (28 slices)",
+        "label": "Axial CT Abdomen/Pelvis (28 slices)",
+        "attribution": "Hufeisenniere 05 mit Appendizitis (CT axial series) \u2014 Hellerhoff (CC BY-SA 3.0).",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hufeisenniere_05_mit_Appendizitis_-_CT_-_axial_-_001.jpg",
+        "license": {
+          "name": "CC BY-SA 3.0",
+          "url": "https://creativecommons.org/licenses/by-sa/3.0"
+        },
+        "modifications": [
+          "Scrollable 28-slice stack streamed unmodified from Wikimedia Commons."
+        ]
+      }
+    ],
+    "conflicts": [
+      {
+        "when": {
+          "rlq": "normal_rlq",
+          "impression": "both"
+        },
+        "message": "Findings report a normal RLQ while Impression reports appendicitis."
+      }
+    ],
+    "rubric": [
+      {
+        "id": "acute-appendicitis",
+        "title": "Identify acute appendicitis in the RLQ",
+        "expected": {
+          "rlq": [
+            "appendicitis"
+          ]
+        },
+        "explanation": "A dilated, fluid-filled, wall-thickened appendix with adjacent inflammatory fat stranding is present in the right lower quadrant.",
+        "wording": "Dilated, thick-walled appendix with periappendiceal stranding compatible with acute appendicitis."
+      },
+      {
+        "id": "horseshoe-kidney",
+        "title": "Avoid satisfaction of search: identify horseshoe kidney",
+        "expected": {
+          "incidental_renal": [
+            "horseshoe_kidney"
+          ],
+          "impression": [
+            "both"
+          ]
+        },
+        "explanation": "Fusion of the lower renal poles across the midline anterior to the aorta/IVC is a classic horseshoe kidney \u2014 essential to report for surgical planning and future procedures.",
+        "wording": "Incidental horseshoe kidney with parenchymal isthmus crossing anterior to the aorta."
+      }
+    ],
+    "criticalErrors": [
+      {
+        "when": {
+          "rlq": "normal_rlq"
+        },
+        "message": "Missed acute appendicitis in a symptomatic RLQ pain patient."
+      }
+    ],
+    "referenceDraft": {
+      "technique": "Contrast-enhanced CT of the abdomen and pelvis (axial stack).",
+      "findings": "Right lower quadrant shows a dilated, thick-walled appendix with surrounding periappendiceal inflammatory fat stranding. In the mid-abdomen, the lower poles of both kidneys are fused across the midline by a parenchymal isthmus anterior to the abdominal aorta and IVC (horseshoe kidney).",
+      "impression": "1. Acute appendicitis.\n2. Incidental horseshoe kidney."
+    },
+    "sourceDiagnosis": "Acute appendicitis with incidental horseshoe kidney",
+    "sourceFindings": [
+      "Dilated thick-walled appendix with RLQ inflammatory stranding",
+      "Horseshoe kidney with midline parenchymal isthmus anterior to aorta"
+    ],
+    "additionalInterpretations": "A classic teaching example of why every resident must finish their full systematic search pattern even after finding the primary acute diagnosis.",
+    "clinicalReview": null,
+    "linkedWorkflowRoute": "/templates"
+  },
+  {
+    "id": "ct-003",
+    "version": 1,
+    "title": "CT Head (+Contrast) \u00b7 Progressive headache & visual symptoms",
+    "modality": "CT",
+    "bodySystem": "Neuro",
+    "difficulty": "Intermediate",
+    "minutes": 6,
+    "context": "Progressive headache and focal neurologic symptoms. Scroll through the coronal contrast-enhanced head CT stack (26 slices) to localize the lesion (intra- vs extra-axial) and assess mass effect.",
+    "contextProvenance": "Educational neuro CT vignette paired with open-license coronal CT+C stack (Hellerhoff, CC BY-SA 3.0).",
+    "creditLimitation": "Coronal contrast-enhanced CT stack only; MRI brain provides definitive dural/parenchymal characterization.",
+    "assessmentEligible": true,
+    "questions": [
+      {
+        "id": "compartment",
+        "label": "Characterize the enhancing mass and its compartment:",
+        "section": "findings",
+        "kind": "select",
+        "options": [
+          {
+            "id": "extra_axial_meningioma",
+            "label": "Well-circumscribed, homogeneously enhancing extra-axial dural-based mass (sphenoid wing meningioma pattern)",
+            "sentence": "There is a large, well-circumscribed, homogeneously enhancing extra-axial mass based along the sphenoid wing / dura."
+          },
+          {
+            "id": "ring_enhancing_abscess",
+            "label": "Thin-walled centrally necrotic ring-enhancing intra-axial abscess",
+            "sentence": "A ring-enhancing intra-axial collection is seen."
+          },
+          {
+            "id": "none",
+            "label": "No intracranial mass",
+            "sentence": "No intracranial mass is identified."
+          },
+          {
+            "id": "uncertain",
+            "label": "Uncertain",
+            "sentence": "Compartment localization is uncertain."
+          }
+        ]
+      },
+      {
+        "id": "mass_effect",
+        "label": "Assess surrounding brain parenchyma and mass effect:",
+        "section": "findings",
+        "kind": "select",
+        "options": [
+          {
+            "id": "edema_shift",
+            "label": "Surrounding hypodense vasogenic edema with sulcal effacement and midline shift",
+            "sentence": "Extensive surrounding white-matter hypodensity represents vasogenic edema with local sulcal effacement, ventricular compression, and contralateral midline shift."
+          },
+          {
+            "id": "no_mass_effect",
+            "label": "No perilesional edema or mass effect",
+            "sentence": "No perilesional edema or mass effect."
+          },
+          {
+            "id": "uncertain",
+            "label": "Uncertain",
+            "sentence": "Mass effect is uncertain."
+          }
+        ]
+      },
+      {
+        "id": "impression",
+        "label": "Most appropriate clinical impression?",
+        "section": "impression",
+        "kind": "select",
+        "options": [
+          {
+            "id": "meningioma_ed",
+            "label": "Large extra-axial dural-based mass favoring sphenoid wing meningioma with vasogenic edema & mass effect; MRI & neurosurgical correlation advised",
+            "sentence": "Large homogeneously enhancing extra-axial mass along the sphenoid wing with extensive vasogenic edema and mass effect, most consistent with meningioma. Dedicated MRI brain and neurosurgical consultation are recommended."
+          },
+          {
+            "id": "normal",
+            "label": "Normal contrast head CT",
+            "sentence": "No acute intracranial abnormality."
+          }
+        ]
+      }
+    ],
+    "hints": [
+      "Scroll through slices 8 to 20 \u2014 look for a bright, homogeneously enhancing mass broadly based against the skull base / sphenoid wing.",
+      "Notice the broad dural base and skull-base relationship favoring an extra-axial lesion (meningioma).",
+      "Always report mass effect explicitly: vasogenic edema, ventricular compression, midline shift, and uncal/subfalcine herniation risk."
+    ],
+    "assets": [
+      {
+        "path": "/stack/File:Keilbeinmeningeom mit Oedem - CT - coronar mit KM - 001.jpg",
+        "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6b/Keilbeinmeningeom_mit_Oedem_-_CT_-_coronar_mit_KM_-_021.jpg",
+        "slices": [
+          "https://upload.wikimedia.org/wikipedia/commons/f/fa/Keilbeinmeningeom_mit_Oedem_-_CT_-_coronar_mit_KM_-_001.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/5/59/Keilbeinmeningeom_mit_Oedem_-_CT_-_coronar_mit_KM_-_002.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/1/1e/Keilbeinmeningeom_mit_Oedem_-_CT_-_coronar_mit_KM_-_004.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/0/0e/Keilbeinmeningeom_mit_Oedem_-_CT_-_coronar_mit_KM_-_005.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/6/61/Keilbeinmeningeom_mit_Oedem_-_CT_-_coronar_mit_KM_-_007.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/2/2e/Keilbeinmeningeom_mit_Oedem_-_CT_-_coronar_mit_KM_-_008.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/1/14/Keilbeinmeningeom_mit_Oedem_-_CT_-_coronar_mit_KM_-_010.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/9/9b/Keilbeinmeningeom_mit_Oedem_-_CT_-_coronar_mit_KM_-_011.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/6/61/Keilbeinmeningeom_mit_Oedem_-_CT_-_coronar_mit_KM_-_013.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/6/6a/Keilbeinmeningeom_mit_Oedem_-_CT_-_coronar_mit_KM_-_014.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/8/84/Keilbeinmeningeom_mit_Oedem_-_CT_-_coronar_mit_KM_-_016.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/0/0f/Keilbeinmeningeom_mit_Oedem_-_CT_-_coronar_mit_KM_-_017.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/7/73/Keilbeinmeningeom_mit_Oedem_-_CT_-_coronar_mit_KM_-_019.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/6/6b/Keilbeinmeningeom_mit_Oedem_-_CT_-_coronar_mit_KM_-_021.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/e/ed/Keilbeinmeningeom_mit_Oedem_-_CT_-_coronar_mit_KM_-_022.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/b/ba/Keilbeinmeningeom_mit_Oedem_-_CT_-_coronar_mit_KM_-_024.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/f/f5/Keilbeinmeningeom_mit_Oedem_-_CT_-_coronar_mit_KM_-_025.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/e/e3/Keilbeinmeningeom_mit_Oedem_-_CT_-_coronar_mit_KM_-_027.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/c/c5/Keilbeinmeningeom_mit_Oedem_-_CT_-_coronar_mit_KM_-_028.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/f/f9/Keilbeinmeningeom_mit_Oedem_-_CT_-_coronar_mit_KM_-_030.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/f/f0/Keilbeinmeningeom_mit_Oedem_-_CT_-_coronar_mit_KM_-_031.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/f/ff/Keilbeinmeningeom_mit_Oedem_-_CT_-_coronar_mit_KM_-_033.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/d/d8/Keilbeinmeningeom_mit_Oedem_-_CT_-_coronar_mit_KM_-_034.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/6/6d/Keilbeinmeningeom_mit_Oedem_-_CT_-_coronar_mit_KM_-_036.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/a/a6/Keilbeinmeningeom_mit_Oedem_-_CT_-_coronar_mit_KM_-_037.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/b/bc/Keilbeinmeningeom_mit_Oedem_-_CT_-_coronar_mit_KM_-_040.jpg"
+        ],
+        "seriesLabel": "Coronal CT Head +C (26 slices)",
+        "label": "Coronal CT Head +C (26 slices)",
+        "attribution": "Keilbeinmeningeom mit Oedem (CT coronar mit KM series) \u2014 Hellerhoff (CC BY-SA 3.0).",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Keilbeinmeningeom_mit_Oedem_-_CT_-_coronar_mit_KM_-_001.jpg",
+        "license": {
+          "name": "CC BY-SA 3.0",
+          "url": "https://creativecommons.org/licenses/by-sa/3.0"
+        },
+        "modifications": [
+          "Scrollable 26-slice stack streamed unmodified from Wikimedia Commons."
+        ]
+      }
+    ],
+    "conflicts": [
+      {
+        "when": {
+          "compartment": "none",
+          "impression": "meningioma_ed"
+        },
+        "message": "Findings deny a mass while Impression reports meningioma."
+      }
+    ],
+    "rubric": [
+      {
+        "id": "extra-axial-mass",
+        "title": "Recognize extra-axial homogeneously enhancing dural mass",
+        "expected": {
+          "compartment": [
+            "extra_axial_meningioma"
+          ]
+        },
+        "explanation": "A sharply marginated, homogeneously avidly enhancing mass broadly based along the sphenoid wing is classic for meningioma.",
+        "wording": "Large, well-circumscribed, avidly enhancing extra-axial mass along the sphenoid wing, favoring meningioma."
+      },
+      {
+        "id": "edema-mass-effect",
+        "title": "Quantify/report vasogenic edema and mass effect",
+        "expected": {
+          "mass_effect": [
+            "edema_shift"
+          ],
+          "impression": [
+            "meningioma_ed"
+          ]
+        },
+        "explanation": "Extensive perilesional vasogenic edema and mass effect/midline shift determine urgency for neurosurgical and steroid evaluation.",
+        "wording": "Associated extensive vasogenic edema, ventricular compression, and midline shift. Recommend MRI brain and neurosurgical evaluation."
+      }
+    ],
+    "criticalErrors": [
+      {
+        "when": {
+          "compartment": "none"
+        },
+        "message": "Missed large intracranial mass with vasogenic edema and mass effect."
+      }
+    ],
+    "referenceDraft": {
+      "technique": "Contrast-enhanced CT of the head (coronal reformat stack).",
+      "findings": "A large, well-circumscribed, homogeneously enhancing extra-axial mass arises along the sphenoid wing. Extensive surrounding white-matter hypodensity reflects vasogenic edema with sulcal effacement, ventricular compression, and midline shift.",
+      "impression": "Large extra-axial dural-based enhancing mass along the sphenoid wing with extensive vasogenic edema and mass effect, most consistent with meningioma. Recommend MRI brain with and without contrast and urgent neurosurgical consultation."
+    },
+    "sourceDiagnosis": "Sphenoid wing meningioma with vasogenic edema",
+    "sourceFindings": [
+      "Homogeneously enhancing extra-axial sphenoid wing mass",
+      "Extensive perilesional vasogenic edema",
+      "Sulcal effacement and mass effect"
+    ],
+    "additionalInterpretations": "Always explicitly evaluate for uncal or subfalcine herniation and hydrocephalus when reporting large supratentorial masses.",
+    "clinicalReview": null,
+    "linkedWorkflowRoute": "/templates"
+  },
+  {
+    "id": "ct-004",
+    "version": 1,
+    "title": "CT Abdomen \u00b7 Gastric outlet obstruction (Board Classic)",
+    "modality": "CT",
+    "bodySystem": "Abdomen",
+    "difficulty": "Advanced",
+    "minutes": 7,
+    "context": "Older adult with intractable vomiting and upper abdominal distension. Scroll through the axial CT abdomen stack (26 slices) and look for all components of Rigler\u2019s triad.",
+    "contextProvenance": "Educational board-classic CT case paired with open-license axial CT stack (Hellerhoff, CC BY-SA 3.0).",
+    "creditLimitation": "Selected upper abdominal axial CT stack.",
+    "assessmentEligible": true,
+    "questions": [
+      {
+        "id": "rigler",
+        "label": "Which combination of findings (Rigler\u2019s triad) is demonstrated on this CT stack?",
+        "section": "findings",
+        "kind": "select",
+        "options": [
+          {
+            "id": "triad_bouveret",
+            "label": "Pneumobilia + marked gastric/proximal duodenal distension + impacted ectopic gallstone in the duodenum/pylorus",
+            "sentence": "There is branching intrahepatic pneumobilia, marked fluid distension of the stomach, and a large calcified ectopic gallstone impacted in the proximal duodenum / gastric outlet (Rigler\u2019s triad)."
+          },
+          {
+            "id": "pancreatitis_only",
+            "label": "Uncomplicated acute interstitial pancreatitis only",
+            "sentence": "Pancreatic edema without obstruction or pneumobilia."
+          },
+          {
+            "id": "normal",
+            "label": "Normal upper abdominal CT",
+            "sentence": "No acute upper abdominal abnormality."
+          },
+          {
+            "id": "uncertain",
+            "label": "Uncertain",
+            "sentence": "Findings are uncertain."
+          }
+        ]
+      },
+      {
+        "id": "diagnosis",
+        "label": "Best unifying diagnosis?",
+        "section": "impression",
+        "kind": "select",
+        "options": [
+          {
+            "id": "bouveret",
+            "label": "Bouveret syndrome (gastric outlet obstruction from gallstone ileus / cholecystoduodenal fistula)",
+            "sentence": "Bouveret syndrome (gallstone-induced gastric outlet obstruction with pneumobilia reflecting bilioenteric fistula). Urgent GI / surgical consultation is recommended."
+          },
+          {
+            "id": "appendicitis",
+            "label": "Acute appendicitis",
+            "sentence": "Acute appendicitis."
+          },
+          {
+            "id": "normal",
+            "label": "Normal exam",
+            "sentence": "Normal CT abdomen."
+          }
+        ]
+      }
+    ],
+    "hints": [
+      "Scroll superiorly through the liver first (slices 1\u201310): notice dark branching gas within the central intrahepatic bile ducts (pneumobilia!).",
+      "Scroll mid-stack (slices 10\u201322): follow the hugely distended fluid-filled stomach to the pylorus / proximal duodenum.",
+      "Look for the laminated/calcified ectopic gallstone causing gastric outlet obstruction \u2014 Rigler\u2019s triad = pneumobilia + obstruction + ectopic stone = Bouveret syndrome!"
+    ],
+    "assets": [
+      {
+        "path": "/stack/File:Bouveret-Syndrom case 001 - CT - axial - 001.jpg",
+        "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fb/Bouveret-Syndrom_case_001_-_CT_-_axial_-_018.jpg",
+        "slices": [
+          "https://upload.wikimedia.org/wikipedia/commons/b/b2/Bouveret-Syndrom_case_001_-_CT_-_axial_-_001.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/6/64/Bouveret-Syndrom_case_001_-_CT_-_axial_-_002.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/e/eb/Bouveret-Syndrom_case_001_-_CT_-_axial_-_003.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/c/c2/Bouveret-Syndrom_case_001_-_CT_-_axial_-_004.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/0/0b/Bouveret-Syndrom_case_001_-_CT_-_axial_-_006.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/f/f6/Bouveret-Syndrom_case_001_-_CT_-_axial_-_007.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/b/b3/Bouveret-Syndrom_case_001_-_CT_-_axial_-_008.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/2/25/Bouveret-Syndrom_case_001_-_CT_-_axial_-_010.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/b/bf/Bouveret-Syndrom_case_001_-_CT_-_axial_-_011.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/8/81/Bouveret-Syndrom_case_001_-_CT_-_axial_-_012.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/0/0d/Bouveret-Syndrom_case_001_-_CT_-_axial_-_014.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/e/e4/Bouveret-Syndrom_case_001_-_CT_-_axial_-_015.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/a/a6/Bouveret-Syndrom_case_001_-_CT_-_axial_-_016.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/f/fb/Bouveret-Syndrom_case_001_-_CT_-_axial_-_018.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/a/a1/Bouveret-Syndrom_case_001_-_CT_-_axial_-_019.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/f/f5/Bouveret-Syndrom_case_001_-_CT_-_axial_-_020.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/4/4c/Bouveret-Syndrom_case_001_-_CT_-_axial_-_021.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/8/89/Bouveret-Syndrom_case_001_-_CT_-_axial_-_023.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/a/af/Bouveret-Syndrom_case_001_-_CT_-_axial_-_024.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/2/2b/Bouveret-Syndrom_case_001_-_CT_-_axial_-_025.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/e/e3/Bouveret-Syndrom_case_001_-_CT_-_axial_-_027.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/8/86/Bouveret-Syndrom_case_001_-_CT_-_axial_-_028.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/2/2f/Bouveret-Syndrom_case_001_-_CT_-_axial_-_029.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/c/c0/Bouveret-Syndrom_case_001_-_CT_-_axial_-_031.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/6/68/Bouveret-Syndrom_case_001_-_CT_-_axial_-_032.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/b/bc/Bouveret-Syndrom_case_001_-_CT_-_axial_-_034.jpg"
+        ],
+        "seriesLabel": "Axial CT Abdomen (26 slices)",
+        "label": "Axial CT Abdomen (26 slices)",
+        "attribution": "Bouveret-Syndrom case 001 (CT axial series) \u2014 Hellerhoff (CC BY-SA 3.0).",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bouveret-Syndrom_case_001_-_CT_-_axial_-_001.jpg",
+        "license": {
+          "name": "CC BY-SA 3.0",
+          "url": "https://creativecommons.org/licenses/by-sa/3.0"
+        },
+        "modifications": [
+          "Scrollable 26-slice stack streamed unmodified from Wikimedia Commons."
+        ]
+      }
+    ],
+    "conflicts": [
+      {
+        "when": {
+          "rigler": "normal",
+          "diagnosis": "bouveret"
+        },
+        "message": "Findings are normal while Impression states Bouveret syndrome."
+      }
+    ],
+    "rubric": [
+      {
+        "id": "rigler-triad",
+        "title": "Identify Rigler\u2019s triad (pneumobilia, gastric distension, ectopic stone)",
+        "expected": {
+          "rigler": [
+            "triad_bouveret"
+          ]
+        },
+        "explanation": "Central branching gas in the liver (pneumobilia), a distended fluid-filled stomach, and an impacted ectopic gallstone in the duodenum constitute Rigler\u2019s triad.",
+        "wording": "Rigler\u2019s triad: pneumobilia, gastric outlet obstruction, and an impacted ectopic gallstone in the proximal duodenum."
+      },
+      {
+        "id": "bouveret-dx",
+        "title": "Recognize Bouveret syndrome & bilioenteric fistula",
+        "expected": {
+          "diagnosis": [
+            "bouveret"
+          ]
+        },
+        "explanation": "Proximal impaction of a gallstone in the duodenum/pylorus via a cholecystoduodenal fistula is Bouveret syndrome, a rare proximal variant of gallstone ileus.",
+        "wording": "Bouveret syndrome (gallstone-induced gastric outlet obstruction secondary to bilioenteric fistula)."
+      }
+    ],
+    "criticalErrors": [
+      {
+        "when": {
+          "diagnosis": "normal"
+        },
+        "message": "Missed gastric outlet obstruction and Rigler\u2019s triad."
+      }
+    ],
+    "referenceDraft": {
+      "technique": "Axial CT of the upper abdomen.",
+      "findings": "Branching intrahepatic pneumobilia is present, indicating a bilioenteric fistula. The stomach is markedly distended with fluid upstream of a large ectopic gallstone impacted at the proximal duodenum / gastric outlet (Rigler\u2019s triad).",
+      "impression": "Bouveret syndrome (gallstone-induced gastric outlet obstruction with pneumobilia and ectopic duodenal gallstone). Surgical / gastroenterology consultation is recommended."
+    },
+    "sourceDiagnosis": "Bouveret syndrome (gallstone ileus / Rigler\u2019s triad)",
+    "sourceFindings": [
+      "Intrahepatic pneumobilia",
+      "Marked gastric distension (outlet obstruction)",
+      "Impacted ectopic gallstone in the proximal duodenum"
+    ],
+    "additionalInterpretations": "Always distinguish central pneumobilia from peripheral portal venous gas (which extends to the liver capsule and carries grave concern for bowel ischemia).",
+    "clinicalReview": null,
+    "linkedWorkflowRoute": "/templates"
+  },
+  {
+    "id": "mri-001",
+    "version": 1,
+    "title": "MRI Brain (Sagittal T1+C) \u00b7 Ataxia and morning vomiting",
+    "modality": "MRI",
+    "bodySystem": "Neuro",
+    "difficulty": "Intermediate",
+    "minutes": 6,
+    "context": "Progressive ataxia, morning headache, and vomiting. Scroll through the sagittal post-contrast T1 MRI brain stack (29 slices) and evaluate the posterior fossa and ventricular system.",
+    "contextProvenance": "Educational neuro MRI case paired with open-license sagittal T1+C MRI stack (Hellerhoff, CC BY-SA 3.0).",
+    "creditLimitation": "Sagittal post-contrast T1 series only; axial DWI/T2 and whole-spine MRI are essential for full staging.",
+    "assessmentEligible": true,
+    "questions": [
+      {
+        "id": "mass",
+        "label": "Where is the principal intracranial mass located?",
+        "section": "findings",
+        "kind": "select",
+        "options": [
+          {
+            "id": "posterior_fossa_4v",
+            "label": "Midline posterior fossa / fourth ventricle mass with heterogeneous enhancement",
+            "sentence": "There is a large midline posterior fossa mass centered within the fourth ventricle / cerebellar vermis demonstrating heterogeneous contrast enhancement."
+          },
+          {
+            "id": "pituitary",
+            "label": "Small sellar / pituitary microadenoma",
+            "sentence": "A small pituitary lesion is present."
+          },
+          {
+            "id": "none",
+            "label": "No mass lesion",
+            "sentence": "No intracranial mass is identified."
+          },
+          {
+            "id": "uncertain",
+            "label": "Uncertain",
+            "sentence": "Posterior fossa evaluation is uncertain."
+          }
+        ]
+      },
+      {
+        "id": "hydrocephalus",
+        "label": "What critical secondary complication is visible upstream?",
+        "section": "findings",
+        "kind": "select",
+        "options": [
+          {
+            "id": "obstructive_hydrocephalus",
+            "label": "Obstructive hydrocephalus (enlarged lateral & third ventricles) with tonsillar crowding",
+            "sentence": "Compression of the fourth ventricle causes upstream obstructive hydrocephalus with dilation of the lateral and third ventricles and crowding of the foramen magnum."
+          },
+          {
+            "id": "none",
+            "label": "Normal slit-like ventricles without hydrocephalus",
+            "sentence": "Ventricles are normal in caliber without hydrocephalus."
+          },
+          {
+            "id": "uncertain",
+            "label": "Uncertain",
+            "sentence": "Ventricular caliber is uncertain."
+          }
+        ]
+      },
+      {
+        "id": "impression",
+        "label": "Best impression and staging next step?",
+        "section": "impression",
+        "kind": "select",
+        "options": [
+          {
+            "id": "pf_tumor_spine",
+            "label": "Midline posterior fossa tumor (e.g., medulloblastoma vs. ependymoma) with obstructive hydrocephalus; urgent neurosurgery & MRI whole spine to exclude drop metastases",
+            "sentence": "Large midline posterior fossa / fourth ventricular mass with obstructive hydrocephalus, concerning for embryonal tumor (medulloblastoma) vs. ependymoma. Urgent neurosurgical consultation and contrast-enhanced MRI of the entire spine are recommended to evaluate for CSF drop metastases."
+          },
+          {
+            "id": "normal",
+            "label": "Normal MRI brain",
+            "sentence": "No intracranial abnormality."
+          }
+        ]
+      }
+    ],
+    "hints": [
+      "Scroll to the midline sagittal slices (slices 12\u201318) \u2014 inspect the fourth ventricle, brainstem, and cerebellum.",
+      "Look upstream at the lateral and third ventricles plus thinning/upward bowing of the corpus callosum (obstructive hydrocephalus).",
+      "Crucial board & call pearl: for any suspected medulloblastoma / embryonal posterior fossa tumor, always recommend post-contrast MRI of the ENTIRE spine to screen for leptomeningeal drop metastases!"
+    ],
+    "assets": [
+      {
+        "path": "/stack/File:Medulloblastom - MRT - sagittal mit KM - 001.jpg",
+        "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b2/Medulloblastom_-_MRT_-_sagittal_mit_KM_-_015.jpg",
+        "slices": [
+          "https://upload.wikimedia.org/wikipedia/commons/5/55/Medulloblastom_-_MRT_-_sagittal_mit_KM_-_001.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/a/a5/Medulloblastom_-_MRT_-_sagittal_mit_KM_-_002.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/3/32/Medulloblastom_-_MRT_-_sagittal_mit_KM_-_003.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/4/47/Medulloblastom_-_MRT_-_sagittal_mit_KM_-_004.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/3/38/Medulloblastom_-_MRT_-_sagittal_mit_KM_-_005.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/f/fd/Medulloblastom_-_MRT_-_sagittal_mit_KM_-_006.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/1/16/Medulloblastom_-_MRT_-_sagittal_mit_KM_-_007.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/e/e3/Medulloblastom_-_MRT_-_sagittal_mit_KM_-_008.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/7/7a/Medulloblastom_-_MRT_-_sagittal_mit_KM_-_009.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/4/46/Medulloblastom_-_MRT_-_sagittal_mit_KM_-_010.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/0/0f/Medulloblastom_-_MRT_-_sagittal_mit_KM_-_011.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/f/f2/Medulloblastom_-_MRT_-_sagittal_mit_KM_-_012.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/c/c2/Medulloblastom_-_MRT_-_sagittal_mit_KM_-_013.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/b/bf/Medulloblastom_-_MRT_-_sagittal_mit_KM_-_014.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/b/b2/Medulloblastom_-_MRT_-_sagittal_mit_KM_-_015.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/5/51/Medulloblastom_-_MRT_-_sagittal_mit_KM_-_016.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/f/f5/Medulloblastom_-_MRT_-_sagittal_mit_KM_-_017.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/1/1c/Medulloblastom_-_MRT_-_sagittal_mit_KM_-_018.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/9/97/Medulloblastom_-_MRT_-_sagittal_mit_KM_-_019.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/b/b2/Medulloblastom_-_MRT_-_sagittal_mit_KM_-_020.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/5/50/Medulloblastom_-_MRT_-_sagittal_mit_KM_-_021.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/7/72/Medulloblastom_-_MRT_-_sagittal_mit_KM_-_022.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/4/47/Medulloblastom_-_MRT_-_sagittal_mit_KM_-_023.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/5/5b/Medulloblastom_-_MRT_-_sagittal_mit_KM_-_024.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/c/c8/Medulloblastom_-_MRT_-_sagittal_mit_KM_-_025.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/a/a5/Medulloblastom_-_MRT_-_sagittal_mit_KM_-_026.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/a/a8/Medulloblastom_-_MRT_-_sagittal_mit_KM_-_027.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/5/51/Medulloblastom_-_MRT_-_sagittal_mit_KM_-_028.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/7/7e/Medulloblastom_-_MRT_-_sagittal_mit_KM_-_029.jpg"
+        ],
+        "seriesLabel": "Sagittal T1+C MRI Brain (29 slices)",
+        "label": "Sagittal T1+C MRI Brain (29 slices)",
+        "attribution": "Medulloblastom (MRT sagittal mit KM series) \u2014 Hellerhoff (CC BY-SA 3.0).",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Medulloblastom_-_MRT_-_sagittal_mit_KM_-_001.jpg",
+        "license": {
+          "name": "CC BY-SA 3.0",
+          "url": "https://creativecommons.org/licenses/by-sa/3.0"
+        },
+        "modifications": [
+          "Scrollable 29-slice stack streamed unmodified from Wikimedia Commons."
+        ]
+      }
+    ],
+    "conflicts": [
+      {
+        "when": {
+          "mass": "none",
+          "impression": "pf_tumor_spine"
+        },
+        "message": "Findings deny a mass while Impression reports posterior fossa tumor."
+      }
+    ],
+    "rubric": [
+      {
+        "id": "pf-mass",
+        "title": "Identify midline posterior fossa / 4th ventricular mass",
+        "expected": {
+          "mass": [
+            "posterior_fossa_4v"
+          ]
+        },
+        "explanation": "Midline sagittal slices reveal a large enhancing mass filling the fourth ventricle and compressing the brainstem anteriorly.",
+        "wording": "Large enhancing midline posterior fossa / fourth ventricular mass compressing the dorsal brainstem."
+      },
+      {
+        "id": "hydrocephalus-staging",
+        "title": "Flag obstructive hydrocephalus & recommend whole-spine MRI",
+        "expected": {
+          "hydrocephalus": [
+            "obstructive_hydrocephalus"
+          ],
+          "impression": [
+            "pf_tumor_spine"
+          ]
+        },
+        "explanation": "Fourth-ventricular obstruction causes acute obstructive hydrocephalus requiring urgent neurosurgical attention, and medulloblastoma requires whole-spine MRI for CSF seeding.",
+        "wording": "Obstructive hydrocephalus present; urgent neurosurgical consultation and contrast MRI of the entire spine recommended."
+      }
+    ],
+    "criticalErrors": [
+      {
+        "when": {
+          "mass": "none"
+        },
+        "message": "Missed midline posterior fossa tumor with obstructive hydrocephalus."
+      }
+    ],
+    "referenceDraft": {
+      "technique": "Sagittal post-contrast T1-weighted MRI of the brain.",
+      "findings": "A large heterogeneously enhancing midline posterior fossa mass fills the fourth ventricle with anterior compression of the brainstem and crowding at the foramen magnum. Upstream dilation of the lateral and third ventricles with corpus callosum bowing indicates obstructive hydrocephalus.",
+      "impression": "Large midline posterior fossa / fourth-ventricular mass with obstructive hydrocephalus, concerning for medulloblastoma (vs. ependymoma). Urgent neurosurgical referral and contrast-enhanced MRI of the entire neuroaxis/spine are recommended to assess for CSF dissemination."
+    },
+    "sourceDiagnosis": "Posterior fossa medulloblastoma with obstructive hydrocephalus",
+    "sourceFindings": [
+      "Enhancing midline fourth-ventricular mass",
+      "Brainstem compression",
+      "Obstructive hydrocephalus (enlarged lateral/third ventricles)"
+    ],
+    "additionalInterpretations": "On full MRI, medulloblastoma classically shows markedly restricted diffusion (hypercellularity) on DWI/ADC.",
+    "clinicalReview": null,
+    "linkedWorkflowRoute": "/templates"
+  },
+  {
+    "id": "mri-002",
+    "version": 1,
+    "title": "MRI Knee (Sagittal PD-FS) \u00b7 Locked knee after twisting injury",
+    "modality": "MRI",
+    "bodySystem": "Musculoskeletal",
+    "difficulty": "Intermediate",
+    "minutes": 6,
+    "context": "Young athlete with acute knee locking and joint-line pain after a twisting injury. Scroll through the sagittal PD fat-suppressed MRI knee stack (24 slices) to inspect the menisci and intercondylar notch.",
+    "contextProvenance": "Educational MSK MRI case paired with open-license sagittal PD-FS knee stack (Hellerhoff, CC BY-SA 3.0).",
+    "creditLimitation": "Sagittal PD-FS sequence only; coronal and axial views complete full ligament/cartilage staging.",
+    "assessmentEligible": true,
+    "questions": [
+      {
+        "id": "meniscus",
+        "label": "What key meniscal abnormality is demonstrated?",
+        "section": "findings",
+        "kind": "select",
+        "options": [
+          {
+            "id": "bucket_handle",
+            "label": "Displaced bucket-handle meniscal tear (diminished posterior horn with displaced fragment)",
+            "sentence": "There is a displaced bucket-handle tear of the lateral meniscus with marked diminutive appearance of the posterior horn and a displaced meniscal fragment."
+          },
+          {
+            "id": "normal_menisci",
+            "label": "Intact normal bow-tie menisci bilaterally",
+            "sentence": "Medial and lateral menisci are intact without tear."
+          },
+          {
+            "id": "uncertain",
+            "label": "Uncertain",
+            "sentence": "Meniscal evaluation is uncertain."
+          }
+        ]
+      },
+      {
+        "id": "effusion",
+        "label": "Assess the joint space and clinical significance:",
+        "section": "impression",
+        "kind": "select",
+        "options": [
+          {
+            "id": "ortho_bucket",
+            "label": "Displaced bucket-handle lateral meniscal tear \u2014 orthopedic referral indicated (mechanical locking)",
+            "sentence": "Displaced bucket-handle tear of the lateral meniscus with joint effusion. Timely orthopedic evaluation is recommended given risk of mechanical locking and repairability."
+          },
+          {
+            "id": "normal",
+            "label": "Normal knee MRI",
+            "sentence": "No internal derangement."
+          }
+        ]
+      }
+    ],
+    "hints": [
+      "Scroll across the lateral compartment first: look for the \u2018absent bow-tie sign\u2019 and a blunted/diminutive posterior horn.",
+      "Then scroll toward the intercondylar notch and anterior horn: look for a flipped/displaced dark meniscal fragment (\u2018double anterior horn\u2019 or \u2018double PCL\u2019 sign).",
+      "Bucket-handle tears are urgent orthopedic findings in young athletes because prompt reduction/repair preserves meniscal tissue."
+    ],
+    "assets": [
+      {
+        "path": "/stack/File:Korbhenkelriss Aussenmeniskus Hinterhorn - 14jm - MRT - PD FS sagittal - 001.jpg",
+        "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/35/Korbhenkelriss_Aussenmeniskus_Hinterhorn_-_14jm_-_MRT_-_PD_FS_sagittal_-_013.jpg",
+        "slices": [
+          "https://upload.wikimedia.org/wikipedia/commons/7/7f/Korbhenkelriss_Aussenmeniskus_Hinterhorn_-_14jm_-_MRT_-_PD_FS_sagittal_-_001.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/3/30/Korbhenkelriss_Aussenmeniskus_Hinterhorn_-_14jm_-_MRT_-_PD_FS_sagittal_-_002.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/d/d1/Korbhenkelriss_Aussenmeniskus_Hinterhorn_-_14jm_-_MRT_-_PD_FS_sagittal_-_003.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/4/4a/Korbhenkelriss_Aussenmeniskus_Hinterhorn_-_14jm_-_MRT_-_PD_FS_sagittal_-_004.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/c/c7/Korbhenkelriss_Aussenmeniskus_Hinterhorn_-_14jm_-_MRT_-_PD_FS_sagittal_-_005.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/6/67/Korbhenkelriss_Aussenmeniskus_Hinterhorn_-_14jm_-_MRT_-_PD_FS_sagittal_-_006.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/e/e2/Korbhenkelriss_Aussenmeniskus_Hinterhorn_-_14jm_-_MRT_-_PD_FS_sagittal_-_007.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/7/78/Korbhenkelriss_Aussenmeniskus_Hinterhorn_-_14jm_-_MRT_-_PD_FS_sagittal_-_008.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/7/75/Korbhenkelriss_Aussenmeniskus_Hinterhorn_-_14jm_-_MRT_-_PD_FS_sagittal_-_009.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/9/9f/Korbhenkelriss_Aussenmeniskus_Hinterhorn_-_14jm_-_MRT_-_PD_FS_sagittal_-_010.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/f/fd/Korbhenkelriss_Aussenmeniskus_Hinterhorn_-_14jm_-_MRT_-_PD_FS_sagittal_-_011.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/7/7e/Korbhenkelriss_Aussenmeniskus_Hinterhorn_-_14jm_-_MRT_-_PD_FS_sagittal_-_012.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/3/35/Korbhenkelriss_Aussenmeniskus_Hinterhorn_-_14jm_-_MRT_-_PD_FS_sagittal_-_013.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/6/6a/Korbhenkelriss_Aussenmeniskus_Hinterhorn_-_14jm_-_MRT_-_PD_FS_sagittal_-_014.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/1/10/Korbhenkelriss_Aussenmeniskus_Hinterhorn_-_14jm_-_MRT_-_PD_FS_sagittal_-_015.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/1/11/Korbhenkelriss_Aussenmeniskus_Hinterhorn_-_14jm_-_MRT_-_PD_FS_sagittal_-_016.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/c/ca/Korbhenkelriss_Aussenmeniskus_Hinterhorn_-_14jm_-_MRT_-_PD_FS_sagittal_-_017.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/6/6a/Korbhenkelriss_Aussenmeniskus_Hinterhorn_-_14jm_-_MRT_-_PD_FS_sagittal_-_018.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/7/7f/Korbhenkelriss_Aussenmeniskus_Hinterhorn_-_14jm_-_MRT_-_PD_FS_sagittal_-_019.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/9/94/Korbhenkelriss_Aussenmeniskus_Hinterhorn_-_14jm_-_MRT_-_PD_FS_sagittal_-_020.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/1/17/Korbhenkelriss_Aussenmeniskus_Hinterhorn_-_14jm_-_MRT_-_PD_FS_sagittal_-_021.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/0/03/Korbhenkelriss_Aussenmeniskus_Hinterhorn_-_14jm_-_MRT_-_PD_FS_sagittal_-_022.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/7/7c/Korbhenkelriss_Aussenmeniskus_Hinterhorn_-_14jm_-_MRT_-_PD_FS_sagittal_-_023.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/3/3c/Korbhenkelriss_Aussenmeniskus_Hinterhorn_-_14jm_-_MRT_-_PD_FS_sagittal_-_024.jpg"
+        ],
+        "seriesLabel": "Sagittal PD-FS MRI Knee (24 slices)",
+        "label": "Sagittal PD-FS MRI Knee (24 slices)",
+        "attribution": "Korbhenkelriss Aussenmeniskus Hinterhorn (MRT PD FS sagittal series) \u2014 Hellerhoff (CC BY-SA 3.0).",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Korbhenkelriss_Aussenmeniskus_Hinterhorn_-_14jm_-_MRT_-_PD_FS_sagittal_-_001.jpg",
+        "license": {
+          "name": "CC BY-SA 3.0",
+          "url": "https://creativecommons.org/licenses/by-sa/3.0"
+        },
+        "modifications": [
+          "Scrollable 24-slice stack streamed unmodified from Wikimedia Commons."
+        ]
+      }
+    ],
+    "conflicts": [
+      {
+        "when": {
+          "meniscus": "normal_menisci",
+          "effusion": "ortho_bucket"
+        },
+        "message": "Findings state intact menisci while Impression reports a bucket-handle tear."
+      }
+    ],
+    "rubric": [
+      {
+        "id": "bucket-handle-tear",
+        "title": "Identify displaced bucket-handle meniscal tear",
+        "expected": {
+          "meniscus": [
+            "bucket_handle"
+          ],
+          "effusion": [
+            "ortho_bucket"
+          ]
+        },
+        "explanation": "Loss of normal posterior horn volume with a displaced low-signal meniscal fragment anteriorly / into the notch is characteristic of a bucket-handle tear causing a locked knee.",
+        "wording": "Displaced bucket-handle tear of the lateral meniscus; orthopedic evaluation recommended."
+      }
+    ],
+    "criticalErrors": [
+      {
+        "when": {
+          "meniscus": "normal_menisci"
+        },
+        "message": "Missed displaced bucket-handle meniscal tear in a locked knee."
+      }
+    ],
+    "referenceDraft": {
+      "technique": "Sagittal proton-density fat-suppressed MRI of the knee.",
+      "findings": "The posterior horn of the lateral meniscus is markedly truncated/diminutive with a displaced low-signal meniscal fragment anteriorly (bucket-handle tear). Small-to-moderate joint effusion. Evaluate coronal/axial sequences for ACL and chondral integrity.",
+      "impression": "Displaced bucket-handle tear of the lateral meniscus. Prompt orthopedic referral is recommended for surgical assessment."
+    },
+    "sourceDiagnosis": "Bucket-handle tear of the lateral meniscus",
+    "sourceFindings": [
+      "Truncated / diminutive posterior horn of lateral meniscus",
+      "Displaced bucket-handle meniscal fragment",
+      "Joint effusion"
+    ],
+    "additionalInterpretations": "Classic MRI signs of bucket-handle tear include the absent bow-tie sign, double PCL sign (medial), and flipped/double anterior horn sign.",
+    "clinicalReview": null,
+    "linkedWorkflowRoute": "/templates"
+  },
+  {
+    "id": "us-001",
+    "version": 1,
+    "title": "RUQ Ultrasound \u00b7 Postprandial pain & fever",
+    "modality": "Ultrasound",
+    "bodySystem": "Abdomen",
+    "difficulty": "Introductory",
+    "minutes": 4,
+    "context": "Right upper quadrant pain, fever, and positive sonographic Murphy sign. Review the gallbladder ultrasound image and summarize key sonographic criteria.",
+    "contextProvenance": "Educational RUQ ultrasound vignette paired with open-license Wikimedia Commons image (CC BY-SA 4.0).",
+    "creditLimitation": "Single representative grayscale gallbladder view; CBD measurement and Doppler flow not supplied.",
+    "assessmentEligible": true,
+    "questions": [
+      {
+        "id": "gb_findings",
+        "label": "Which classic sonographic findings are demonstrated?",
+        "section": "findings",
+        "kind": "select",
+        "options": [
+          {
+            "id": "stones_thick_wall",
+            "label": "Gallstones with posterior acoustic shadowing + gallbladder wall thickening (>3 mm) & pericholecystic fluid",
+            "sentence": "Echogenic gallstones with posterior acoustic shadowing are present within a distended gallbladder demonstrating circumferential wall thickening (>3 mm) and trace pericholecystic fluid."
+          },
+          {
+            "id": "normal_gb",
+            "label": "Thin-walled, stone-free normal gallbladder",
+            "sentence": "The gallbladder is normal without gallstones or wall thickening."
+          },
+          {
+            "id": "uncertain",
+            "label": "Uncertain",
+            "sentence": "Gallbladder assessment is uncertain."
+          }
+        ]
+      },
+      {
+        "id": "impression",
+        "label": "Most appropriate clinical impression?",
+        "section": "impression",
+        "kind": "select",
+        "options": [
+          {
+            "id": "acute_cholecystitis",
+            "label": "Cholelithiasis with gallbladder wall thickening & pericholecystic fluid \u2014 acute calculous cholecystitis in this clinical setting",
+            "sentence": "Findings compatible with acute calculous cholecystitis (cholelithiasis, gallbladder wall thickening, and pericholecystic fluid) in the setting of RUQ pain and positive sonographic Murphy sign."
+          },
+          {
+            "id": "uncomplicated_stones",
+            "label": "Uncomplicated asymptomatic cholelithiasis only",
+            "sentence": "Cholelithiasis without signs of cholecystitis."
+          },
+          {
+            "id": "normal",
+            "label": "Normal RUQ ultrasound",
+            "sentence": "Normal gallbladder."
+          }
+        ]
+      }
+    ],
+    "hints": [
+      "Look for bright echogenic foci inside the gallbladder lumen casting dark clean posterior acoustic shadows (gallstones).",
+      "Inspect the gallbladder wall: thickening >3 mm (often layered/edematous) plus fluid around the wall strongly supports acute cholecystitis when paired with a sonographic Murphy sign.",
+      "Always remember on full RUQ ultrasound to measure the common bile duct (CBD) and assess for intrahepatic biliary dilation!"
+    ],
+    "assets": [
+      {
+        "path": "/quiz-images/us-001-acute-cholecystitis.jpg",
+        "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a1/Acute_cholecystitis_as_seen_on_ultrasound_axial_view.jpg",
+        "label": "Gallbladder ultrasound",
+        "attribution": "Acute cholecystitis as seen on ultrasound axial view.jpg \u2014 Wikimedia Commons (CC BY-SA 4.0).",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Acute_cholecystitis_as_seen_on_ultrasound_axial_view.jpg",
+        "license": {
+          "name": "CC BY-SA 4.0",
+          "url": "https://creativecommons.org/licenses/by-sa/4.0"
+        },
+        "modifications": [
+          "Displayed unmodified from Wikimedia Commons."
+        ]
+      }
+    ],
+    "conflicts": [
+      {
+        "when": {
+          "gb_findings": "normal_gb",
+          "impression": "acute_cholecystitis"
+        },
+        "message": "Findings describe a normal gallbladder while Impression states acute cholecystitis."
+      }
+    ],
+    "rubric": [
+      {
+        "id": "us-cholecystitis",
+        "title": "Identify gallstones, wall thickening, and acute cholecystitis",
+        "expected": {
+          "gb_findings": [
+            "stones_thick_wall"
+          ],
+          "impression": [
+            "acute_cholecystitis"
+          ]
+        },
+        "explanation": "Cholelithiasis + gallbladder wall thickening (>3 mm) + pericholecystic fluid + positive sonographic Murphy sign are the classic ultrasound triad for acute calculous cholecystitis.",
+        "wording": "Cholelithiasis with gallbladder wall thickening and pericholecystic fluid, compatible with acute calculous cholecystitis."
+      }
+    ],
+    "criticalErrors": [
+      {
+        "when": {
+          "impression": "normal"
+        },
+        "message": "Missed acute calculous cholecystitis."
+      }
+    ],
+    "referenceDraft": {
+      "technique": "Targeted grayscale ultrasound of the right upper quadrant / gallbladder.",
+      "findings": "The gallbladder contains echogenic gallstones with posterior acoustic shadowing. There is circumferential gallbladder wall thickening (>3 mm) with trace pericholecystic fluid. Common bile duct and liver parenchyma require full-study review.",
+      "impression": "Findings compatible with acute calculous cholecystitis in the provided clinical context of RUQ pain, fever, and positive sonographic Murphy sign."
+    },
+    "sourceDiagnosis": "Acute calculous cholecystitis",
+    "sourceFindings": [
+      "Echogenic gallstones with posterior acoustic shadowing",
+      "Gallbladder wall thickening (>3 mm)",
+      "Pericholecystic fluid"
+    ],
+    "additionalInterpretations": "Always note non-biliary causes of gallbladder wall thickening (CHF, cirrhosis, hypoalbuminemia, hepatitis) when gallstones and Murphy sign are absent.",
+    "clinicalReview": null,
+    "linkedWorkflowRoute": "/templates"
+  },
+  {
+    "id": "us-002",
+    "version": 1,
+    "title": "Renal Ultrasound \u00b7 Right flank pain & elevated creatinine",
+    "modality": "Ultrasound",
+    "bodySystem": "Abdomen",
+    "difficulty": "Introductory",
+    "minutes": 4,
+    "context": "Right flank pain and acute rise in serum creatinine. Evaluate the right renal collecting system and parenchyma on grayscale ultrasound.",
+    "contextProvenance": "Educational renal ultrasound vignette paired with open-license Wikimedia Commons image (CC BY-SA 4.0).",
+    "creditLimitation": "Single grayscale longitudinal right renal view; bladder/ureteral jets and contralateral kidney not supplied.",
+    "assessmentEligible": true,
+    "questions": [
+      {
+        "id": "collecting_system",
+        "label": "How is the right renal collecting system best described?",
+        "section": "findings",
+        "kind": "select",
+        "options": [
+          {
+            "id": "moderate_hydro",
+            "label": "Moderate hydronephrosis (dilated anechoic renal pelvis and calyces)",
+            "sentence": "There is moderate right hydronephrosis with dilation of the renal pelvis and multiple calyces."
+          },
+          {
+            "id": "no_hydro",
+            "label": "No hydronephrosis",
+            "sentence": "No hydronephrosis is present."
+          },
+          {
+            "id": "uncertain",
+            "label": "Uncertain",
+            "sentence": "Collecting system assessment is uncertain."
+          }
+        ]
+      },
+      {
+        "id": "impression",
+        "label": "Most appropriate clinical impression & next consideration?",
+        "section": "impression",
+        "kind": "select",
+        "options": [
+          {
+            "id": "hydro_obstr",
+            "label": "Moderate right hydronephrosis concerning for urinary tract obstruction; assess bladder/ureter or consider non-contrast CT KUB if clinically indicated",
+            "sentence": "Moderate right hydronephrosis, concerning for urinary tract obstruction (e.g., obstructing ureteral calculus). Correlate with infection/sepsis signs and consider non-contrast CT KUB if the level/cause of obstruction needs delineation."
+          },
+          {
+            "id": "normal",
+            "label": "Normal renal ultrasound",
+            "sentence": "Normal right kidney."
+          }
+        ]
+      }
+    ],
+    "hints": [
+      "Look centrally in the echogenic renal sinus: normally it is tightly packed fat; here it is replaced by interconnected dark (anechoic) fluid-filled renal pelvis and dilated calyces.",
+      "Always verify on color Doppler in real practice that the central anechoic channels are not prominent renal vessels (parapelvic cysts are another classic mimic).",
+      "In a patient with hydronephrosis + FEVER/SEPSIS, obstructed pyelonephritis is a urologic emergency requiring urgent decompression!"
+    ],
+    "assets": [
+      {
+        "path": "/quiz-images/us-002-hydronephrosis.jpg",
+        "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f8/Ultrasound_of_right_kidney_moderate_hydronephrosis.jpg",
+        "label": "Right kidney longitudinal US",
+        "attribution": "Ultrasound of right kidney moderate hydronephrosis.jpg \u2014 Wikimedia Commons (CC BY-SA 4.0).",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ultrasound_of_right_kidney_moderate_hydronephrosis.jpg",
+        "license": {
+          "name": "CC BY-SA 4.0",
+          "url": "https://creativecommons.org/licenses/by-sa/4.0"
+        },
+        "modifications": [
+          "Displayed unmodified from Wikimedia Commons."
+        ]
+      }
+    ],
+    "conflicts": [
+      {
+        "when": {
+          "collecting_system": "no_hydro",
+          "impression": "hydro_obstr"
+        },
+        "message": "Findings deny hydronephrosis while Impression reports moderate hydronephrosis."
+      }
+    ],
+    "rubric": [
+      {
+        "id": "mod-hydro",
+        "title": "Identify moderate hydronephrosis & obstruction workup",
+        "expected": {
+          "collecting_system": [
+            "moderate_hydro"
+          ],
+          "impression": [
+            "hydro_obstr"
+          ]
+        },
+        "explanation": "Connected anechoic dilation of the renal pelvis and calyces defines moderate hydronephrosis; always correlate for obstructing stone and urgent infection.",
+        "wording": "Moderate right hydronephrosis concerning for urinary tract obstruction."
+      }
+    ],
+    "criticalErrors": [
+      {
+        "when": {
+          "impression": "normal"
+        },
+        "message": "Missed moderate hydronephrosis in a patient with flank pain and acute kidney injury."
+      }
+    ],
+    "referenceDraft": {
+      "technique": "Grayscale longitudinal ultrasound of the right kidney.",
+      "findings": "Moderate right hydronephrosis with interconnected anechoic dilation of the renal pelvis and multiple calyces. Renal cortex remains preserved. Contralateral kidney and urinary bladder require full-study review.",
+      "impression": "Moderate right hydronephrosis, concerning for urinary tract obstruction. Correlate clinically for fever/infection (obstructed pyelonephritis requires urgent decompression) and consider non-contrast CT KUB to identify the level and cause of obstruction."
+    },
+    "sourceDiagnosis": "Moderate right hydronephrosis",
+    "sourceFindings": [
+      "Dilated anechoic renal pelvis",
+      "Dilated renal calyces communicating with pelvis"
+    ],
+    "additionalInterpretations": "Always use color Doppler in real practice to distinguish hydronephrosis from prominent renal sinus vessels or parapelvic cysts.",
+    "clinicalReview": null,
+    "linkedWorkflowRoute": "/templates"
+  },
+  {
     "id": "xr-001",
     "version": 1,
     "title": "Shoulder-region radiograph 01",

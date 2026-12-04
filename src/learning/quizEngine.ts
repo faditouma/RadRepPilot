@@ -20,6 +20,8 @@ export interface QuizQuestion {
 export interface QuizAsset {
   path: string;
   imageUrl?: string;
+  slices?: string[];
+  seriesLabel?: string;
   cropInset?: string;
   label: string;
   attribution: string;

@@ -23,6 +23,17 @@ import './learning.css';
 const cases = rawCases as unknown as QuizCase[];
 
 const CASE_TO_ACR_TOPIC: Record<string, { label: string; topicId: string }> = {
+  'ct-001': { label: 'Check imaging guidance: Suspected Pulmonary Embolism', topicId: 'suspected-pulmonary-embolism' },
+  'ct-002': { label: 'Check imaging guidance: Right Lower Quadrant Pain', topicId: 'right-lower-quadrant-pain' },
+  'ct-003': { label: 'Check imaging guidance: Headache', topicId: 'headache' },
+  'ct-004': { label: 'Check imaging guidance: Suspected Small-Bowel Obstruction', topicId: 'suspected-small-bowel-obstruction' },
+  'mri-001': { label: 'Check imaging guidance: Brain Tumors', topicId: 'brain-tumors' },
+  'mri-002': { label: 'Check imaging guidance: Knee Pain', topicId: 'chronic-knee-pain' },
+  'us-001': { label: 'Check imaging guidance: Right Upper Quadrant Pain', topicId: 'right-upper-quadrant-pain' },
+  'us-002': {
+    label: 'Check imaging guidance: Flank Pain / Renal Colic',
+    topicId: 'acute-onset-flank-pain-suspicion-of-stone-disease-urolithiasis',
+  },
   'xr-001': { label: 'Check imaging guidance: Acute Shoulder Pain', topicId: 'acute-shoulder-pain' },
   'xr-002': {
     label: 'Check imaging guidance: Acute Respiratory Illness',
@@ -91,6 +102,7 @@ function buildFacultyReviewPacket(study: QuizCase): string {
 
 export function CasePracticePage() {
   const { text } = useI18n();
+  const [modalityFilter, setModalityFilter] = useState<string>('All');
   const [bodyFilter, setBodyFilter] = useState<string>('All');
   const [selectedCaseId, setSelectedCaseId] = useState<string>(cases[0]?.id ?? '');
   const [progress, setProgress] = useState<Record<string, StoredCaseAttempt>>(() => loadCaseProgress());
@@ -102,14 +114,24 @@ export function CasePracticePage() {
   const [errorMessage, setErrorMessage] = useState('');
   const [showReviewSheet, setShowReviewSheet] = useState(false);
 
+  const modalities = useMemo(
+    () => ['All', ...Array.from(new Set(cases.map((c) => c.modality)))],
+    [],
+  );
+
   const bodySystems = useMemo(
     () => ['All', ...Array.from(new Set(cases.map((c) => c.bodySystem)))],
     [],
   );
 
   const visibleCases = useMemo(
-    () => (bodyFilter === 'All' ? cases : cases.filter((c) => c.bodySystem === bodyFilter)),
-    [bodyFilter],
+    () =>
+      cases.filter((c) => {
+        const matchesMod = modalityFilter === 'All' || c.modality === modalityFilter;
+        const matchesSys = bodyFilter === 'All' || c.bodySystem === bodyFilter;
+        return matchesMod && matchesSys;
+      }),
+    [bodyFilter, modalityFilter],
   );
 
   const activeCase = useMemo(
@@ -224,10 +246,14 @@ export function CasePracticePage() {
         <div>
           <span className="v2-door-tag">
             <ScanIcon size={13} style={{ verticalAlign: '-2px', marginRight: 5 }} />
-            {text('Active Call Practice')} · {cases.length} {text('On-Call Cases')}
+            {text('Multi-Modality Call Practice')} · {cases.length} {text('Cases')}
           </span>
           <h1>{text('Case Studio')}</h1>
-          <p>{text('Inspect real radiographs, commit your findings, and compare side-by-side against attending review.')}</p>
+          <p>
+            {text(
+              'Scroll real CT & MRI stacks, inspect ultrasound and radiographs, commit findings, and compare side-by-side against attending review.',
+            )}
+          </p>
         </div>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', alignItems: 'center' }}>
           <span className={`v2-status-tag ${activeCase.clinicalReview ? 'validated' : ''}`}>
@@ -269,26 +295,52 @@ export function CasePracticePage() {
         </section>
       ) : null}
 
-      <div className="v2-chip-wrap" aria-label={text('Filter cases by body system')}>
-        {bodySystems.map((sys) => {
-          const count = sys === 'All' ? cases.length : cases.filter((c) => c.bodySystem === sys).length;
-          return (
-            <button
-              className={`v2-chip ${bodyFilter === sys ? 'active' : ''}`}
-              key={sys}
-              onClick={() => setBodyFilter(sys)}
-              type="button"
-            >
-              {text(sys)} ({count})
-            </button>
-          );
-        })}
+      <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '0.65rem' }}>
+        <div className="v2-segmented" role="tablist" aria-label={text('Filter cases by modality')}>
+          {modalities.map((mod) => {
+            const count = mod === 'All' ? cases.length : cases.filter((c) => c.modality === mod).length;
+            return (
+              <button
+                className={modalityFilter === mod ? 'active' : ''}
+                key={mod}
+                onClick={() => setModalityFilter(mod)}
+                role="tab"
+                type="button"
+              >
+                {text(mod)} ({count})
+              </button>
+            );
+          })}
+        </div>
+
+        <div className="v2-chip-wrap" aria-label={text('Filter cases by body system')}>
+          {bodySystems.map((sys) => {
+            const count =
+              sys === 'All'
+                ? cases.filter((c) => modalityFilter === 'All' || c.modality === modalityFilter).length
+                : cases.filter(
+                    (c) => (modalityFilter === 'All' || c.modality === modalityFilter) && c.bodySystem === sys,
+                  ).length;
+            if (count === 0 && sys !== 'All') return null;
+            return (
+              <button
+                className={`v2-chip ${bodyFilter === sys ? 'active' : ''}`}
+                key={sys}
+                onClick={() => setBodyFilter(sys)}
+                type="button"
+              >
+                {text(sys)} ({count})
+              </button>
+            );
+          })}
+        </div>
       </div>
 
       <section className="lrn-case-strip" aria-label={text('Available practice cases')}>
         {visibleCases.map((item) => {
           const attempt = progress[item.id];
           const isSelected = item.id === activeCase.id;
+          const sliceCount = item.assets[0]?.slices?.length ?? 0;
           return (
             <button
               className={`lrn-case-card ${isSelected ? 'active' : ''}`}
@@ -298,11 +350,15 @@ export function CasePracticePage() {
             >
               <div className="lrn-case-meta">
                 <span>
-                  {item.modality} · {item.bodySystem}
+                  {text(item.modality)} · {text(item.bodySystem)}
                 </span>
                 {attempt ? (
                   <span className="lrn-status-pill done">
                     {attempt.alignedCount}/{attempt.totalCount} {text('aligned')}
+                  </span>
+                ) : sliceCount > 1 ? (
+                  <span className="lrn-status-pill">
+                    {sliceCount} {text('slices')}
                   </span>
                 ) : (
                   <span className="lrn-status-pill">{item.difficulty}</span>
@@ -310,7 +366,10 @@ export function CasePracticePage() {
               </div>
               <strong>{item.title}</strong>
               <small>
-                ~{item.minutes} min · {item.assets.length} {item.assets.length === 1 ? text('view') : text('views')}
+                ~{item.minutes} min ·{' '}
+                {sliceCount > 1
+                  ? text('Scrollable stack')
+                  : `${item.assets.length} ${item.assets.length === 1 ? text('view') : text('views')}`}
               </small>
             </button>
           );

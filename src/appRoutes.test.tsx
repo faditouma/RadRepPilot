@@ -126,11 +126,21 @@ describe('RadRepPilot v2 open-access routes smoke tests', () => {
     expect(container.textContent).toContain('Habituellement approprié');
   });
 
-  it('renders Case Studio with 8 cases, Faculty Review Sheet, and side-by-side Attending Review', () => {
+  it('renders Case Studio with 16 multi-modality cases, scrollable CT stack viewer, Faculty Review Sheet, and side-by-side Attending Review', () => {
     mount(<CasePracticePage />, ['/cases']);
 
     expect(container.textContent).toContain('Awaiting Faculty Validation');
-    expect(container.textContent).toContain('All (8)');
+    expect(container.textContent).toContain('All (16)');
+    expect(container.textContent).toContain('CT (4)');
+    expect(container.textContent).toContain('MRI (2)');
+    expect(container.textContent).toContain('Ultrasound (2)');
+    expect(container.textContent).toContain('X-ray (8)');
+
+    // Default case (ct-001) renders scrollable CT slice scrubber + Cine button
+    const sliceSlider = container.querySelector('input.lrn-slice-slider') as HTMLInputElement | null;
+    expect(sliceSlider).toBeTruthy();
+    expect(Number(sliceSlider?.max)).toBeGreaterThanOrEqual(20);
+    expect(container.textContent).toContain('Cine');
 
     const reviewSheetBtn = Array.from(container.querySelectorAll('button')).find((b) =>
       b.textContent?.includes('Faculty Review Sheet'),
@@ -140,6 +150,15 @@ describe('RadRepPilot v2 open-access routes smoke tests', () => {
       reviewSheetBtn!.click();
     });
     expect(container.textContent).toContain('RADREPPILOT · FACULTY REVIEW PACKET');
+
+    // Switch to X-ray tab and complete full active-recall workflow on Chest radiographs 03
+    const xrayTab = Array.from(container.querySelectorAll<HTMLButtonElement>('button[role="tab"]')).find((b) =>
+      b.textContent?.includes('X-ray (8)'),
+    );
+    expect(xrayTab).toBeTruthy();
+    act(() => {
+      xrayTab!.click();
+    });
 
     const case3Btn = Array.from(container.querySelectorAll('button')).find((b) =>
       b.textContent?.includes('Chest radiographs 03'),
