@@ -284,15 +284,49 @@ body {
 }
 
 .v2-hv-viewport {
+  position: relative;
   border-radius: 10px;
   overflow: hidden;
   border: 1px solid #1e293b;
+  background: #05080d;
+  aspect-ratio: 1 / 1;
 }
 
-.v2-hv-xray {
+.v2-hv-real-xray {
   display: block;
   width: 100%;
-  height: auto;
+  height: 100%;
+  object-fit: cover;
+  filter: contrast(1.06) brightness(0.96);
+}
+
+.v2-hv-overlay {
+  position: absolute;
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  color: rgba(226, 232, 240, 0.88);
+  background: rgba(5, 8, 13, 0.58);
+  padding: 0.14rem 0.4rem;
+  border-radius: 4px;
+}
+
+.v2-hv-overlay.tl {
+  top: 8px;
+  left: 8px;
+}
+
+.v2-hv-overlay.tr {
+  top: 8px;
+  right: 8px;
+  color: #38bdf8;
+}
+
+.v2-hv-overlay.bl {
+  bottom: 8px;
+  left: 8px;
+  color: #94a3b8;
 }
 
 .v2-hv-steps {
@@ -632,6 +666,200 @@ body {
   font-size: 0.82rem;
   color: var(--v2-ink-2);
   line-height: 1.45;
+}
+
+/* v2 Clinical Calculators */
+.v2-calc-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.v2-calc-full {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: 0.45rem;
+}
+
+.v2-calc-label,
+.v2-calc-field > span {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--v2-ink-2);
+}
+
+.v2-calc-field {
+  display: grid;
+  gap: 0.35rem;
+  align-content: start;
+}
+
+.v2-calc-field input,
+.v2-calc-field select {
+  width: 100%;
+  border: 1px solid var(--v2-border-strong);
+  border-radius: 9px;
+  padding: 0.55rem 0.75rem;
+  background: var(--v2-surface);
+  color: var(--v2-ink);
+  font-size: 0.9rem;
+}
+
+.v2-calc-field input:focus,
+.v2-calc-field select:focus {
+  outline: none;
+  border-color: var(--v2-brand);
+  box-shadow: 0 0 0 3px rgba(15, 76, 129, 0.12);
+}
+
+.v2-calc-pill-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 0.45rem;
+}
+
+.v2-calc-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: 1px solid var(--v2-border);
+  background: var(--v2-bg);
+  color: var(--v2-ink);
+  border-radius: 9px;
+  padding: 0.52rem 0.72rem;
+  font-size: 0.86rem;
+  font-weight: 500;
+  text-align: left;
+  transition: all 0.12s ease;
+}
+
+.v2-calc-toggle:hover {
+  border-color: var(--v2-brand);
+}
+
+.v2-calc-toggle.active {
+  background: var(--v2-brand-soft);
+  border-color: var(--v2-brand);
+  color: var(--v2-brand);
+  font-weight: 600;
+}
+
+.v2-calc-box {
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  border: 1.5px solid var(--v2-border-strong);
+  background: var(--v2-surface);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.72rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.v2-calc-toggle.active .v2-calc-box {
+  background: var(--v2-brand);
+  border-color: var(--v2-brand);
+  color: #ffffff;
+}
+
+.v2-lesion-table {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.v2-lesion-row {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.v2-lesion-row.head {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--v2-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.v2-lesion-row input {
+  width: 100%;
+  border: 1px solid var(--v2-border-strong);
+  border-radius: 8px;
+  padding: 0.42rem 0.65rem;
+  font-size: 0.88rem;
+  background: var(--v2-surface);
+}
+
+.v2-calc-result {
+  background: #f8fbff;
+  border: 1px solid #cbdcf0;
+  border-radius: 12px;
+  padding: 1rem 1.1rem;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.v2-calc-result-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.v2-calc-summary {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 1.05rem;
+  color: var(--v2-ink);
+}
+
+.v2-calc-warn {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  font-size: 0.84rem;
+  color: #92400e;
+  background: var(--v2-amber-bg);
+  border: 1px solid var(--v2-amber-border);
+  border-radius: 8px;
+  padding: 0.55rem 0.75rem;
+}
+
+/* Clean v2 visual overrides inside optional Custom Field Builder */
+.v2-builder-wrap .workflow-card,
+.v2-builder-wrap .form-section {
+  border-color: var(--v2-border);
+  box-shadow: none;
+  border-radius: 12px;
+}
+
+.v2-builder-wrap .checkbox-group-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 0.45rem;
+}
+
+.v2-builder-wrap .checkbox-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.5rem;
+  padding: 0.48rem 0.7rem;
+  border-radius: 9px;
+  border: 1px solid var(--v2-border);
+  background: var(--v2-bg);
+  text-align: left;
+}
+
+.v2-builder-wrap .checkbox-pill input {
+  width: auto;
+  margin: 0;
+  flex-shrink: 0;
 }
 
 .v2-pill {
@@ -1341,7 +1569,8 @@ body {
   .v2-diff-grid,
   .v2-req-inputs,
   .v2-playbook-meta,
-  .v2-playbook-grid {
+  .v2-playbook-grid,
+  .v2-calc-grid {
     grid-template-columns: 1fr;
   }
 

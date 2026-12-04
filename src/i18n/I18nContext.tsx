@@ -553,6 +553,15 @@ const frenchText: Record<string, string> = {
   'Findings and Impression': 'Constatations et conclusion',
   'Indication, Technique, Findings, Impression': 'Indication, technique, constatations, conclusion',
   'Structured template': 'Modèle structuré',
+  'Normal PA chest radiograph preview': 'Aperçu d’une radiographie thoracique PA normale',
+  'Clinical Calculators': 'Calculateurs cliniques',
+  'Search calculators': 'Rechercher un calculateur',
+  'Search ASPECTS, RV/LV, washout...': 'Rechercher ASPECTS, VD/VG, lavage…',
+  'Calculated result': 'Résultat calculé',
+  'Report-ready sentence': 'Phrase prête pour le rapport',
+  'Target lesion': 'Lésion cible',
+  'Baseline (mm)': 'Initial (mm)',
+  'Current (mm)': 'Actuel (mm)',
 };
 
 export function translateInterfaceText(english: string, language: InterfaceLanguage): string {

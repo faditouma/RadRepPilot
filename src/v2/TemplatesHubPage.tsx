@@ -8,7 +8,7 @@ import {
 } from '../data/reportingWorkflowSchemas';
 import { generateReportingWorkflowReport } from '../utils/reportGenerators';
 import { ReportingWorkflowPage } from '../components/reporting/ReportingWorkflowPage';
-import { CalculatorRegistry } from '../components/radrep/RegistryComponents';
+import { CalculatorsView } from './CalculatorsView';
 import { CopyButton } from '../components/radrep/RadRepComponents';
 import { buildFullReport } from '../radrep/reportLogic';
 import type { ModuleType, ReportSections, SavedDraft } from '../radrep/types';
@@ -488,17 +488,19 @@ export function TemplatesHubPage() {
                 schema={activeSchema}
               />
             ) : (
-              <ReportingWorkflowPage
-                onInsertText={(textBody, label) => handleSaveTextDraft(label, textBody)}
-                onOpenHelper={(helperId) => {
-                  setPendingHelperId(helperId);
-                  switchTab('calculators');
-                }}
-                onSaveDraft={(report, structuredData, title) =>
-                  handleSaveWorkflowDraft(activeSchema.moduleType, report, structuredData, title)
-                }
-                schema={activeSchema}
-              />
+              <div className="v2-builder-wrap">
+                <ReportingWorkflowPage
+                  onInsertText={(textBody, label) => handleSaveTextDraft(label, textBody)}
+                  onOpenHelper={(helperId) => {
+                    setPendingHelperId(helperId);
+                    switchTab('calculators');
+                  }}
+                  onSaveDraft={(report, structuredData, title) =>
+                    handleSaveWorkflowDraft(activeSchema.moduleType, report, structuredData, title)
+                  }
+                  schema={activeSchema}
+                />
+              </div>
             )}
           </section>
         ) : (
@@ -551,14 +553,11 @@ export function TemplatesHubPage() {
       ) : null}
 
       {activeTab === 'calculators' ? (
-        <section className="v2-card">
-          <CalculatorRegistry
-            initialHelperId={pendingHelperId}
-            onHelperOpened={() => setPendingHelperId('')}
-            onInsertSentence={(sentence, label) => handleSaveTextDraft(label, sentence)}
-            onSaveText={(title, _type, sentence, structuredData) => handleSaveTextDraft(title, sentence, structuredData)}
-          />
-        </section>
+        <CalculatorsView
+          initialHelperId={pendingHelperId}
+          onHelperOpened={() => setPendingHelperId('')}
+          onSaveText={(title, sentence, structuredData) => handleSaveTextDraft(title, sentence, structuredData)}
+        />
       ) : null}
 
       {activeTab === 'drafts' ? (

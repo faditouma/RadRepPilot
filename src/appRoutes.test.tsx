@@ -57,6 +57,11 @@ describe('RadRepPilot v2 open-access routes smoke tests', () => {
     expect(enText).not.toMatch(/\bLogin\b/);
     expect(enText).not.toMatch(/\bSignup\b/);
 
+    // Verify real radiograph image is rendered in the hero visual
+    const heroImg = container.querySelector('img.v2-hv-real-xray') as HTMLImageElement | null;
+    expect(heroImg).toBeTruthy();
+    expect(heroImg?.getAttribute('src')).toContain('Normal_posteroanterior');
+
     // Click FR toggle and verify live French translation
     const frBtn = Array.from(container.querySelectorAll('button')).find((b) => b.textContent === 'FR');
     expect(frBtn).toBeTruthy();
@@ -188,6 +193,25 @@ describe('RadRepPilot v2 open-access routes smoke tests', () => {
     expect(playbookText).toContain('Interactive Clinical Scenarios');
     expect(playbookText).toContain('Sample Structured Report');
     expect(playbookText).toContain('Incidental & Follow-Up Pearls');
+
+    // Switch to Calculators & verify brand-new v2 CalculatorsView (ASPECTS toggle pills, single Copy button, no legacy chrome)
+    const calcTabBtn = Array.from(container.querySelectorAll('button')).find((b) =>
+      b.textContent?.includes('Calculators & RADS'),
+    );
+    expect(calcTabBtn).toBeTruthy();
+    act(() => {
+      calcTabBtn!.click();
+    });
+    const aspectsNavBtn = Array.from(container.querySelectorAll('button')).find((b) =>
+      b.textContent?.includes('ASPECTS calculator'),
+    );
+    expect(aspectsNavBtn).toBeTruthy();
+    act(() => {
+      aspectsNavBtn!.click();
+    });
+    expect(container.textContent).toContain('ASPECTS: 10');
+    expect(container.querySelectorAll('.v2-calc-toggle').length).toBe(10);
+    expect(container.querySelector('.generated-text-panel')).toBeNull();
 
     mount(<Preferences />);
     const form = container.querySelector('form');

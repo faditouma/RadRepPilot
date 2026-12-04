@@ -157,12 +157,15 @@ export function AwardIcon({ size = 16, ...props }: IconProps) {
   );
 }
 
+const HERO_RADIOGRAPH_URL =
+  'https://upload.wikimedia.org/wikipedia/commons/a/a1/Normal_posteroanterior_%28PA%29_chest_radiograph_%28X-ray%29.jpg';
+
 export function HeroWorkstationVisual() {
   const { text } = useI18n();
   return (
-    <div className="v2-hero-visual" aria-hidden="true">
+    <div className="v2-hero-visual">
       <div className="v2-hv-topbar">
-        <div className="v2-hv-dots">
+        <div className="v2-hv-dots" aria-hidden="true">
           <span />
           <span />
           <span />
@@ -173,68 +176,34 @@ export function HeroWorkstationVisual() {
 
       <div className="v2-hv-body">
         <div className="v2-hv-viewport">
-          <svg viewBox="0 0 220 180" className="v2-hv-xray" fill="none">
-            <defs>
-              <radialGradient id="lungGlow" cx="50%" cy="46%" r="54%">
-                <stop offset="0%" stopColor="#38bdf8" stopOpacity="0.24" />
-                <stop offset="100%" stopColor="#0f172a" stopOpacity="0" />
-              </radialGradient>
-            </defs>
-            <rect width="220" height="180" rx="10" fill="#070d16" />
-            <rect width="220" height="180" rx="10" fill="url(#lungGlow)" />
-            {/* Spine / Trachea */}
-            <path d="M110 22v136" stroke="#334155" strokeWidth="7" strokeLinecap="round" strokeDasharray="6 6" />
-            <path d="M110 26v42" stroke="#64748b" strokeWidth="3.5" strokeLinecap="round" />
-            {/* Clavicles */}
-            <path d="M104 42 Q80 34 52 44" stroke="#94a3b8" strokeWidth="2.5" strokeLinecap="round" opacity="0.8" />
-            <path d="M116 42 Q140 34 168 44" stroke="#94a3b8" strokeWidth="2.5" strokeLinecap="round" opacity="0.8" />
-            {/* Right Lung Field */}
-            <path
-              d="M99 48 C76 48 56 72 52 108 C49 132 56 146 72 146 C86 146 96 138 100 130 Z"
-              fill="#1e293b"
-              fillOpacity="0.55"
-              stroke="#60a5fa"
-              strokeWidth="1.5"
-              strokeOpacity="0.65"
-            />
-            {/* Left Lung Field */}
-            <path
-              d="M121 48 C144 48 164 72 168 108 C171 132 164 146 148 146 C134 146 124 138 120 130 Z"
-              fill="#1e293b"
-              fillOpacity="0.55"
-              stroke="#60a5fa"
-              strokeWidth="1.5"
-              strokeOpacity="0.65"
-            />
-            {/* Ribs subtle arcs */}
-            <path d="M62 72 Q84 64 98 70M56 92 Q80 84 98 90M54 114 Q78 106 98 112" stroke="#94a3b8" strokeWidth="1" strokeOpacity="0.28" />
-            <path d="M158 72 Q136 64 122 70M164 92 Q140 84 122 90M166 114 Q142 106 122 112" stroke="#94a3b8" strokeWidth="1" strokeOpacity="0.28" />
-            {/* Focus reticle on RML / apical zone */}
-            <circle cx="77" cy="96" r="16" stroke="#38bdf8" strokeWidth="1.4" strokeDasharray="3 3" />
-            <circle cx="77" cy="96" r="3" fill="#38bdf8" />
-            <text x="14" y="24" fill="#94a3b8" fontSize="9" fontFamily="ui-monospace, monospace">PA · W/L</text>
-            <text x="184" y="24" fill="#38bdf8" fontSize="9" fontFamily="ui-monospace, monospace">L</text>
-            <text x="14" y="168" fill="#64748b" fontSize="8.5" fontFamily="ui-monospace, monospace">ZOOM 100% · WINDOWING</text>
-          </svg>
+          <img
+            alt={text('Normal PA chest radiograph preview')}
+            className="v2-hv-real-xray"
+            loading="eager"
+            src={HERO_RADIOGRAPH_URL}
+          />
+          <span className="v2-hv-overlay tl" aria-hidden="true">PA CHEST</span>
+          <span className="v2-hv-overlay tr" aria-hidden="true">L</span>
+          <span className="v2-hv-overlay bl" aria-hidden="true">W/L · ZOOM 100%</span>
         </div>
 
         <div className="v2-hv-steps">
           <div className="v2-hv-step">
-            <span className="v2-hv-dot green" />
+            <span className="v2-hv-dot green" aria-hidden="true" />
             <div>
               <strong>{text('Imaging Selector')}</strong>
               <small>{text('Evidence-based ordering')}</small>
             </div>
           </div>
           <div className="v2-hv-step">
-            <span className="v2-hv-dot blue" />
+            <span className="v2-hv-dot blue" aria-hidden="true" />
             <div>
               <strong>{text('Active Case Studio')}</strong>
               <small>{text('Commit findings before reveal')}</small>
             </div>
           </div>
           <div className="v2-hv-step">
-            <span className="v2-hv-dot teal" />
+            <span className="v2-hv-dot teal" aria-hidden="true" />
             <div>
               <strong>{text('Attending Reference Diff')}</strong>
               <small>{text('Side-by-side structured review')}</small>
