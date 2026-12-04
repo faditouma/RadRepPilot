@@ -45,6 +45,15 @@ export interface QuizCriticalError {
   message: string;
 }
 
+export type ReferenceDraftValue =
+  | string
+  | {
+      indication?: string;
+      technique?: string;
+      findings?: string;
+      impression?: string;
+    };
+
 export interface QuizCase {
   id: string;
   version: number;
@@ -63,10 +72,10 @@ export interface QuizCase {
   conflicts: Array<{ when: Record<string, string>; message: string }>;
   rubric: QuizRubricItem[];
   criticalErrors?: QuizCriticalError[];
-  referenceDraft: string;
+  referenceDraft: ReferenceDraftValue;
   sourceDiagnosis: string;
   sourceFindings: string[];
-  additionalInterpretations?: string[];
+  additionalInterpretations?: string;
   clinicalReview?: string | null;
   rubricVersion?: number;
   linkedWorkflowRoute?: string;
@@ -89,11 +98,21 @@ export interface QuizFeedbackResult {
   referenceDraft: string;
   sourceDiagnosis: string;
   sourceFindings: string[];
-  additionalInterpretations?: string[];
+  additionalInterpretations?: string;
   clinicalReview?: string | null;
   status: 'approved' | 'editorial_draft';
   alignedCount: number;
   totalCount: number;
+}
+
+export function formatReferenceDraft(draft: ReferenceDraftValue, indication = ''): string {
+  if (typeof draft === 'string') return draft;
+  return buildFullReport({
+    indication: draft.indication ?? indication,
+    technique: draft.technique ?? '',
+    findings: draft.findings ?? '',
+    impression: draft.impression ?? '',
+  });
 }
 
 export interface StoredCaseAttempt {
@@ -200,7 +219,7 @@ export function evaluateCaseAnswers(study: QuizCase, answers: Answers): QuizFeed
   return {
     items,
     criticalErrors,
-    referenceDraft: study.referenceDraft,
+    referenceDraft: formatReferenceDraft(study.referenceDraft, study.context),
     sourceDiagnosis: study.sourceDiagnosis,
     sourceFindings: study.sourceFindings,
     additionalInterpretations: study.additionalInterpretations,
