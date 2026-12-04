@@ -1,17 +1,24 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { publicModuleNavigationTree } from '../data/moduleNavigationTree';
-import { reportingWorkflowSchemas } from '../data/reportingWorkflowSchemas';
+import {
+  reportingWorkflowSchemas,
+  type ReportingWorkflowSchema,
+  type WorkflowQuickFill,
+} from '../data/reportingWorkflowSchemas';
+import { generateReportingWorkflowReport } from '../utils/reportGenerators';
 import { ReportingWorkflowPage } from '../components/reporting/ReportingWorkflowPage';
 import { CalculatorRegistry } from '../components/radrep/RegistryComponents';
 import { CopyButton } from '../components/radrep/RadRepComponents';
 import { buildFullReport } from '../radrep/reportLogic';
 import type { ModuleType, ReportSections, SavedDraft } from '../radrep/types';
 import { useI18n } from '../i18n/I18nContext';
+import { CheckCircleIcon, ClipboardCheckIcon, TemplateIcon } from './V2Icons';
 
 const DRAFT_STORAGE_KEY = 'radreppilot:drafts';
 
 type HubTab = 'templates' | 'calculators' | 'drafts';
+type TemplateViewMode = 'playbook' | 'builder';
 
 interface TemplateCardItem {
   moduleType: ModuleType;
@@ -39,6 +46,253 @@ function persistLocalDrafts(drafts: SavedDraft[]) {
   }
 }
 
+function ReportingPlaybookView({
+  schema,
+  onSaveDraft,
+  onSwitchToBuilder,
+}: {
+  schema: ReportingWorkflowSchema;
+  onSaveDraft: (report: ReportSections, structuredData: unknown, title?: string) => void;
+  onSwitchToBuilder: () => void;
+}) {
+  const { clinicalText, text } = useI18n();
+
+  const scenarios = useMemo<WorkflowQuickFill[]>(() => {
+    if (schema.quickFills && schema.quickFills.length > 0) return schema.quickFills;
+    return [
+      {
+        id: 'baseline',
+        label: 'Standard Negative / Baseline',
+        description: schema.clinicalQuestion,
+        values: schema.defaultValues,
+        intent: 'normal',
+      },
+    ];
+  }, [schema]);
+
+  const [activeScenarioId, setActiveScenarioId] = useState<string>(scenarios[0]?.id ?? 'baseline');
+  const [checkedItems, setCheckedItems] = useState<Record<string, boolean>>({});
+  const [editableReport, setEditableReport] = useState('');
+
+  const activeScenario = useMemo(
+    () => scenarios.find((s) => s.id === activeScenarioId) ?? scenarios[0],
+    [activeScenarioId, scenarios],
+  );
+
+  const generatedSections = useMemo(() => {
+    const mergedValues = {
+      ...schema.defaultValues,
+      ...(activeScenario?.values ?? {}),
+    };
+    return generateReportingWorkflowReport(schema.moduleType, mergedValues);
+  }, [activeScenario, schema]);
+
+  useEffect(() => {
+    setActiveScenarioId(scenarios[0]?.id ?? 'baseline');
+    setCheckedItems({});
+  }, [schema.moduleType, scenarios]);
+
+  useEffect(() => {
+    setEditableReport(buildFullReport(generatedSections));
+  }, [generatedSections]);
+
+  const teachingSections = useMemo(
+    () =>
+      schema.sections.filter((sec) => {
+        const lower = sec.title.toLowerCase();
+        return !lower.includes('override') && !lower.includes('internal');
+      }),
+    [schema.sections],
+  );
+
+  function toggleCheck(key: string) {
+    setCheckedItems((prev) => ({ ...prev, [key]: !prev[key] }));
+  }
+
+  return (
+    <div style={{ display: 'grid', gap: '1.15rem' }}>
+      <div>
+        <h2 style={{ margin: '0 0 0.75rem', fontSize: '1.35rem', color: '#0f172a' }}>
+          {clinicalText(schema.title)}
+        </h2>
+        <div className="v2-playbook-meta">
+          <div className="v2-playbook-meta-box">
+            <span className="v2-group-label" style={{ marginBottom: 0 }}>
+              {text('Core clinical question')}
+            </span>
+            <p>{clinicalText(schema.clinicalQuestion)}</p>
+          </div>
+          <div className="v2-playbook-meta-box">
+            <span className="v2-group-label" style={{ marginBottom: 0 }}>
+              {text('Typical technique')}
+            </span>
+            <p>{clinicalText(schema.techniqueDefault)}</p>
+          </div>
+        </div>
+      </div>
+
+      <div className="v2-playbook-grid">
+        {/* Left: Systematic Search Pattern & Key Negatives */}
+        <div className="v2-playbook-col">
+          <div>
+            <span className="v2-group-label">{text('Systematic Search Pattern')}</span>
+            <p style={{ margin: '0 0 0.7rem', fontSize: '0.86rem', color: '#64748b' }}>
+              {text('Check off each domain as you review a study to build disciplined reporting habits.')}
+            </p>
+            <div style={{ display: 'grid', gap: '0.65rem' }}>
+              {teachingSections.map((sec, idx) => (
+                <div className="v2-checklist-section" key={sec.id}>
+                  <div className="v2-checklist-head">
+                    <span className="v2-step-num">{idx + 1}</span>
+                    <strong>{clinicalText(sec.title)}</strong>
+                  </div>
+                  <div className="v2-check-items">
+                    {sec.fields
+                      .filter((f) => !f.id.toLowerCase().includes('override'))
+                      .slice(0, 8)
+                      .map((field) => {
+                        const key = `${sec.id}:${field.id}`;
+                        const isChecked = Boolean(checkedItems[key]);
+                        return (
+                          <button
+                            aria-pressed={isChecked}
+                            className={`v2-check-pill ${isChecked ? 'checked' : ''}`}
+                            key={key}
+                            onClick={() => toggleCheck(key)}
+                            type="button"
+                          >
+                            <CheckCircleIcon size={13} />
+                            <span>{clinicalText(field.label)}</span>
+                          </button>
+                        );
+                      })}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {schema.keyNegatives.length > 0 ? (
+            <div className="v2-negatives-box">
+              <span className="v2-group-label" style={{ marginBottom: 0 }}>
+                {text('Essential Key Negatives')}
+              </span>
+              <p style={{ margin: 0, fontSize: '0.82rem', color: '#475569' }}>
+                {text('Always explicitly address these key exclusions when clinically relevant.')}
+              </p>
+              <ul>
+                {schema.keyNegatives.map((neg) => (
+                  <li key={neg}>{clinicalText(neg)}</li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
+        </div>
+
+        {/* Right: Interactive Scenarios & Sample Attending Report */}
+        <div className="v2-playbook-col">
+          <div className="v2-checklist-section" style={{ background: '#ffffff' }}>
+            <span className="v2-group-label" style={{ marginBottom: 0 }}>
+              {text('Interactive Clinical Scenarios')}
+            </span>
+            <p style={{ margin: 0, fontSize: '0.84rem', color: '#64748b' }}>
+              {text('Select a scenario to inspect an attending-style structured report, then edit or copy.')}
+            </p>
+
+            <div className="v2-scenario-tabs" role="tablist">
+              {scenarios.map((sc) => (
+                <button
+                  aria-pressed={activeScenario?.id === sc.id}
+                  className={`v2-scenario-tab ${sc.intent ? `intent-${sc.intent}` : ''} ${
+                    activeScenario?.id === sc.id ? 'active' : ''
+                  }`}
+                  key={sc.id}
+                  onClick={() => setActiveScenarioId(sc.id)}
+                  type="button"
+                >
+                  {clinicalText(sc.label)}
+                </button>
+              ))}
+            </div>
+
+            {activeScenario?.description ? (
+              <p style={{ margin: '0.15rem 0', fontSize: '0.84rem', color: '#334155' }}>
+                {clinicalText(activeScenario.description)}
+              </p>
+            ) : null}
+
+            <div className="v2-req-head" style={{ marginTop: '0.25rem' }}>
+              <strong style={{ fontSize: '0.9rem', color: '#0f172a' }}>{text('Sample Structured Report')}</strong>
+              <div style={{ display: 'flex', gap: '0.45rem' }}>
+                <CopyButton className="primary-button" label={text('Copy Report')} text={editableReport} />
+                <button
+                  className="v2-disclosure-btn"
+                  onClick={() =>
+                    onSaveDraft(
+                      { ...generatedSections, findings: editableReport },
+                      { scenario: activeScenario?.id },
+                      `${schema.shortTitle} · ${activeScenario?.label ?? 'Draft'}`,
+                    )
+                  }
+                  type="button"
+                >
+                  {text('Save Draft')}
+                </button>
+              </div>
+            </div>
+
+            <textarea
+              aria-label={text('Sample Structured Report')}
+              className="v2-sample-textarea"
+              onChange={(e) => setEditableReport(e.target.value)}
+              rows={13}
+              value={editableReport}
+            />
+          </div>
+
+          {schema.incidentalOptions.length > 0 ? (
+            <div className="v2-checklist-section">
+              <span className="v2-group-label" style={{ marginBottom: 0 }}>
+                {text('Incidental & Follow-Up Pearls')}
+              </span>
+              <div className="v2-pearl-list">
+                {schema.incidentalOptions.slice(0, 4).map((opt) => (
+                  <div className="v2-pearl-item" key={opt.label}>
+                    <strong>{clinicalText(opt.label)}</strong>
+                    <p>{clinicalText(opt.sentence)}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          ) : null}
+
+          <div
+            style={{
+              display: 'flex',
+              flexWrap: 'wrap',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+              gap: '0.6rem',
+              padding: '0.85rem 1rem',
+              borderRadius: 12,
+              border: '1px solid #e2e8f0',
+              background: '#f8fafc',
+            }}
+          >
+            <span style={{ fontSize: '0.84rem', color: '#475569' }}>
+              {text('Need to enter custom measurements or detailed fields?')}
+            </span>
+            <button className="v2-acr-link" onClick={onSwitchToBuilder} type="button">
+              <ClipboardCheckIcon size={14} />
+              {text('Open Custom Field Builder')}
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export function TemplatesHubPage() {
   const { clinicalText, text } = useI18n();
   const [searchParams, setSearchParams] = useSearchParams();
@@ -49,6 +303,7 @@ export function TemplatesHubPage() {
   const [search, setSearch] = useState('');
   const [modalityFilter, setModalityFilter] = useState('All');
   const [selectedModule, setSelectedModule] = useState<ModuleType | null>(null);
+  const [templateViewMode, setTemplateViewMode] = useState<TemplateViewMode>('playbook');
   const [pendingHelperId, setPendingHelperId] = useState('');
   const [drafts, setDrafts] = useState<SavedDraft[]>(() => loadLocalDrafts());
   const [notice, setNotice] = useState('');
@@ -91,6 +346,7 @@ export function TemplatesHubPage() {
   function switchTab(next: HubTab) {
     setActiveTab(next);
     setSelectedModule(null);
+    setTemplateViewMode('playbook');
     setSearchParams(next === 'templates' ? {} : { tab: next }, { replace: true });
   }
 
@@ -145,9 +401,12 @@ export function TemplatesHubPage() {
     <main className="v2-page">
       <header className="v2-page-head">
         <div>
-          <span className="v2-door-tag">{text('Structured Reference Library')}</span>
+          <span className="v2-door-tag">
+            <TemplateIcon size={13} style={{ verticalAlign: '-2px', marginRight: 5 }} />
+            {text('Guided Reporting Playbooks')}
+          </span>
           <h1>{text('Templates & Calculators')}</h1>
-          <p>{text('55 structured reporting templates, radiology calculators, and local drafts.')}</p>
+          <p>{text('Educational reporting playbooks, systematic search checklists, calculators, and local drafts.')}</p>
         </div>
 
         <div className="v2-segmented" role="tablist" aria-label={text('Template library views')}>
@@ -184,25 +443,63 @@ export function TemplatesHubPage() {
         activeSchema ? (
           <section className="v2-card">
             <div className="v2-back-bar">
-              <button className="v2-disclosure-btn" onClick={() => setSelectedModule(null)} type="button">
-                ← {text('All Templates')}
-              </button>
-              <span className="v2-group-label" style={{ margin: 0 }}>
-                {clinicalText(activeSchema.modality)} · {clinicalText(activeSchema.bodySystem)}
-              </span>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap' }}>
+                <button
+                  className="v2-disclosure-btn"
+                  onClick={() => {
+                    setSelectedModule(null);
+                    setTemplateViewMode('playbook');
+                  }}
+                  type="button"
+                >
+                  ← {text('All Templates')}
+                </button>
+                <span className="v2-group-label" style={{ margin: 0 }}>
+                  {clinicalText(activeSchema.modality)} · {clinicalText(activeSchema.bodySystem)}
+                </span>
+              </div>
+
+              <div className="v2-segmented" role="tablist">
+                <button
+                  className={templateViewMode === 'playbook' ? 'active' : ''}
+                  onClick={() => setTemplateViewMode('playbook')}
+                  role="tab"
+                  type="button"
+                >
+                  {text('Study Guide & Examples')}
+                </button>
+                <button
+                  className={templateViewMode === 'builder' ? 'active' : ''}
+                  onClick={() => setTemplateViewMode('builder')}
+                  role="tab"
+                  type="button"
+                >
+                  {text('Custom Field Builder')}
+                </button>
+              </div>
             </div>
 
-            <ReportingWorkflowPage
-              onInsertText={(textBody, label) => handleSaveTextDraft(label, textBody)}
-              onOpenHelper={(helperId) => {
-                setPendingHelperId(helperId);
-                switchTab('calculators');
-              }}
-              onSaveDraft={(report, structuredData, title) =>
-                handleSaveWorkflowDraft(activeSchema.moduleType, report, structuredData, title)
-              }
-              schema={activeSchema}
-            />
+            {templateViewMode === 'playbook' ? (
+              <ReportingPlaybookView
+                onSaveDraft={(report, structuredData, title) =>
+                  handleSaveWorkflowDraft(activeSchema.moduleType, report, structuredData, title)
+                }
+                onSwitchToBuilder={() => setTemplateViewMode('builder')}
+                schema={activeSchema}
+              />
+            ) : (
+              <ReportingWorkflowPage
+                onInsertText={(textBody, label) => handleSaveTextDraft(label, textBody)}
+                onOpenHelper={(helperId) => {
+                  setPendingHelperId(helperId);
+                  switchTab('calculators');
+                }}
+                onSaveDraft={(report, structuredData, title) =>
+                  handleSaveWorkflowDraft(activeSchema.moduleType, report, structuredData, title)
+                }
+                schema={activeSchema}
+              />
+            )}
           </section>
         ) : (
           <>
@@ -235,7 +532,10 @@ export function TemplatesHubPage() {
                 <button
                   className="v2-template-card"
                   key={item.moduleType}
-                  onClick={() => setSelectedModule(item.moduleType)}
+                  onClick={() => {
+                    setSelectedModule(item.moduleType);
+                    setTemplateViewMode('playbook');
+                  }}
                   type="button"
                 >
                   <small>
@@ -265,7 +565,9 @@ export function TemplatesHubPage() {
         <section className="v2-card">
           {drafts.length === 0 ? (
             <p style={{ margin: 0, color: '#64748b' }}>
-              {text('No local drafts saved yet. Open any template and click Save Draft to store an anonymized practice report locally in this browser.')}
+              {text(
+                'No local drafts saved yet. Open any template and click Save Draft to store an anonymized practice report locally in this browser.',
+              )}
             </p>
           ) : (
             <div style={{ display: 'grid', gap: '0.85rem' }}>
@@ -289,11 +591,7 @@ export function TemplatesHubPage() {
                     </div>
                     <div style={{ display: 'flex', gap: '0.5rem' }}>
                       <CopyButton label={text('Copy')} text={draft.reportText} />
-                      <button
-                        className="v2-disclosure-btn"
-                        onClick={() => deleteDraft(draft.id)}
-                        type="button"
-                      >
+                      <button className="v2-disclosure-btn" onClick={() => deleteDraft(draft.id)} type="button">
                         {text('Delete')}
                       </button>
                     </div>

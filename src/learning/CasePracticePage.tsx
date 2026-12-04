@@ -23,30 +23,30 @@ import './learning.css';
 const cases = rawCases as unknown as QuizCase[];
 
 const CASE_TO_ACR_TOPIC: Record<string, { label: string; topicId: string }> = {
-  'xr-001': { label: 'Check ACR criteria: Acute Shoulder Pain', topicId: 'acute-shoulder-pain' },
+  'xr-001': { label: 'Check imaging guidance: Acute Shoulder Pain', topicId: 'acute-shoulder-pain' },
   'xr-002': {
-    label: 'Check ACR criteria: Acute Respiratory Illness',
+    label: 'Check imaging guidance: Acute Respiratory Illness',
     topicId: 'acute-respiratory-illness-in-immunocompetent-patients',
   },
   'xr-003': {
-    label: 'Check ACR criteria: Acute Respiratory Illness',
+    label: 'Check imaging guidance: Acute Respiratory Illness',
     topicId: 'acute-respiratory-illness-in-immunocompetent-patients',
   },
   'xr-004': {
-    label: 'Check ACR criteria: Acute Respiratory / Pneumonia',
+    label: 'Check imaging guidance: Acute Respiratory / Pneumonia',
     topicId: 'acute-respiratory-illness-in-immunocompetent-patients',
   },
   'xr-005': {
-    label: 'Check ACR criteria: Acute Nonlocalized Abdominal Pain',
+    label: 'Check imaging guidance: Acute Nonlocalized Abdominal Pain',
     topicId: 'acute-nonlocalized-abdominal-pain',
   },
   'xr-006': {
-    label: 'Check ACR criteria: Suspected Small-Bowel Obstruction',
+    label: 'Check imaging guidance: Suspected Small-Bowel Obstruction',
     topicId: 'suspected-small-bowel-obstruction',
   },
-  'xr-007': { label: 'Check ACR criteria: Acute Hip Pain', topicId: 'acute-hip-pain' },
+  'xr-007': { label: 'Check imaging guidance: Acute Hip Pain', topicId: 'acute-hip-pain' },
   'xr-008': {
-    label: 'Check ACR criteria: Suspected & Known Heart Failure',
+    label: 'Check imaging guidance: Suspected & Known Heart Failure',
     topicId: 'suspected-and-known-heart-failure',
   },
 };

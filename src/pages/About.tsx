@@ -30,7 +30,7 @@ export function About() {
           </div>
           <p>
             {text(
-              'Imaging appropriateness ratings come directly from structured ACR Appropriateness Criteria tables with 1-click verification links to ACR.org. Case rubrics and reference drafts are explicitly authored and versioned.',
+              'Imaging guidance is benchmarked internally against established appropriateness criteria, with transparent links to official reference sources. Case rubrics and attending drafts are explicitly authored and versioned.',
             )}
           </p>
         </article>
@@ -97,6 +97,20 @@ export function About() {
             {text('Open Imaging Selector')} →
           </Link>
         </div>
+      </section>
+
+      <section className="v2-card" aria-label={text('Acknowledgments & Clinical References')}>
+        <span className="v2-group-label">{text('Acknowledgments & Clinical References')}</span>
+        <p style={{ margin: 0, color: '#334155', lineHeight: 1.55, fontSize: '0.9rem' }}>
+          {text(
+            'Imaging appropriateness pathways in RadRepPilot are internally validated against publicly available American College of Radiology (ACR) Appropriateness Criteria® reference tables. Clinicians should always verify final ordering decisions against official ACR documents and local institutional protocols.',
+          )}
+        </p>
+        <p style={{ margin: 0, color: '#475569', lineHeight: 1.55, fontSize: '0.88rem' }}>
+          {text(
+            'Open-license teaching radiographs in Case Studio are sourced from Wikimedia Commons contributors (including Mikael Häggström, M.D., Hellerhoff, Bill Rhodes, and Moustafa A. Mansour) under CC0, CC BY, and CC BY-SA licenses, with individual attribution displayed after case submission.',
+          )}
+        </p>
       </section>
     </main>
   );

@@ -23,7 +23,7 @@ export function PublicHome() {
           <h1>{text('Active radiology practice and imaging selection.')}</h1>
           <p>
             {text(
-              'Choose the right study with ACR criteria, read real radiographs, and compare your draft report side-by-side against attending review.',
+              'Choose the right study with evidence-based guidance, read real radiographs, and compare your draft report side-by-side against attending review.',
             )}
           </p>
           <div className="v2-hero-actions">
@@ -73,11 +73,11 @@ export function PublicHome() {
           <h2>{text('30-Second Imaging Selector')}</h2>
           <p>
             {text(
-              'Pick a clinical scenario across 258 ACR topics, see first-line vs. avoid studies, and copy a 2-line requisition.',
+              'Pick a clinical scenario, see first-line vs. avoid studies, and copy a crisp 2-line requisition.',
             )}
           </p>
           <div className="v2-door-meta">
-            <span>{text('258 ACR topics')}</span>
+            <span>{text('Evidence-based guidance')}</span>
             <span>{text('Radiation scale')}</span>
             <span>{text('2-line requisition')}</span>
           </div>
@@ -94,7 +94,7 @@ export function PublicHome() {
             <div>
               <strong>{text('55 Reporting Templates')}</strong>
               <div>
-                <span>{text('Structured CT, MRI, US, and X-ray workflows')}</span>
+                <span>{text('Interactive search patterns & sample reports')}</span>
               </div>
             </div>
           </div>
@@ -122,7 +122,7 @@ export function PublicHome() {
             <div>
               <strong>{text('Academic Governance & Review')}</strong>
               <div>
-                <span>{text('Faculty validation workflow & open-license provenance')}</span>
+                <span>{text('Faculty validation workflow & clinical acknowledgments')}</span>
               </div>
             </div>
           </div>

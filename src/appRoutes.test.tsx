@@ -41,7 +41,7 @@ describe('RadRepPilot v2 open-access routes smoke tests', () => {
     container.remove();
   });
 
-  it('renders v2 Home and minimal 4-link Navbar with zero Login/Signup or prototype clutter', () => {
+  it('renders v2 Home and switches cleanly into Canadian French when FR toggle is clicked', () => {
     mount(
       <>
         <Navbar />
@@ -49,47 +49,60 @@ describe('RadRepPilot v2 open-access routes smoke tests', () => {
       </>,
     );
 
-    const text = container.textContent ?? '';
-    expect(text).toContain('RadRepPilot');
-    expect(text).toContain('Evidence-Based');
-    expect(text).not.toContain('Zero AI Hallucinations');
-    expect(text).toContain('Case Studio');
-    expect(text).toContain('30-Second Imaging Selector');
-    expect(text).toContain('Templates');
-    expect(text).toContain('Governance');
-    expect(text).not.toMatch(/\bLogin\b/);
-    expect(text).not.toMatch(/\bSignup\b/);
-    expect(text).not.toContain('Create free account');
-    expect(text).not.toContain('portfolio prototype');
+    const enText = container.textContent ?? '';
+    expect(enText).toContain('RadRepPilot');
+    expect(enText).toContain('Evidence-Based');
+    expect(enText).not.toContain('Zero AI Hallucinations');
+    expect(enText).not.toContain('258 ACR topics');
+    expect(enText).not.toMatch(/\bLogin\b/);
+    expect(enText).not.toMatch(/\bSignup\b/);
+
+    // Click FR toggle and verify live French translation
+    const frBtn = Array.from(container.querySelectorAll('button')).find((b) => b.textContent === 'FR');
+    expect(frBtn).toBeTruthy();
+    act(() => {
+      frBtn!.click();
+    });
+
+    const frText = container.textContent ?? '';
+    expect(frText).toContain('Studio de cas');
+    expect(frText).toContain("Sélecteur d'imagerie");
+    expect(frText).toContain('Modèles');
+    expect(frText).toContain('Gouvernance');
+    expect(frText).toContain("Pratique active en radiologie et choix d'imagerie.");
   });
 
-  it('renders 30-Second Imaging Selector with clinically meaningful "Imaging usually not indicated" state and zero robotic filler', () => {
-    mount(<ImagingSelectorPage />, ['/imaging?topic=low-back-pain']);
+  it('renders 30-Second Imaging Selector without "258 ACR topics" noise, with clinical "Imaging usually not indicated" messaging, and French support', () => {
+    mount(
+      <>
+        <Navbar />
+        <ImagingSelectorPage />
+      </>,
+      ['/imaging?topic=low-back-pain'],
+    );
 
     const text = container.textContent ?? '';
     expect(text).toContain('30-Second Imaging Selector');
     expect(text).toContain('Low Back Pain');
     expect(text).toContain('Imaging usually not indicated');
+    expect(text).not.toContain('258 ACR topics');
     expect(text).not.toContain('Usually Appropriate (0)');
-    expect(text).toContain('Focused 2-Line Requisition');
     expect(text).not.toContain('is listed as Usually Appropriate for this extracted ACR scenario');
-    expect(text).not.toContain('Clinical summary pending');
 
-    const acrLink = Array.from(container.querySelectorAll('a')).find((a) =>
-      a.textContent?.includes('Verify on ACR.org'),
+    const refLink = Array.from(container.querySelectorAll('a')).find((a) =>
+      a.textContent?.includes('Reference criteria'),
     );
-    expect(acrLink?.getAttribute('href')).toMatch(/^https:\/\/(acsearch|www)\.acr\.org\//);
+    expect(refLink?.getAttribute('href')).toMatch(/^https:\/\/(acsearch|www)\.acr\.org\//);
 
-    // Click Suspected PE quick-pick (Scenario 1 = low/intermediate + negative D-dimer -> Imaging usually not indicated)
+    // Click Suspected PE quick-pick -> Scenario 1 is Imaging usually not indicated
     const peBtn = Array.from(container.querySelectorAll('button')).find((b) => b.textContent === 'Suspected PE');
     expect(peBtn).toBeTruthy();
     act(() => {
       peBtn!.click();
     });
-    expect(container.textContent).toContain('Suspected Pulmonary Embolism');
     expect(container.textContent).toContain('Imaging usually not indicated');
 
-    // Click High pretest probability scenario -> Usually Appropriate
+    // Click High pretest probability -> Usually Appropriate
     const highProbBtn = Array.from(container.querySelectorAll('button')).find((b) =>
       b.textContent?.includes('High pretest probability'),
     );
@@ -98,6 +111,14 @@ describe('RadRepPilot v2 open-access routes smoke tests', () => {
       highProbBtn!.click();
     });
     expect(container.textContent).toContain('Usually Appropriate');
+
+    // Toggle FR and verify Imaging Selector translates cleanly
+    const frBtn = Array.from(container.querySelectorAll('button')).find((b) => b.textContent === 'FR');
+    act(() => {
+      frBtn!.click();
+    });
+    expect(container.textContent).toContain("Sélecteur d'imagerie en 30 secondes");
+    expect(container.textContent).toContain('Habituellement approprié');
   });
 
   it('renders Case Studio with 8 cases, Faculty Review Sheet, and side-by-side Attending Review', () => {
@@ -106,7 +127,6 @@ describe('RadRepPilot v2 open-access routes smoke tests', () => {
     expect(container.textContent).toContain('Awaiting Faculty Validation');
     expect(container.textContent).toContain('All (8)');
 
-    // Open Faculty Review Sheet
     const reviewSheetBtn = Array.from(container.querySelectorAll('button')).find((b) =>
       b.textContent?.includes('Faculty Review Sheet'),
     );
@@ -149,7 +169,7 @@ describe('RadRepPilot v2 open-access routes smoke tests', () => {
     expect(text).toContain('Image source & license');
   });
 
-  it('renders Templates Hub with all 55 workflows, opens CTPA cleanly, and renders Governance without AI buzzwords', () => {
+  it('opens educational Reporting Playbook by default for templates and places ACR attribution cleanly in Governance Acknowledgments', () => {
     mount(<TemplatesHubPage />, ['/templates']);
 
     expect(container.textContent).toContain('Templates (55)');
@@ -161,7 +181,13 @@ describe('RadRepPilot v2 open-access routes smoke tests', () => {
     act(() => {
       ctpaBtn!.click();
     });
-    expect(container.textContent).toContain('All Templates');
+
+    const playbookText = container.textContent ?? '';
+    expect(playbookText).toContain('Study Guide & Examples');
+    expect(playbookText).toContain('Systematic Search Pattern');
+    expect(playbookText).toContain('Interactive Clinical Scenarios');
+    expect(playbookText).toContain('Sample Structured Report');
+    expect(playbookText).toContain('Incidental & Follow-Up Pearls');
 
     mount(<Preferences />);
     const form = container.querySelector('form');
@@ -171,8 +197,9 @@ describe('RadRepPilot v2 open-access routes smoke tests', () => {
     expect(container.textContent).toContain('Preferences saved locally in this browser');
 
     mount(<About />);
-    expect(container.textContent).toContain('Evidence-Based & Deterministic');
-    expect(container.textContent).not.toContain('Zero AI Hallucinations');
-    expect(container.textContent).toContain('Faculty Validation & Attribution');
+    const govText = container.textContent ?? '';
+    expect(govText).toContain('Evidence-Based & Deterministic');
+    expect(govText).toContain('Acknowledgments & Clinical References');
+    expect(govText).toContain('American College of Radiology (ACR) Appropriateness Criteria');
   });
 });

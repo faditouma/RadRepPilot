@@ -1,4 +1,5 @@
 import type { SVGProps } from 'react';
+import { useI18n } from '../i18n/I18nContext';
 
 type IconProps = SVGProps<SVGSVGElement> & { size?: number };
 
@@ -157,6 +158,7 @@ export function AwardIcon({ size = 16, ...props }: IconProps) {
 }
 
 export function HeroWorkstationVisual() {
+  const { text } = useI18n();
   return (
     <div className="v2-hero-visual" aria-hidden="true">
       <div className="v2-hv-topbar">
@@ -165,7 +167,7 @@ export function HeroWorkstationVisual() {
           <span />
           <span />
         </div>
-        <span className="v2-hv-label">RADREPPILOT · CLINICAL WORKSPACE</span>
+        <span className="v2-hv-label">{text('RADREPPILOT · CLINICAL WORKSPACE')}</span>
         <span className="v2-hv-badge">EN / FR</span>
       </div>
 
@@ -220,22 +222,22 @@ export function HeroWorkstationVisual() {
           <div className="v2-hv-step">
             <span className="v2-hv-dot green" />
             <div>
-              <strong>ACR Imaging Selector</strong>
-              <small>Usually Appropriate · 258 topics</small>
+              <strong>{text('Imaging Selector')}</strong>
+              <small>{text('Evidence-based ordering')}</small>
             </div>
           </div>
           <div className="v2-hv-step">
             <span className="v2-hv-dot blue" />
             <div>
-              <strong>Active Case Studio</strong>
-              <small>Commit findings before reveal</small>
+              <strong>{text('Active Case Studio')}</strong>
+              <small>{text('Commit findings before reveal')}</small>
             </div>
           </div>
           <div className="v2-hv-step">
             <span className="v2-hv-dot teal" />
             <div>
-              <strong>Attending Reference Diff</strong>
-              <small>Side-by-side structured review</small>
+              <strong>{text('Attending Reference Diff')}</strong>
+              <small>{text('Side-by-side structured review')}</small>
             </div>
           </div>
         </div>

@@ -233,7 +233,7 @@ export function ImagingSelectorPage() {
     <main className="v2-page">
       <header className="v2-page-head">
         <div>
-          <span className="v2-door-tag">{text('ACR Appropriateness Criteria')}</span>
+          <span className="v2-door-tag">{text('Clinical Imaging Guidance')}</span>
           <h1>{text('30-Second Imaging Selector')}</h1>
           <p>{text('Pick a clinical scenario, see first-line vs. avoid studies, and copy a 2-line requisition.')}</p>
         </div>
@@ -241,17 +241,17 @@ export function ImagingSelectorPage() {
 
       <div className="v2-search-bar">
         <input
-          aria-label={text('Search 258 ACR topics')}
+          aria-label={text('Search clinical topics')}
           onChange={(e) => setQuery(e.target.value)}
           placeholder={text('Search symptom, diagnosis, or modality (e.g. headache, PE, appendicitis, hip, ankle)...')}
           type="search"
           value={query}
         />
-        <span className="v2-search-count">
-          {query.trim()
-            ? `${searchMatches.length} ${text('matches')}`
-            : `${appropriatenessTopics.length} ${text('ACR topics')}`}
-        </span>
+        {query.trim() ? (
+          <span className="v2-search-count">
+            {searchMatches.length} {text('matches')}
+          </span>
+        ) : null}
       </div>
 
       <div className="v2-selector-grid">
@@ -277,7 +277,7 @@ export function ImagingSelectorPage() {
                 </div>
               ) : (
                 <p style={{ margin: 0, fontSize: '0.84rem', color: '#64748b' }}>
-                  {text('No matching ACR topic found.')}
+                  {text('No matching clinical topic found.')}
                 </p>
               )}
             </div>
@@ -323,7 +323,7 @@ export function ImagingSelectorPage() {
                     rel="noreferrer"
                     target="_blank"
                   >
-                    {text('Verify on ACR.org')} ↗
+                    {text('Reference criteria')} ↗
                   </a>
                 ) : null}
               </div>
@@ -375,7 +375,7 @@ export function ImagingSelectorPage() {
                           >
                             <strong>{clinicalText(opt.procedure)}</strong>
                             <div className="v2-option-foot">
-                              <span className="v2-rad-pill">{radiationLabel(opt.radiationLevel)}</span>
+                              <span className="v2-rad-pill">{text(radiationLabel(opt.radiationLevel))}</span>
                               <span>{selectedProcedure === opt.procedure ? text('Selected ✓') : text('Use')}</span>
                             </div>
                           </button>
@@ -432,7 +432,7 @@ export function ImagingSelectorPage() {
                           >
                             <strong>{clinicalText(opt.procedure)}</strong>
                             <div className="v2-option-foot">
-                              <span className="v2-rad-pill">{radiationLabel(opt.radiationLevel)}</span>
+                              <span className="v2-rad-pill">{text(radiationLabel(opt.radiationLevel))}</span>
                               <span>{selectedProcedure === opt.procedure ? text('Selected ✓') : text('Use')}</span>
                             </div>
                           </button>
@@ -460,7 +460,7 @@ export function ImagingSelectorPage() {
                           <div className="v2-option-card red" key={`${opt.procedure}-${opt.radiationLevel}`}>
                             <strong>{clinicalText(opt.procedure)}</strong>
                             <div className="v2-option-foot">
-                              <span className="v2-rad-pill">{radiationLabel(opt.radiationLevel)}</span>
+                              <span className="v2-rad-pill">{text(radiationLabel(opt.radiationLevel))}</span>
                               <span style={{ color: '#b91c1c', fontWeight: 600 }}>{text('Avoid')}</span>
                             </div>
                           </div>
