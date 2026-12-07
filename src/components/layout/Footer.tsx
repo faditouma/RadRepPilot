@@ -12,7 +12,8 @@ export function Footer() {
           <span>{text('Educational tool · No patient identifiers · Verify with local protocol.')}</span>
         </div>
         <nav className="v2-footer-links" aria-label={text('Footer navigation')}>
-          <Link to="/about">{text('Governance')}</Link>
+          <Link to="/guides">{text('Visual Guides')}</Link>
+          <Link to="/about">{text('About')}</Link>
           <Link to="/preferences">{text('Preferences')}</Link>
           <Link to="/disclaimer">{text('Disclaimer')}</Link>
           <Link to="/feedback">{text('Feedback')}</Link>

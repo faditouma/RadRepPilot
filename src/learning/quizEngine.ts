@@ -81,6 +81,7 @@ export interface QuizCase {
   clinicalReview?: string | null;
   rubricVersion?: number;
   linkedWorkflowRoute?: string;
+  visualGuideId?: string;
 }
 
 export interface EvaluatedRubricItem extends QuizRubricItem {

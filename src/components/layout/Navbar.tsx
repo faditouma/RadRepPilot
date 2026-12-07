@@ -2,13 +2,13 @@ import { NavLink } from 'react-router-dom';
 import { RadRepPilotLogo } from '../branding/RadRepPilotLogo';
 import { useI18n } from '../../i18n/I18nContext';
 import { LanguageToggle } from './LanguageToggle';
-import { CompassIcon, ScanIcon, ShieldCheckIcon, TemplateIcon } from '../../v2/V2Icons';
+import { CompassIcon, LayersIcon, ScanIcon, TemplateIcon } from '../../v2/V2Icons';
 
 const navLinks = [
   { to: '/cases', label: 'Case Studio', Icon: ScanIcon },
+  { to: '/guides', label: 'Visual Guides', Icon: LayersIcon },
   { to: '/imaging', label: 'Imaging Selector', Icon: CompassIcon },
   { to: '/templates', label: 'Templates', Icon: TemplateIcon },
-  { to: '/about', label: 'Governance', Icon: ShieldCheckIcon },
 ];
 
 export function Navbar() {

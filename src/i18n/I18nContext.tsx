@@ -614,6 +614,68 @@ const frenchText: Record<string, string> = {
     "Voir l'orientation clinique : Douleur de l'hypochondre droit",
   'Check imaging guidance: Flank Pain / Renal Colic':
     "Voir l'orientation clinique : Douleur du flanc / colique néphrétique",
+  'Check imaging guidance: Adrenal Mass Evaluation':
+    "Voir l'orientation clinique : Évaluation d'une masse surrénalienne",
+  'Check imaging guidance: Dysphagia': "Voir l'orientation clinique : Dysphagie",
+  'Check imaging guidance: Head Trauma': "Voir l'orientation clinique : Traumatisme crânien",
+  'Check imaging guidance: Suspected Acute Aortic Syndrome':
+    "Voir l'orientation clinique : Syndrome aortique aigu suspecté",
+  'Check imaging guidance: Left Lower Quadrant Pain':
+    "Voir l'orientation clinique : Douleur de la fosse iliaque gauche",
+  'Check imaging guidance: Acute Pancreatitis': "Voir l'orientation clinique : Pancréatite aiguë",
+  'Check imaging guidance: Soft-Tissue Masses': "Voir l'orientation clinique : Masses des tissus mous",
+  'Check imaging guidance: Major Blunt Trauma': "Voir l'orientation clinique : Polytraumatisme fermé",
+  'Check imaging guidance: Suspected Lower Extremity DVT':
+    "Voir l'orientation clinique : TVP des membres inférieurs suspectée",
+  'Check imaging guidance: Thyroid Disease': "Voir l'orientation clinique : Pathologie thyroïdienne",
+
+  // Visual Clinical Guides, 35-Case Hub & Clean About
+  'Visual Guides': 'Guides visuels',
+  'Visual Guide': 'Guide visuel',
+  'All Visual Guides': 'Tous les guides visuels',
+  'Screenshot-Ready Clinical Visuals': 'Visuels cliniques prêts à capturer',
+  Guides: 'guides',
+  'Clean, high-yield radiology protocols, key measurements, and can’t-miss mimics framed for phone screenshots or crisp PNG export.':
+    "Protocoles radiologiques essentiels, seuils clés et pièges diagnostiques conçus pour la capture d'écran ou l'exportation PNG.",
+  'Search visual guides': 'Rechercher un guide visuel',
+  'Search PE, stroke, appendicitis, Bosniak, FAST, contrast phases...':
+    'Rechercher EP, AVC, appendicite, Bosniak, FAST, phases de contraste…',
+  'Filter guides by specialty': 'Filtrer les guides par spécialité',
+  'No visual guides matched your search.': 'Aucun guide visuel ne correspond à votre recherche.',
+  'Chest & Vascular': 'Thorax et vasculaire',
+  'MSK & Trauma': 'MSK et traumatologie',
+  'Protocols & US': 'Protocoles et échographie',
+  'Head & Neck': 'Tête et cou',
+  'Protocol & Steps': 'Protocole et étapes',
+  'Key Cutoffs': 'Seuils clés',
+  'Must-Not-Miss Signs': 'Signes à ne pas manquer',
+  'Mimics & Pitfalls': 'Imitations et pièges',
+  'STAT / Action Trigger': 'Déclencheur d’alerte STAT',
+  'Screenshot View': 'Vue capture',
+  'Screenshot View — framed cleanly for capture or noon rounds':
+    'Vue capture — cadrée proprement pour capture ou enseignement',
+  'Save Card (PNG)': 'Enregistrer (PNG)',
+  'Practice Linked Case': 'Pratiquer le cas lié',
+  'Visual Protocol & Cheat Sheet': 'Protocole visuel et fiche synthèse',
+  '35 Multi-modality cases': '35 cas multimodaux',
+  'Visual cheat sheets': 'Fiches visuelles',
+  '12 Visual Clinical Guides': '12 guides cliniques visuels',
+  'Screenshot-ready protocols, cutoffs & flowcharts': 'Protocoles visuels, seuils clés et organigrammes',
+  'Open-Access Canadian Radiology Education': 'Formation canadienne en radiologie en libre accès',
+  'Built for practical radiology training and on-call clarity.':
+    'Conçu pour l’entraînement pratique en radiologie et la clarté de garde.',
+  'RadRepPilot connects evidence-based imaging ordering with active-recall image interpretation, screenshot-ready visual protocols, and structured reporting — with no login, no patient identifiers, and transparent clinical provenance.':
+    'RadRepPilot relie la prescription d’imagerie fondée sur les preuves à l’interprétation active, aux protocoles visuels et à la rédaction structurée — sans connexion, sans identifiant patient et avec provenance clinique transparente.',
+  '2. Active-Recall Call Practice': '2. Pratique active de garde',
+  'Scroll through real CT and MRI series, inspect ultrasound and radiographs, and commit your findings in a structured report before comparing side-by-side with reference wording and critical-error alerts.':
+    'Parcourez de vraies séries TDM et IRM, analysez des échographies et radiographies, et consignez vos constatations dans un rapport structuré avant de le comparer côte à côte au rapport de référence et aux alertes critiques.',
+  '3. Screenshot-Ready Visual Guides': '3. Guides visuels prêts à capturer',
+  'Every pathology and protocol pairs with a clean visual cheat sheet highlighting key thresholds, mimics, and STAT escalation rules designed for quick review or PNG export.':
+    'Chaque pathologie et protocole s’accompagne d’une fiche visuelle claire mettant en relief seuils critiques, pièges et alertes STAT, conçue pour la révision rapide ou l’export PNG.',
+  'Explore the Workstation': 'Explorer la station de travail',
+  'Jump directly into multi-modality case practice, browse visual protocol cheat sheets, or check imaging appropriateness without signing in. Feedback and case suggestions are always welcome at ':
+    'Accédez directement aux cas multimodaux, aux fiches visuelles ou au sélecteur d’imagerie sans inscription. Vos commentaires et suggestions de cas sont toujours bienvenus à ',
+  'Open Visual Guides': 'Ouvrir les guides visuels',
 };
 
 export function translateInterfaceText(english: string, language: InterfaceLanguage): string {

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import rawCases from './xrayCases.json';
 import { answerIssues, evaluateCaseAnswers, generateReport, type QuizCase } from './quizEngine';
+import { visualGuides } from '../v2/visualGuidesData';
 
 const cases = rawCases as unknown as QuizCase[];
 
@@ -65,12 +66,12 @@ describe('client-side X-ray quiz engine', () => {
     expect(answerIssues(fixtureCase, { finding: 'none', impression: 'positive' })).toContain('Incompatible selections');
   });
 
-  it('evaluates rubric alignment client-side and loads all verified multi-modality cases with valid image URLs and CT/MRI stacks', () => {
+  it('evaluates rubric alignment client-side and loads all 35 verified multi-modality cases with valid URLs, stacks, and visual guides', () => {
     const result = evaluateCaseAnswers(fixtureCase, { finding: 'present' });
     expect(result.alignedCount).toBe(1);
     expect(result.items[0].status).toBe('aligned');
 
-    expect(cases.length).toBeGreaterThanOrEqual(16);
+    expect(cases.length).toBeGreaterThanOrEqual(35);
 
     const modalities = new Set(cases.map((c) => c.modality));
     expect(modalities.has('CT')).toBe(true);
@@ -81,10 +82,20 @@ describe('client-side X-ray quiz engine', () => {
     const ctPe = cases.find((c) => c.id === 'ct-001');
     expect(ctPe?.assets[0]?.slices?.length ?? 0).toBeGreaterThanOrEqual(20);
 
+    const mriMultiSeq = cases.find((c) => c.id === 'mri-003');
+    expect(mriMultiSeq?.assets.length ?? 0).toBeGreaterThanOrEqual(2);
+    expect(mriMultiSeq?.assets[0]?.slices?.length ?? 0).toBeGreaterThanOrEqual(20);
+    expect(mriMultiSeq?.assets[1]?.slices?.length ?? 0).toBeGreaterThanOrEqual(20);
+
+    const guideIds = new Set(visualGuides.map((g) => g.id));
+    expect(visualGuides.length).toBe(12);
+
     for (const study of cases) {
       expect(study.assets.length).toBeGreaterThan(0);
       expect(study.questions.length).toBeGreaterThan(0);
       expect(study.rubric.length).toBeGreaterThan(0);
+      expect(study.visualGuideId).toBeTruthy();
+      expect(guideIds.has(study.visualGuideId!)).toBe(true);
       for (const asset of study.assets) {
         expect(asset.imageUrl).toMatch(/^https:\/\/upload\.wikimedia\.org\//);
         expect(asset.license.name).toBeTruthy();

@@ -11,6 +11,7 @@ import { About } from './pages/About';
 import { CasePracticePage } from './learning/CasePracticePage';
 import { ImagingSelectorPage } from './v2/ImagingSelectorPage';
 import { TemplatesHubPage } from './v2/TemplatesHubPage';
+import { VisualGuidesPage } from './v2/VisualGuidesPage';
 
 let container: HTMLDivElement;
 let root: Root;
@@ -71,9 +72,9 @@ describe('RadRepPilot v2 open-access routes smoke tests', () => {
 
     const frText = container.textContent ?? '';
     expect(frText).toContain('Studio de cas');
+    expect(frText).toContain('Guides visuels');
     expect(frText).toContain("Sélecteur d'imagerie");
     expect(frText).toContain('Modèles');
-    expect(frText).toContain('Gouvernance');
     expect(frText).toContain("Pratique active en radiologie et choix d'imagerie.");
   });
 
@@ -126,30 +127,23 @@ describe('RadRepPilot v2 open-access routes smoke tests', () => {
     expect(container.textContent).toContain('Habituellement approprié');
   });
 
-  it('renders Case Studio with 16 multi-modality cases, scrollable CT stack viewer, Faculty Review Sheet, and side-by-side Attending Review', () => {
+  it('renders Case Studio with 35 multi-modality cases, scrollable CT stack viewer, clean header without premature staff validation, and embedded Visual Protocol card', () => {
     mount(<CasePracticePage />, ['/cases']);
 
-    expect(container.textContent).toContain('Awaiting Faculty Validation');
-    expect(container.textContent).toContain('All (16)');
-    expect(container.textContent).toContain('CT (4)');
-    expect(container.textContent).toContain('MRI (2)');
-    expect(container.textContent).toContain('Ultrasound (2)');
-    expect(container.textContent).toContain('X-ray (8)');
+    const initText = container.textContent ?? '';
+    expect(initText).not.toContain('Awaiting Faculty Validation');
+    expect(initText).not.toContain('Faculty Review Sheet');
+    expect(initText).toContain('All (35)');
+    expect(initText).toContain('CT (17)');
+    expect(initText).toContain('MRI (5)');
+    expect(initText).toContain('Ultrasound (5)');
+    expect(initText).toContain('X-ray (8)');
 
     // Default case (ct-001) renders scrollable CT slice scrubber + Cine button
     const sliceSlider = container.querySelector('input.lrn-slice-slider') as HTMLInputElement | null;
     expect(sliceSlider).toBeTruthy();
     expect(Number(sliceSlider?.max)).toBeGreaterThanOrEqual(20);
     expect(container.textContent).toContain('Cine');
-
-    const reviewSheetBtn = Array.from(container.querySelectorAll('button')).find((b) =>
-      b.textContent?.includes('Faculty Review Sheet'),
-    );
-    expect(reviewSheetBtn).toBeTruthy();
-    act(() => {
-      reviewSheetBtn!.click();
-    });
-    expect(container.textContent).toContain('RADREPPILOT · FACULTY REVIEW PACKET');
 
     // Switch to X-ray tab and complete full active-recall workflow on Chest radiographs 03
     const xrayTab = Array.from(container.querySelectorAll<HTMLButtonElement>('button[role="tab"]')).find((b) =>
@@ -190,7 +184,46 @@ describe('RadRepPilot v2 open-access routes smoke tests', () => {
     expect(text).toContain('Rubric Alignment');
     expect(text).toContain('Your Draft Report');
     expect(text).toContain('Attending Reference Draft');
+    expect(text).toContain('Visual Protocol & Cheat Sheet');
     expect(text).toContain('Image source & license');
+  });
+
+  it('renders Visual Guides gallery, filters categories, links to cases, and opens Screenshot View modal', () => {
+    mount(<VisualGuidesPage />, ['/guides']);
+
+    const initText = container.textContent ?? '';
+    expect(initText).toContain('Visual Guides');
+    expect(initText).toContain('All (12)');
+    expect(initText).toContain('CTPA Pulmonary Embolism & RV Strain');
+
+    const neuroTab = Array.from(container.querySelectorAll<HTMLButtonElement>('button[role="tab"]')).find((b) =>
+      b.textContent?.includes('Neuro ('),
+    );
+    expect(neuroTab).toBeTruthy();
+    act(() => {
+      neuroTab!.click();
+    });
+    expect(container.textContent).toContain('Acute Intracranial Hemorrhage & Herniation Audit');
+    expect(container.textContent).not.toContain('CTPA Pulmonary Embolism & RV Strain');
+
+    const screenshotBtn = Array.from(container.querySelectorAll('button')).find((b) =>
+      b.textContent?.includes('Screenshot View'),
+    );
+    expect(screenshotBtn).toBeTruthy();
+    act(() => {
+      screenshotBtn!.click();
+    });
+    expect(container.querySelector('[role="dialog"]')).toBeTruthy();
+    expect(container.textContent).toContain('Screenshot View — framed cleanly for capture or noon rounds');
+
+    const closeBtn = Array.from(container.querySelectorAll('[role="dialog"] button')).find(
+      (b) => b.textContent === 'Close',
+    ) as HTMLButtonElement | undefined;
+    expect(closeBtn).toBeTruthy();
+    act(() => {
+      closeBtn!.click();
+    });
+    expect(container.querySelector('[role="dialog"]')).toBeNull();
   });
 
   it('opens educational Reporting Playbook by default for templates and places ACR attribution cleanly in Governance Acknowledgments', () => {

@@ -20,6 +20,9 @@ const ImagingSelectorPage = lazy(() =>
 const TemplatesHubPage = lazy(() =>
   import('./v2/TemplatesHubPage').then((m) => ({ default: m.TemplatesHubPage })),
 );
+const VisualGuidesPage = lazy(() =>
+  import('./v2/VisualGuidesPage').then((m) => ({ default: m.VisualGuidesPage })),
+);
 
 function RouteLoadingFallback() {
   return (
@@ -38,6 +41,7 @@ ReactDOM.createRoot(document.getElementById('root') as HTMLElement).render(
             <Route element={<PublicLayout />}>
               <Route path="/" element={<HomeRoute />} />
               <Route path="/cases" element={<CasePracticePage />} />
+              <Route path="/guides" element={<VisualGuidesPage />} />
               <Route path="/imaging" element={<ImagingSelectorPage />} />
               <Route path="/templates" element={<TemplatesHubPage />} />
               <Route path="/about" element={<About />} />

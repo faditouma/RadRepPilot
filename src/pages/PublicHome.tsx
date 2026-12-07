@@ -4,6 +4,7 @@ import {
   CalculatorIcon,
   CompassIcon,
   HeroWorkstationVisual,
+  LayersIcon,
   ScanIcon,
   ShieldCheckIcon,
   TemplateIcon,
@@ -56,10 +57,10 @@ export function PublicHome() {
             )}
           </p>
           <div className="v2-door-meta">
-            <span>{text('16 Multi-modality cases')}</span>
+            <span>{text('35 Multi-modality cases')}</span>
             <span>{text('Scrollable CT & MRI')}</span>
             <span>{text('US & X-ray')}</span>
-            <span>{text('Faculty review sheet')}</span>
+            <span>{text('Visual cheat sheets')}</span>
           </div>
           <span className="v2-door-cta">{text('Start practicing cases →')}</span>
         </Link>
@@ -87,6 +88,20 @@ export function PublicHome() {
       </section>
 
       <section className="v2-utility-strip" aria-label={text('Supporting tools')}>
+        <Link className="v2-utility-link" to="/guides">
+          <div className="v2-utility-link-inner">
+            <span className="v2-icon-box subtle">
+              <LayersIcon size={16} />
+            </span>
+            <div>
+              <strong>{text('12 Visual Clinical Guides')}</strong>
+              <div>
+                <span>{text('Screenshot-ready protocols, cutoffs & flowcharts')}</span>
+              </div>
+            </div>
+          </div>
+        </Link>
+
         <Link className="v2-utility-link" to="/templates">
           <div className="v2-utility-link-inner">
             <span className="v2-icon-box subtle">
@@ -110,20 +125,6 @@ export function PublicHome() {
               <strong>{text('Calculators & RADS')}</strong>
               <div>
                 <span>{text('RV/LV, ASPECTS, adrenal washout, and RADS previews')}</span>
-              </div>
-            </div>
-          </div>
-        </Link>
-
-        <Link className="v2-utility-link" to="/about">
-          <div className="v2-utility-link-inner">
-            <span className="v2-icon-box subtle">
-              <ShieldCheckIcon size={16} />
-            </span>
-            <div>
-              <strong>{text('Academic Governance & Review')}</strong>
-              <div>
-                <span>{text('Faculty validation workflow & clinical acknowledgments')}</span>
               </div>
             </div>
           </div>

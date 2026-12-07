@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { useI18n } from '../i18n/I18nContext';
-import { AwardIcon, CompassIcon, ScanIcon, ShieldCheckIcon } from '../v2/V2Icons';
+import { CompassIcon, LayersIcon, ScanIcon, ShieldCheckIcon } from '../v2/V2Icons';
 
 export function About() {
   const { text } = useI18n();
@@ -10,12 +10,12 @@ export function About() {
       <header className="v2-hero">
         <span className="v2-pill">
           <ShieldCheckIcon size={14} />
-          {text('Academic Governance & Clinical Validation')}
+          {text('Open-Access Canadian Radiology Education')}
         </span>
-        <h1>{text('Built for Canadian radiology education and peer review.')}</h1>
+        <h1>{text('Built for practical radiology training and on-call clarity.')}</h1>
         <p>
           {text(
-            'RadRepPilot connects evidence-based imaging ordering with active-recall image interpretation and structured reporting — with no login, no patient identifiers, and transparent clinical provenance.',
+            'RadRepPilot connects evidence-based imaging ordering with active-recall image interpretation, screenshot-ready visual protocols, and structured reporting — with no login, no patient identifiers, and transparent clinical provenance.',
           )}
         </p>
       </header>
@@ -40,11 +40,11 @@ export function About() {
             <span className="v2-icon-box">
               <ScanIcon size={18} />
             </span>
-            <h3>{text('2. Active-Recall Call Pedagogy')}</h3>
+            <h3>{text('2. Active-Recall Call Practice')}</h3>
           </div>
           <p>
             {text(
-              'Rather than passive scrolling, learners commit observations and draft a structured report before comparing side-by-side with an attending reference report and critical-finding alerts.',
+              'Scroll through real CT and MRI series, inspect ultrasound and radiographs, and commit your findings in a structured report before comparing side-by-side with reference wording and critical-error alerts.',
             )}
           </p>
         </article>
@@ -52,13 +52,13 @@ export function About() {
         <article className="v2-gov-card">
           <div className="v2-door-top">
             <span className="v2-icon-box">
-              <AwardIcon size={18} />
+              <LayersIcon size={18} />
             </span>
-            <h3>{text('3. Faculty Validation & Attribution')}</h3>
+            <h3>{text('3. Screenshot-Ready Visual Guides')}</h3>
           </div>
           <p>
             {text(
-              'Every case displays its review status and includes a 1-click Faculty Review Sheet. Academic staff who review and sign off on cases receive transparent scholarly attribution supporting CanMEDS Educator roles.',
+              'Every pathology and protocol pairs with a clean visual cheat sheet highlighting key thresholds, mimics, and STAT escalation rules designed for quick review or PNG export.',
             )}
           </p>
         </article>
@@ -79,11 +79,10 @@ export function About() {
       </section>
 
       <section className="v2-card">
-        <span className="v2-group-label">{text('For Staff Radiologists & Educators')}</span>
-        <h2 style={{ margin: 0, fontSize: '1.2rem' }}>{text('Validate a case in 3 minutes')}</h2>
+        <span className="v2-group-label">{text('Explore the Workstation')}</span>
         <p style={{ margin: 0, color: '#334155', lineHeight: 1.55 }}>
           {text(
-            'Open any case in Case Studio and click "Faculty Review Sheet" to inspect the image provenance, structured questions, critical-error triggers, and attending reference report — then copy or email your edits/sign-off to ',
+            'Jump directly into multi-modality case practice, browse visual protocol cheat sheets, or check imaging appropriateness without signing in. Feedback and case suggestions are always welcome at ',
           )}
           <a href="mailto:radreppilot@gmail.com">radreppilot@gmail.com</a>.
         </p>
@@ -91,6 +90,10 @@ export function About() {
           <Link className="v2-acr-link" to="/cases">
             <ScanIcon size={15} />
             {text('Open Case Studio')} →
+          </Link>
+          <Link className="v2-acr-link" to="/guides">
+            <LayersIcon size={15} />
+            {text('Open Visual Guides')} →
           </Link>
           <Link className="v2-acr-link" to="/imaging">
             <CompassIcon size={15} />
@@ -108,7 +111,7 @@ export function About() {
         </p>
         <p style={{ margin: 0, color: '#475569', lineHeight: 1.55, fontSize: '0.88rem' }}>
           {text(
-            'Open-license teaching radiographs in Case Studio are sourced from Wikimedia Commons contributors (including Mikael Häggström, M.D., Hellerhoff, Bill Rhodes, and Moustafa A. Mansour) under CC0, CC BY, and CC BY-SA licenses, with individual attribution displayed after case submission.',
+            'Open-license teaching images and scrollable CT/MRI stacks in Case Studio are sourced from Wikimedia Commons contributors (including Hellerhoff, Mikael Häggström, M.D., Cerevisae, Dr. George Jallo, J. Heuser, Drahreg01, Bill Rhodes, and Moustafa A. Mansour) under CC0, Public Domain, CC BY, and CC BY-SA licenses, with individual attribution displayed after case submission.',
           )}
         </p>
       </section>

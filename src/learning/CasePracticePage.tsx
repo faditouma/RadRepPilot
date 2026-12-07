@@ -1,11 +1,10 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import rawCases from './xrayCases.json';
 import {
   answerIssues,
   clearCaseAttempt,
   evaluateCaseAnswers,
-  formatReferenceDraft,
   generateReport,
   loadCaseProgress,
   saveCaseAttempt,
@@ -17,7 +16,10 @@ import {
 import { RadiographViewer } from './RadiographViewer';
 import { CopyButton } from '../components/radrep/RadRepComponents';
 import { useI18n } from '../i18n/I18nContext';
-import { AwardIcon, CompassIcon, ScanIcon } from '../v2/V2Icons';
+import { CompassIcon, LayersIcon, ScanIcon } from '../v2/V2Icons';
+import { visualGuides, type VisualGuide } from '../v2/visualGuidesData';
+import { VisualGuideCard } from '../v2/VisualGuideCard';
+import { exportVisualGuidePng } from '../v2/exportGuideCardPng';
 import './learning.css';
 
 const cases = rawCases as unknown as QuizCase[];
@@ -27,13 +29,32 @@ const CASE_TO_ACR_TOPIC: Record<string, { label: string; topicId: string }> = {
   'ct-002': { label: 'Check imaging guidance: Right Lower Quadrant Pain', topicId: 'right-lower-quadrant-pain' },
   'ct-003': { label: 'Check imaging guidance: Headache', topicId: 'headache' },
   'ct-004': { label: 'Check imaging guidance: Suspected Small-Bowel Obstruction', topicId: 'suspected-small-bowel-obstruction' },
+  'ct-005': { label: 'Check imaging guidance: Suspected Small-Bowel Obstruction', topicId: 'suspected-small-bowel-obstruction' },
+  'ct-006': { label: 'Check imaging guidance: Right Lower Quadrant Pain', topicId: 'right-lower-quadrant-pain' },
+  'ct-007': { label: 'Check imaging guidance: Suspected Small-Bowel Obstruction', topicId: 'suspected-small-bowel-obstruction' },
+  'ct-008': { label: 'Check imaging guidance: Adrenal Mass Evaluation', topicId: 'adrenal-mass-evaluation' },
+  'ct-009': { label: 'Check imaging guidance: Headache', topicId: 'headache' },
+  'ct-010': { label: 'Check imaging guidance: Dysphagia', topicId: 'dysphagia' },
+  'ct-011': { label: 'Check imaging guidance: Acute Nonlocalized Abdominal Pain', topicId: 'acute-nonlocalized-abdominal-pain' },
+  'ct-012': { label: 'Check imaging guidance: Head Trauma', topicId: 'head-trauma' },
+  'ct-013': { label: 'Check imaging guidance: Head Trauma', topicId: 'head-trauma' },
+  'ct-014': { label: 'Check imaging guidance: Headache', topicId: 'headache' },
+  'ct-015': { label: 'Check imaging guidance: Suspected Acute Aortic Syndrome', topicId: 'suspected-acute-aortic-syndrome' },
+  'ct-016': { label: 'Check imaging guidance: Left Lower Quadrant Pain', topicId: 'left-lower-quadrant-pain' },
+  'ct-017': { label: 'Check imaging guidance: Acute Pancreatitis', topicId: 'acute-pancreatitis' },
   'mri-001': { label: 'Check imaging guidance: Brain Tumors', topicId: 'brain-tumors' },
   'mri-002': { label: 'Check imaging guidance: Knee Pain', topicId: 'chronic-knee-pain' },
+  'mri-003': { label: 'Check imaging guidance: Brain Tumors', topicId: 'brain-tumors' },
+  'mri-004': { label: 'Check imaging guidance: Soft-Tissue Masses', topicId: 'soft-tissue-masses' },
+  'mri-005': { label: 'Check imaging guidance: Knee Pain', topicId: 'chronic-knee-pain' },
   'us-001': { label: 'Check imaging guidance: Right Upper Quadrant Pain', topicId: 'right-upper-quadrant-pain' },
   'us-002': {
     label: 'Check imaging guidance: Flank Pain / Renal Colic',
     topicId: 'acute-onset-flank-pain-suspicion-of-stone-disease-urolithiasis',
   },
+  'us-003': { label: 'Check imaging guidance: Major Blunt Trauma', topicId: 'major-blunt-trauma' },
+  'us-004': { label: 'Check imaging guidance: Suspected Lower Extremity DVT', topicId: 'suspected-lower-extremity-deep-vein-thrombosis' },
+  'us-005': { label: 'Check imaging guidance: Thyroid Disease', topicId: 'thyroid-disease' },
   'xr-001': { label: 'Check imaging guidance: Acute Shoulder Pain', topicId: 'acute-shoulder-pain' },
   'xr-002': {
     label: 'Check imaging guidance: Acute Respiratory Illness',
@@ -62,49 +83,18 @@ const CASE_TO_ACR_TOPIC: Record<string, { label: string; topicId: string }> = {
   },
 };
 
-function buildFacultyReviewPacket(study: QuizCase): string {
-  const refText = formatReferenceDraft(study.referenceDraft, study.context);
-  const rubricLines = study.rubric.map((r, idx) => `  ${idx + 1}. ${r.title}: ${r.explanation}`).join('\n');
-  const assetLines = study.assets
-    .map((a) => `  - ${a.label}: ${a.sourceUrl} (${a.license.name})`)
-    .join('\n');
-
-  return [
-    `RADREPPILOT · FACULTY REVIEW PACKET`,
-    `Case ID: ${study.id} (v${study.version}) — ${study.title}`,
-    `Modality / System: ${study.modality} · ${study.bodySystem} · ${study.difficulty}`,
-    `Current Status: ${study.clinicalReview ? `Validated by ${study.clinicalReview}` : 'Awaiting Faculty Validation'}`,
-    ``,
-    `1. CLINICAL VIGNETTE`,
-    study.context,
-    ``,
-    `2. SOURCE DIAGNOSIS & KEY FINDINGS`,
-    `Diagnosis: ${study.sourceDiagnosis}`,
-    ...study.sourceFindings.map((f) => `  - ${f}`),
-    ``,
-    `3. ATTENDING REFERENCE DRAFT`,
-    refText,
-    ``,
-    `4. RUBRIC ITEMS`,
-    rubricLines,
-    ``,
-    `5. IMAGE PROVENANCE & LICENSE`,
-    assetLines,
-    ``,
-    `6. FACULTY SIGN-OFF (3-Minute Review)`,
-    `[ ] Image quality & de-identification acceptable for teaching`,
-    `[ ] Key findings & critical-error triggers clinically accurate`,
-    `[ ] Attending reference wording appropriate for Canadian trainees`,
-    `Reviewer Name & Affiliation (e.g., Name, MD · McGill Radiology):`,
-    `Suggested Edits / Comments:`,
-  ].join('\n');
-}
-
 export function CasePracticePage() {
   const { text } = useI18n();
+  const [searchParams] = useSearchParams();
+  const requestedCaseId = searchParams.get('case');
   const [modalityFilter, setModalityFilter] = useState<string>('All');
   const [bodyFilter, setBodyFilter] = useState<string>('All');
-  const [selectedCaseId, setSelectedCaseId] = useState<string>(cases[0]?.id ?? '');
+  const [selectedCaseId, setSelectedCaseId] = useState<string>(() => {
+    if (requestedCaseId && cases.some((c) => c.id === requestedCaseId)) {
+      return requestedCaseId;
+    }
+    return cases[0]?.id ?? '';
+  });
   const [progress, setProgress] = useState<Record<string, StoredCaseAttempt>>(() => loadCaseProgress());
   const [answers, setAnswers] = useState<Answers>({});
   const [reportDraft, setReportDraft] = useState('');
@@ -112,7 +102,24 @@ export function CasePracticePage() {
   const [hintsShown, setHintsShown] = useState(0);
   const [feedback, setFeedback] = useState<QuizFeedbackResult | null>(null);
   const [errorMessage, setErrorMessage] = useState('');
-  const [showReviewSheet, setShowReviewSheet] = useState(false);
+  const [modalGuide, setModalGuide] = useState<VisualGuide | null>(null);
+
+  useEffect(() => {
+    if (requestedCaseId && cases.some((c) => c.id === requestedCaseId)) {
+      setModalityFilter('All');
+      setBodyFilter('All');
+      setSelectedCaseId(requestedCaseId);
+    }
+  }, [requestedCaseId]);
+
+  useEffect(() => {
+    if (!modalGuide) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setModalGuide(null);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [modalGuide]);
 
   const modalities = useMemo(
     () => ['All', ...Array.from(new Set(cases.map((c) => c.modality)))],
@@ -159,7 +166,6 @@ export function CasePracticePage() {
     }
     setHintsShown(0);
     setErrorMessage('');
-    setShowReviewSheet(false);
   }, [activeCase?.id]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
@@ -167,8 +173,8 @@ export function CasePracticePage() {
     setReportDraft(generateReport(activeCase, answers));
   }, [activeCase, answers, reportEdited]);
 
-  const facultyReviewPacket = useMemo(
-    () => (activeCase ? buildFacultyReviewPacket(activeCase) : ''),
+  const linkedGuide = useMemo(
+    () => (activeCase?.visualGuideId ? visualGuides.find((g) => g.id === activeCase.visualGuideId) ?? null : null),
     [activeCase],
   );
 
@@ -236,10 +242,6 @@ export function CasePracticePage() {
     setErrorMessage('');
   }
 
-  const mailtoHref = `mailto:radreppilot@gmail.com?subject=${encodeURIComponent(
-    `Faculty Case Review: ${activeCase.id} (${activeCase.title})`,
-  )}&body=${encodeURIComponent(facultyReviewPacket)}`;
-
   return (
     <main className="lrn-page">
       <header className="v2-page-head">
@@ -256,44 +258,12 @@ export function CasePracticePage() {
           </p>
         </div>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', alignItems: 'center' }}>
-          <span className={`v2-status-tag ${activeCase.clinicalReview ? 'validated' : ''}`}>
-            <AwardIcon size={13} />
-            {activeCase.clinicalReview
-              ? `${text('Validated by')} ${activeCase.clinicalReview}`
-              : text('Awaiting Faculty Validation')}
-          </span>
-          <button
-            className="v2-acr-link"
-            onClick={() => setShowReviewSheet((v) => !v)}
-            type="button"
-          >
-            <AwardIcon size={14} />
-            {showReviewSheet ? text('Close Review Sheet') : text('Faculty Review Sheet')}
-          </button>
+          <Link className="v2-acr-link" to="/guides">
+            <LayersIcon size={14} />
+            {text('All Visual Guides')} →
+          </Link>
         </div>
       </header>
-
-      {showReviewSheet ? (
-        <section className="v2-review-sheet" aria-label={text('Faculty Review Sheet')}>
-          <div className="v2-req-head">
-            <div>
-              <span className="v2-group-label" style={{ marginBottom: 2 }}>
-                {text('3-Minute Academic Peer Review')}
-              </span>
-              <h3 style={{ margin: 0 }}>
-                {text('Faculty Review Sheet')} · {activeCase.id.toUpperCase()}
-              </h3>
-            </div>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
-              <CopyButton className="primary-button" label={text('Copy Review Packet')} text={facultyReviewPacket} />
-              <a className="v2-acr-link" href={mailtoHref}>
-                {text('Email Sign-Off')} ↗
-              </a>
-            </div>
-          </div>
-          <pre>{facultyReviewPacket}</pre>
-        </section>
-      ) : null}
 
       <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '0.65rem' }}>
         <div className="v2-segmented" role="tablist" aria-label={text('Filter cases by modality')}>
@@ -578,6 +548,17 @@ export function CasePracticePage() {
                 </div>
               ) : null}
 
+              {linkedGuide ? (
+                <div className="v2-case-guide-embed">
+                  <span className="v2-group-label">{text('Visual Protocol & Cheat Sheet')}</span>
+                  <VisualGuideCard
+                    compact
+                    guide={linkedGuide}
+                    onOpenScreenshot={(g) => setModalGuide(g)}
+                  />
+                </div>
+              ) : null}
+
               <div className="lrn-attribution-box">
                 <strong>{text('Image source & license (revealed after submission)')}</strong>
                 <ul>
@@ -599,6 +580,41 @@ export function CasePracticePage() {
           ) : null}
         </section>
       </div>
+
+      {modalGuide ? (
+        <div
+          aria-label={text('Screenshot View')}
+          aria-modal="true"
+          className="v2-vg-modal-backdrop"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setModalGuide(null);
+          }}
+          role="dialog"
+        >
+          <div className="v2-vg-modal">
+            <div className="v2-vg-modal-bar">
+              <span>{text('Screenshot View — framed cleanly for capture or noon rounds')}</span>
+              <div style={{ display: 'flex', gap: '0.5rem' }}>
+                <button
+                  className="primary-button"
+                  onClick={() => exportVisualGuidePng(modalGuide)}
+                  type="button"
+                >
+                  {text('Save Card (PNG)')}
+                </button>
+                <button
+                  className="v2-disclosure-btn"
+                  onClick={() => setModalGuide(null)}
+                  type="button"
+                >
+                  {text('Close')}
+                </button>
+              </div>
+            </div>
+            <VisualGuideCard guide={modalGuide} inScreenshotModal />
+          </div>
+        </div>
+      ) : null}
     </main>
   );
 }
