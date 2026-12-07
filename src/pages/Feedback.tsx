@@ -5,9 +5,9 @@ export function Feedback() {
   const { text } = useI18n();
   return (
     <PageShell
-      eyebrow="Feedback"
-      title="Help Improve RadRepPilot"
-      description="Feedback from learners, residents, radiologists, referring clinicians, and educators helps improve the platform."
+      eyebrow={text('Feedback')}
+      title={text('Help Improve RadRepPilot')}
+      description={text('Feedback from learners, residents, radiologists, referring clinicians, and educators helps improve the platform.')}
     >
       <p>
         {text('RadRepPilot is being developed as a public-good educational project. Feedback from learners, residents, radiologists, referring clinicians, and educators is essential to improving the platform.')}

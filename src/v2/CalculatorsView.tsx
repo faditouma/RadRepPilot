@@ -54,7 +54,8 @@ export function CalculatorsView({ initialHelperId, onHelperOpened, onSaveText }:
 
   const currentValues = valuesById[activeCalc.id] ?? getDefaultValues(activeCalc);
   const computed = activeCalc.compute ? activeCalc.compute(currentValues) : null;
-  const outputSentence = editedSentences[activeCalc.id] ?? computed?.sentence ?? '';
+  const outputSentence =
+    editedSentences[activeCalc.id] ?? (computed?.sentence ? clinicalText(computed.sentence) : '');
 
   function updateField(fieldId: string, nextValue: string | string[]) {
     setValuesById((prev) => ({

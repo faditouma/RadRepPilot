@@ -5,6 +5,7 @@ import {
   answerIssues,
   clearCaseAttempt,
   evaluateCaseAnswers,
+  formatReferenceDraft,
   generateReport,
   loadCaseProgress,
   saveCaseAttempt,
@@ -13,6 +14,7 @@ import {
   type QuizFeedbackResult,
   type StoredCaseAttempt,
 } from './quizEngine';
+import { getLocalizedCaseTitle, translateReportBlock } from './caseFrench';
 import { RadiographViewer } from './RadiographViewer';
 import { CopyButton } from '../components/radrep/RadRepComponents';
 import { useI18n } from '../i18n/I18nContext';
@@ -84,7 +86,7 @@ const CASE_TO_ACR_TOPIC: Record<string, { label: string; topicId: string }> = {
 };
 
 export function CasePracticePage() {
-  const { text } = useI18n();
+  const { clinicalText, language, text } = useI18n();
   const [searchParams] = useSearchParams();
   const requestedCaseId = searchParams.get('case');
   const [modalityFilter, setModalityFilter] = useState<string>('All');
@@ -170,8 +172,8 @@ export function CasePracticePage() {
 
   useEffect(() => {
     if (!activeCase || reportEdited) return;
-    setReportDraft(generateReport(activeCase, answers));
-  }, [activeCase, answers, reportEdited]);
+    setReportDraft(translateReportBlock(generateReport(activeCase, answers), language, clinicalText));
+  }, [activeCase, answers, clinicalText, language, reportEdited]);
 
   const linkedGuide = useMemo(
     () => (activeCase?.visualGuideId ? visualGuides.find((g) => g.id === activeCase.visualGuideId) ?? null : null),
@@ -209,7 +211,7 @@ export function CasePracticePage() {
 
   function handleSubmit() {
     if (issues.length > 0) {
-      setErrorMessage(issues[0]);
+      setErrorMessage(clinicalText(issues[0]));
       return;
     }
 
@@ -227,7 +229,7 @@ export function CasePracticePage() {
       });
       setProgress(updated);
     } catch (err) {
-      setErrorMessage(err instanceof Error ? err.message : 'Unable to evaluate answers.');
+      setErrorMessage(err instanceof Error ? clinicalText(err.message) : text('Unable to evaluate answers.'));
     }
   }
 
@@ -235,7 +237,7 @@ export function CasePracticePage() {
     const updated = clearCaseAttempt(activeCase.id);
     setProgress(updated);
     setAnswers({});
-    setReportDraft(generateReport(activeCase, {}));
+    setReportDraft(translateReportBlock(generateReport(activeCase, {}), language, clinicalText));
     setReportEdited(false);
     setFeedback(null);
     setHintsShown(0);
@@ -331,10 +333,10 @@ export function CasePracticePage() {
                     {sliceCount} {text('slices')}
                   </span>
                 ) : (
-                  <span className="lrn-status-pill">{item.difficulty}</span>
+                  <span className="lrn-status-pill">{text(item.difficulty)}</span>
                 )}
               </div>
-              <strong>{item.title}</strong>
+              <strong>{getLocalizedCaseTitle(item.id, item.title, language)}</strong>
               <small>
                 ~{item.minutes} min ·{' '}
                 {sliceCount > 1
@@ -352,8 +354,8 @@ export function CasePracticePage() {
 
           <div className="lrn-context-card">
             <span className="v2-group-label">{text('Clinical vignette')}</span>
-            <h2>{activeCase.title}</h2>
-            <p>{activeCase.context}</p>
+            <h2>{getLocalizedCaseTitle(activeCase.id, activeCase.title, language)}</h2>
+            <p>{clinicalText(activeCase.context)}</p>
           </div>
 
           {activeCase.hints.length > 0 ? (
@@ -373,7 +375,7 @@ export function CasePracticePage() {
               {hintsShown > 0 ? (
                 <ul>
                   {activeCase.hints.slice(0, hintsShown).map((hint) => (
-                    <li key={hint}>{hint}</li>
+                    <li key={hint}>{clinicalText(hint)}</li>
                   ))}
                 </ul>
               ) : (
@@ -401,7 +403,7 @@ export function CasePracticePage() {
                 return (
                   <fieldset className="lrn-question" key={q.id}>
                     <legend>
-                      <span className="lrn-q-num">{index + 1}.</span> {q.label}
+                      <span className="lrn-q-num">{index + 1}.</span> {clinicalText(q.label)}
                     </legend>
                     <div className="lrn-options">
                       {q.options.map((opt) => {
@@ -418,7 +420,7 @@ export function CasePracticePage() {
                               }
                               type={q.kind === 'checkbox-group' ? 'checkbox' : 'radio'}
                             />
-                            <span>{opt.label}</span>
+                            <span>{clinicalText(opt.label)}</span>
                           </label>
                         );
                       })}
@@ -441,7 +443,7 @@ export function CasePracticePage() {
                     className="v2-disclosure-btn"
                     onClick={() => {
                       setReportEdited(false);
-                      setReportDraft(generateReport(activeCase, answers));
+                      setReportDraft(translateReportBlock(generateReport(activeCase, answers), language, clinicalText));
                     }}
                     type="button"
                   >
@@ -473,7 +475,7 @@ export function CasePracticePage() {
               <button className="primary-button" onClick={handleSubmit} type="button">
                 {feedback ? text('Update Attending Review') : text('Submit & Compare with Attending Review')}
               </button>
-              {issues.length > 0 && !errorMessage ? <small className="lrn-muted">{issues[0]}</small> : null}
+              {issues.length > 0 && !errorMessage ? <small className="lrn-muted">{clinicalText(issues[0])}</small> : null}
             </div>
           </div>
 
@@ -486,7 +488,7 @@ export function CasePracticePage() {
                     {text('Rubric Alignment')}: {feedback.alignedCount} / {feedback.totalCount}
                   </h2>
                 </div>
-                <span className="lrn-status-pill">{feedback.sourceDiagnosis}</span>
+                <span className="lrn-status-pill">{clinicalText(feedback.sourceDiagnosis)}</span>
               </div>
 
               {feedback.criticalErrors.length > 0 ? (
@@ -494,7 +496,7 @@ export function CasePracticePage() {
                   <strong>{text('Critical / Can’t-Miss Learning Point')}:</strong>
                   <ul>
                     {feedback.criticalErrors.map((err) => (
-                      <li key={err.message}>{err.message}</li>
+                      <li key={err.message}>{clinicalText(err.message)}</li>
                     ))}
                   </ul>
                 </div>
@@ -510,9 +512,18 @@ export function CasePracticePage() {
                     <span className="v2-group-label" style={{ margin: 0 }}>
                       {text('Attending Reference Draft')}
                     </span>
-                    <CopyButton label={text('Copy')} text={feedback.referenceDraft} />
+                    <CopyButton
+                      label={text('Copy')}
+                      text={translateReportBlock(
+                        formatReferenceDraft(activeCase.referenceDraft, activeCase.context),
+                        language,
+                        clinicalText,
+                      )}
+                    />
                   </div>
-                  <pre>{feedback.referenceDraft}</pre>
+                  <pre>
+                    {translateReportBlock(feedback.referenceDraft, language, clinicalText)}
+                  </pre>
                 </div>
               </div>
 
@@ -520,7 +531,7 @@ export function CasePracticePage() {
                 {feedback.items.map((item) => (
                   <article className={`lrn-rubric-item ${item.status}`} key={item.id}>
                     <div className="lrn-rubric-top">
-                      <strong>{item.title}</strong>
+                      <strong>{clinicalText(item.title)}</strong>
                       <span className={`lrn-rubric-badge ${item.status}`}>
                         {item.status === 'aligned'
                           ? text('Aligned')
@@ -529,10 +540,10 @@ export function CasePracticePage() {
                             : text('Review')}
                       </span>
                     </div>
-                    <p>{item.explanation}</p>
+                    <p>{clinicalText(item.explanation)}</p>
                     {item.wording ? (
                       <p className="lrn-muted">
-                        <em>{item.wording}</em>
+                        <em>{clinicalText(item.wording)}</em>
                       </p>
                     ) : null}
                   </article>

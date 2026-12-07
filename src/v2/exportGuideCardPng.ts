@@ -47,8 +47,9 @@ function drawRoundedRect(
   ctx.closePath();
 }
 
-export function exportVisualGuidePng(guide: VisualGuide): void {
+export function exportVisualGuidePng(guide: VisualGuide, language: 'en' | 'fr' = 'en'): void {
   if (typeof document === 'undefined') return;
+  const isFr = language === 'fr';
   const width = 1440;
   const pad = 56;
   const contentW = width - pad * 2;
@@ -62,11 +63,9 @@ export function exportVisualGuidePng(guide: VisualGuide): void {
 
   const accent = ACCENT_HEX[guide.accent] || '#0f4c81';
 
-  // Background
   ctx.fillStyle = '#f8fafc';
   ctx.fillRect(0, 0, width, height);
 
-  // Outer Card Container
   drawRoundedRect(ctx, 28, 28, width - 56, height - 56, 20);
   ctx.fillStyle = '#ffffff';
   ctx.fill();
@@ -74,15 +73,12 @@ export function exportVisualGuidePng(guide: VisualGuide): void {
   ctx.lineWidth = 2;
   ctx.stroke();
 
-  // Top Header Band
   drawRoundedRect(ctx, 28, 28, width - 56, 178, 20);
   ctx.fillStyle = '#0f172a';
   ctx.fill();
-  ctx.fillRect(28, 186, width - 56, 6);
   ctx.fillStyle = accent;
   ctx.fillRect(28, 186, width - 56, 8);
 
-  // Badge pill
   ctx.font = 'bold 18px Inter, -apple-system, sans-serif';
   const badgeW = ctx.measureText(guide.modalityBadge).width + 36;
   drawRoundedRect(ctx, pad, 56, badgeW, 34, 8);
@@ -91,29 +87,26 @@ export function exportVisualGuidePng(guide: VisualGuide): void {
   ctx.fillStyle = '#ffffff';
   ctx.fillText(guide.modalityBadge, pad + 18, 79);
 
-  // Brand tag top-right
   ctx.font = '600 18px Inter, -apple-system, sans-serif';
   ctx.fillStyle = '#94a3b8';
   ctx.textAlign = 'right';
-  ctx.fillText('RadRepPilot · Visual Clinical Guide', width - pad, 79);
+  ctx.fillText(isFr ? 'RadRepPilot · Guide clinique visuel' : 'RadRepPilot · Visual Clinical Guide', width - pad, 79);
   ctx.textAlign = 'left';
 
-  // Title & Subtitle
-  ctx.font = 'bold 34px Inter, -apple-system, sans-serif';
+  ctx.font = 'bold 32px Inter, -apple-system, sans-serif';
   ctx.fillStyle = '#ffffff';
   ctx.fillText(guide.title, pad, 128);
 
-  ctx.font = '500 20px Inter, -apple-system, sans-serif';
+  ctx.font = '500 19px Inter, -apple-system, sans-serif';
   ctx.fillStyle = '#cbd5e1';
   const takeawayLines = wrapLines(ctx, guide.takeaway, contentW);
   ctx.fillText(takeawayLines[0] || guide.subtitle, pad, 162);
 
   let y = 224;
 
-  // Protocol & Steps Row (4 columns)
   ctx.font = 'bold 16px Inter, -apple-system, sans-serif';
   ctx.fillStyle = '#64748b';
-  ctx.fillText('PROTOCOL & SYSTEMATIC STEPS', pad, y);
+  ctx.fillText(isFr ? 'PROTOCOLE ET ÉTAPES CLÉS' : 'PROTOCOL & SYSTEMATIC STEPS', pad, y);
   y += 18;
 
   const stepGap = 16;
@@ -127,24 +120,23 @@ export function exportVisualGuidePng(guide: VisualGuide): void {
     ctx.lineWidth = 1.5;
     ctx.stroke();
 
-    ctx.font = 'bold 18px Inter, -apple-system, sans-serif';
+    ctx.font = 'bold 17px Inter, -apple-system, sans-serif';
     ctx.fillStyle = accent;
     ctx.fillText(s.step, sx + 16, y + 32);
 
-    ctx.font = '500 16px Inter, -apple-system, sans-serif';
+    ctx.font = '500 15px Inter, -apple-system, sans-serif';
     ctx.fillStyle = '#334155';
     const dLines = wrapLines(ctx, s.detail, stepW - 32);
     dLines.slice(0, 4).forEach((line, li) => {
-      ctx.fillText(line, sx + 16, y + 60 + li * 21);
+      ctx.fillText(line, sx + 16, y + 60 + li * 20);
     });
   });
 
   y += 168;
 
-  // Key Cutoffs Row
   ctx.font = 'bold 16px Inter, -apple-system, sans-serif';
   ctx.fillStyle = '#64748b';
-  ctx.fillText('KEY CUTOFFS & THRESHOLDS', pad, y);
+  ctx.fillText(isFr ? 'SEUILS CLÉS' : 'KEY CUTOFFS & THRESHOLDS', pad, y);
   y += 18;
 
   const cutW = (contentW - stepGap * (guide.keyCutoffs.length - 1)) / guide.keyCutoffs.length;
@@ -158,11 +150,11 @@ export function exportVisualGuidePng(guide: VisualGuide): void {
     ctx.strokeStyle = '#cbd5e1';
     ctx.stroke();
 
-    ctx.font = 'bold 26px Inter, -apple-system, sans-serif';
+    ctx.font = 'bold 25px Inter, -apple-system, sans-serif';
     ctx.fillStyle = toneColor;
     ctx.fillText(c.value, cx + 18, y + 42);
 
-    ctx.font = '500 16px Inter, -apple-system, sans-serif';
+    ctx.font = '500 15px Inter, -apple-system, sans-serif';
     ctx.fillStyle = '#334155';
     const cLines = wrapLines(ctx, c.label, cutW - 36);
     cLines.slice(0, 2).forEach((line, li) => {
@@ -172,11 +164,9 @@ export function exportVisualGuidePng(guide: VisualGuide): void {
 
   y += 132;
 
-  // Two Columns: Must Not Miss vs Mimics & Pitfalls
   const colW = (contentW - 24) / 2;
   const colH = 310;
 
-  // Left: Must-Not-Miss
   drawRoundedRect(ctx, pad, y, colW, colH, 14);
   ctx.fillStyle = '#f0fdf4';
   ctx.fill();
@@ -185,23 +175,22 @@ export function exportVisualGuidePng(guide: VisualGuide): void {
 
   ctx.font = 'bold 19px Inter, -apple-system, sans-serif';
   ctx.fillStyle = '#15803d';
-  ctx.fillText('MUST-NOT-MISS SIGNS', pad + 20, y + 36);
+  ctx.fillText(isFr ? 'SIGNES À NE PAS MANQUER' : 'MUST-NOT-MISS SIGNS', pad + 20, y + 36);
 
   let ly = y + 68;
-  ctx.font = '500 17px Inter, -apple-system, sans-serif';
+  ctx.font = '500 16px Inter, -apple-system, sans-serif';
   ctx.fillStyle = '#1e293b';
   guide.mustNotMiss.slice(0, 4).forEach((item) => {
     const lines = wrapLines(ctx, `• ${item}`, colW - 40);
     lines.forEach((line) => {
       if (ly < y + colH - 14) {
         ctx.fillText(line, pad + 20, ly);
-        ly += 24;
+        ly += 23;
       }
     });
     ly += 8;
   });
 
-  // Right: Mimics & Pitfalls
   const rx = pad + colW + 24;
   drawRoundedRect(ctx, rx, y, colW, colH, 14);
   ctx.fillStyle = '#fffbeb';
@@ -211,17 +200,17 @@ export function exportVisualGuidePng(guide: VisualGuide): void {
 
   ctx.font = 'bold 19px Inter, -apple-system, sans-serif';
   ctx.fillStyle = '#b45309';
-  ctx.fillText('MIMICS & COMMON PITFALLS', rx + 20, y + 36);
+  ctx.fillText(isFr ? 'IMITATIONS ET PIÈGES' : 'MIMICS & COMMON PITFALLS', rx + 20, y + 36);
 
   let ry = y + 68;
-  ctx.font = '500 17px Inter, -apple-system, sans-serif';
+  ctx.font = '500 16px Inter, -apple-system, sans-serif';
   ctx.fillStyle = '#1e293b';
   guide.mimicsAndPitfalls.slice(0, 4).forEach((item) => {
     const lines = wrapLines(ctx, `• ${item}`, colW - 40);
     lines.forEach((line) => {
       if (ry < y + colH - 14) {
         ctx.fillText(line, rx + 20, ry);
-        ry += 24;
+        ry += 23;
       }
     });
     ry += 8;
@@ -229,7 +218,6 @@ export function exportVisualGuidePng(guide: VisualGuide): void {
 
   y += colH + 22;
 
-  // STAT Escalation Footer Banner
   drawRoundedRect(ctx, pad, y, contentW, 84, 12);
   ctx.fillStyle = '#fef2f2';
   ctx.fill();
@@ -238,20 +226,22 @@ export function exportVisualGuidePng(guide: VisualGuide): void {
 
   ctx.font = 'bold 17px Inter, -apple-system, sans-serif';
   ctx.fillStyle = '#b91c1c';
-  ctx.fillText('STAT / CLINICAL ESCALATION', pad + 18, y + 30);
+  ctx.fillText(isFr ? 'ALERTE CLINIQUE STAT' : 'STAT / CLINICAL ESCALATION', pad + 18, y + 30);
 
-  ctx.font = '600 17px Inter, -apple-system, sans-serif';
+  ctx.font = '600 16px Inter, -apple-system, sans-serif';
   ctx.fillStyle = '#7f1d1d';
   const statLines = wrapLines(ctx, guide.statTrigger, contentW - 36);
   ctx.fillText(statLines[0] || guide.statTrigger, pad + 18, y + 58);
 
-  // Bottom attribution
   ctx.font = '500 15px Inter, -apple-system, sans-serif';
   ctx.fillStyle = '#64748b';
-  ctx.fillText(`${guide.referenceNote}  ·  Educational reference only — verify with local hospital protocols.`, pad, height - 48);
+  const disclaimer = isFr
+    ? 'Référence éducative seulement — vérifier selon les protocoles locaux.'
+    : 'Educational reference only — verify with local hospital protocols.';
+  ctx.fillText(`${guide.referenceNote}  ·  ${disclaimer}`, pad, height - 48);
 
   const link = document.createElement('a');
-  link.download = `radreppilot-${guide.id}.png`;
+  link.download = `radreppilot-${guide.id}-${language}.png`;
   link.href = canvas.toDataURL('image/png');
   link.click();
 }

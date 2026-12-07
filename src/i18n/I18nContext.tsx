@@ -676,6 +676,12 @@ const frenchText: Record<string, string> = {
   'Jump directly into multi-modality case practice, browse visual protocol cheat sheets, or check imaging appropriateness without signing in. Feedback and case suggestions are always welcome at ':
     'Accédez directement aux cas multimodaux, aux fiches visuelles ou au sélecteur d’imagerie sans inscription. Vos commentaires et suggestions de cas sont toujours bienvenus à ',
   'Open Visual Guides': 'Ouvrir les guides visuels',
+  Beginner: 'Débutant',
+  Intermediate: 'Intermédiaire',
+  Advanced: 'Avancé',
+  Clear: 'Effacer',
+  'Copy sentence': 'Copier la phrase',
+  'Unable to evaluate answers.': 'Impossible d’évaluer les réponses.',
 };
 
 export function translateInterfaceText(english: string, language: InterfaceLanguage): string {
@@ -699,16 +705,26 @@ const I18nContext = createContext<I18nContextValue | null>(null);
 
 function initialLanguage(): InterfaceLanguage {
   if (typeof window === 'undefined') return 'en';
-  const stored = window.localStorage.getItem(LANGUAGE_STORAGE_KEY);
-  return stored === 'fr' ? 'fr' : 'en';
+  try {
+    const stored = window.localStorage.getItem(LANGUAGE_STORAGE_KEY);
+    return stored === 'fr' ? 'fr' : 'en';
+  } catch {
+    return 'en';
+  }
 }
 
 export function I18nProvider({ children }: { children: ReactNode }) {
   const [language, setLanguage] = useState<InterfaceLanguage>(initialLanguage);
 
   useEffect(() => {
-    window.localStorage.setItem(LANGUAGE_STORAGE_KEY, language);
-    document.documentElement.lang = language === 'fr' ? 'fr-CA' : 'en-CA';
+    try {
+      window.localStorage.setItem(LANGUAGE_STORAGE_KEY, language);
+    } catch {
+      // Ignore storage restrictions (e.g. private mode)
+    }
+    if (typeof document !== 'undefined') {
+      document.documentElement.lang = language === 'fr' ? 'fr-CA' : 'en-CA';
+    }
   }, [language]);
 
   const value = useMemo<I18nContextValue>(

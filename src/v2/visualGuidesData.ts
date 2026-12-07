@@ -27,6 +27,7 @@ export interface VisualGuide {
   modalityBadge: string;
   accent: 'blue' | 'teal' | 'red' | 'amber' | 'indigo' | 'emerald';
   diagramKind: VisualDiagramKind;
+  illustrationSrc?: string;
   takeaway: string;
   protocolSteps: Array<{ step: string; detail: string }>;
   keyCutoffs: Array<{ value: string; label: string; tone?: 'normal' | 'warn' | 'critical' }>;
@@ -56,6 +57,7 @@ export const visualGuides: VisualGuide[] = [
     modalityBadge: 'CTPA · CHEST',
     accent: 'red',
     diagramKind: 'ctpa-rv-strain',
+    illustrationSrc: './guides/ctpa-pe-rv-strain.jpg',
     takeaway: 'Every positive CTPA requires immediate RV/LV ratio assessment and direct clinical communication.',
     protocolSteps: [
       { step: '1. Verify PA Bolus', detail: 'Check main PA attenuation (>=250 HU); distinguish true filling defect from flow artifact.' },
@@ -93,6 +95,7 @@ export const visualGuides: VisualGuide[] = [
     modalityBadge: 'CT · PROTOCOLS',
     accent: 'teal',
     diagramKind: 'contrast-phases',
+    illustrationSrc: './guides/ct-contrast-phases.jpg',
     takeaway: 'Matched bolus timing solves most liver, renal, bowel ischemia, and active bleed questions in one scan.',
     protocolSteps: [
       { step: '1. Non-Contrast (0 s)', detail: 'Renal stones, acute hemorrhage, fat/calcification, baseline liver/adrenal attenuation.' },
@@ -128,6 +131,7 @@ export const visualGuides: VisualGuide[] = [
     modalityBadge: 'CT · NEURO',
     accent: 'red',
     diagramKind: 'ich-comparison',
+    illustrationSrc: './guides/acute-ich-trauma-ct.jpg',
     takeaway: 'Shape vs. sutures gives compartment; midline shift, basal cistern effacement & uncal herniation dictate minutes-to-OR.',
     protocolSteps: [
       { step: '1. Classify Compartment', detail: 'EDH (biconvex, stops at sutures), SDH (crescentic, crosses sutures), or SAH (cisterns/sulci).' },
@@ -164,6 +168,7 @@ export const visualGuides: VisualGuide[] = [
     modalityBadge: 'CTA · AORTA',
     accent: 'red',
     diagramKind: 'aortic-dissection',
+    illustrationSrc: './guides/aortic-dissection-cta.jpg',
     takeaway: 'Any ascending aortic involvement is Stanford Type A (emergent open surgery); audit tamponade and branch perfusion first.',
     protocolSteps: [
       { step: '1. Confirm Stanford Class', detail: 'Type A involves ascending aorta (± arch/descending); Type B starts distal to left subclavian.' },
@@ -200,6 +205,7 @@ export const visualGuides: VisualGuide[] = [
     modalityBadge: 'CT · RLQ PAIN',
     accent: 'amber',
     diagramKind: 'appendicitis-cutoffs',
+    illustrationSrc: './guides/acute-appendicitis-mimics.jpg',
     takeaway: 'Check diameter (>6 mm), wall enhancement & perforation — then finish scanning the kidneys, ileum, ovaries & vessels.',
     protocolSteps: [
       { step: '1. Trace Cecal Base', detail: 'Locate ileocecal valve and trace the blind-ending appendix tip continuously in axial + coronal.' },
@@ -236,6 +242,7 @@ export const visualGuides: VisualGuide[] = [
     modalityBadge: 'CT / XR · GI',
     accent: 'red',
     diagramKind: 'sbo-volvulus',
+    illustrationSrc: './guides/bowel-obstruction-volvulus.jpg',
     takeaway: 'Never stop at "SBO present" — hunt for the transition zone, a second beak (closed-loop), and signs of strangulation.',
     protocolSteps: [
       { step: '1. Confirm Caliber', detail: 'Small bowel >=3 cm, colon >=6 cm (cecum >=9 cm perforation danger zone).' },
@@ -308,6 +315,7 @@ export const visualGuides: VisualGuide[] = [
     modalityBadge: 'CT / MRI · INCIDENTAL',
     accent: 'teal',
     diagramKind: 'adrenal-bosniak',
+    illustrationSrc: './guides/adrenal-bosniak-incidentals.jpg',
     takeaway: 'Adrenal macroscopic fat or <=10 HU lipid-rich adenoma means STOP — no biopsy. Check septa thickness & enhancement in renal cysts.',
     protocolSteps: [
       { step: '1. Adrenal "Leave-Me-Alone"', detail: 'Macroscopic fat = benign myelolipoma; homogeneous <=10 HU on non-con CT = benign adenoma.' },
@@ -343,6 +351,7 @@ export const visualGuides: VisualGuide[] = [
     modalityBadge: 'MRI / CT · NEURO',
     accent: 'indigo',
     diagramKind: 'brain-mass-approach',
+    illustrationSrc: './guides/brain-tumor-mri-approach.jpg',
     takeaway: 'Localize compartment first (CSF cleft = extra-axial), grade hydrocephalus/herniation second, then screen the spine on 4th-ventricle tumors.',
     protocolSteps: [
       { step: '1. Intra vs. Extra-Axial', detail: 'Extra-axial buckles gray-white junction inward and displays CSF cleft + broad dural base/tail.' },
@@ -414,6 +423,7 @@ export const visualGuides: VisualGuide[] = [
     modalityBadge: 'ULTRASOUND · POCUS',
     accent: 'emerald',
     diagramKind: 'pocus-fast-ruq',
+    illustrationSrc: './guides/fast-ruq-dvt-ultrasound.jpg',
     takeaway: 'Anechoic wedge in Morison pouch = hemoperitoneum; stone + >3 mm wall = cholecystitis; non-compressible vein = DVT.',
     protocolSteps: [
       { step: '1. Trauma FAST (4 Windows)', detail: 'Inspect Morison pouch (RUQ), splenorenal (LUQ), rectovesical/pouch of Douglas & pericardium.' },

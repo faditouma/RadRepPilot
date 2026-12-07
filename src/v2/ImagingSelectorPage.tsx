@@ -199,26 +199,39 @@ export function ImagingSelectorPage() {
 
   useEffect(() => {
     if (reqManuallyEdited || !activeTopic || !activeVariant) return;
-    const scenarioText = cleanVariantTitle(activeVariant.title || activeVariant.clinicalScenario);
+    const rawScenario = cleanVariantTitle(activeVariant.title || activeVariant.clinicalScenario);
+    const scenarioText = language === 'fr' ? clinicalText(rawScenario) : rawScenario;
     const contextParts = [patientNote.trim(), scenarioText, clinicalDetail.trim()].filter(Boolean);
 
     if (!selectedProcedure && groupedOptions.firstLine.length === 0) {
       setRequisitionDraft(
-        `Imaging usually not indicated for this scenario.\nClinical context: ${contextParts.join(' · ')}. (Select a conditional alternative above only if clinically justified.)`,
+        language === 'fr'
+          ? `L'imagerie n'est habituellement pas indiquée pour ce scénario.\nContexte clinique : ${contextParts.join(' · ')}. (Sélectionnez une option conditionnelle ci-dessus uniquement si cliniquement justifié.)`
+          : `Imaging usually not indicated for this scenario.\nClinical context: ${contextParts.join(' · ')}. (Select a conditional alternative above only if clinically justified.)`,
       );
       return;
     }
 
-    const studyLine = selectedProcedure
-      ? `Requested study: ${selectedProcedure}`
-      : 'Requested study: [Select study above]';
-    const clinicalLine = `Clinical question: ${contextParts.join(' · ')}.`;
+    const localizedProcedure = selectedProcedure ? clinicalText(selectedProcedure) : '';
+    const studyLine = localizedProcedure
+      ? language === 'fr'
+        ? `Examen demandé : ${localizedProcedure}`
+        : `Requested study: ${localizedProcedure}`
+      : language === 'fr'
+        ? 'Examen demandé : [Sélectionnez un examen ci-dessus]'
+        : 'Requested study: [Select study above]';
+    const clinicalLine =
+      language === 'fr'
+        ? `Question clinique : ${contextParts.join(' · ')}.`
+        : `Clinical question: ${contextParts.join(' · ')}.`;
     setRequisitionDraft(`${studyLine}\n${clinicalLine}`);
   }, [
     activeTopic,
     activeVariant,
     clinicalDetail,
+    clinicalText,
     groupedOptions.firstLine.length,
+    language,
     patientNote,
     reqManuallyEdited,
     selectedProcedure,

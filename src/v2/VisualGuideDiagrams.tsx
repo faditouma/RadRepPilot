@@ -1,511 +1,294 @@
 import type { VisualDiagramKind } from './visualGuidesData';
 
+/**
+ * Light-slate (#F8FAFC) BioRender / NEJM Visual Abstract editorial SVGs.
+ * Strictly text-free so visual illustrations pair cleanly with dynamic EN/FR labels.
+ */
 export function VisualGuideDiagram({ kind }: { kind: VisualDiagramKind }) {
   return (
     <div className="v2-vg-diagram-box">
       <svg
         aria-hidden="true"
         className="v2-vg-svg"
-        viewBox="0 0 640 144"
+        viewBox="0 0 640 360"
         xmlns="http://www.w3.org/2000/svg"
       >
-        <rect x="0" y="0" width="640" height="144" rx="10" fill="#0b1220" />
+        <defs>
+          <linearGradient id="vgSlateGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#f8fafc" />
+            <stop offset="100%" stopColor="#f1f5f9" />
+          </linearGradient>
+          <linearGradient id="vgBlueOrg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stopColor="#dbeafe" />
+            <stop offset="100%" stopColor="#93c5fd" />
+          </linearGradient>
+          <linearGradient id="vgTealOrg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stopColor="#ccfbf1" />
+            <stop offset="100%" stopColor="#5eead4" />
+          </linearGradient>
+          <linearGradient id="vgAmberGlow" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#fef3c7" />
+            <stop offset="100%" stopColor="#fcd34d" />
+          </linearGradient>
+        </defs>
+        <rect x="0" y="0" width="640" height="360" fill="url(#vgSlateGrad)" />
         {renderDiagramContent(kind)}
       </svg>
     </div>
   );
 }
 
-function box(x: number, y: number, w: number, h: number, stroke: string, fill = '#111c30') {
-  return <rect x={x} y={y} width={w} height={h} rx="8" fill={fill} stroke={stroke} strokeWidth="1.5" />;
-}
-
 function renderDiagramContent(kind: VisualDiagramKind) {
   switch (kind) {
-    case 'ctpa-rv-strain':
-      return (
-        <>
-          {box(18, 16, 185, 112, '#ef4444')}
-          <text x="110" y="38" fill="#fca5a5" fontSize="11" fontWeight="700" textAnchor="middle">
-            1. PA BIFURCATION
-          </text>
-          <path d="M55 96 L95 72 L125 72 L165 96" stroke="#38bdf8" strokeWidth="10" fill="none" strokeLinecap="round" />
-          <ellipse cx="110" cy="72" rx="18" ry="8" fill="#ef4444" />
-          <text x="110" y="114" fill="#e2e8f0" fontSize="10" textAnchor="middle">
-            Saddle thrombus (&gt;=250 HU)
-          </text>
-
-          <path d="M212 72 H234" stroke="#64748b" strokeWidth="2" markerEnd="url(#arr)" />
-          {box(242, 16, 185, 112, '#f59e0b')}
-          <text x="334" y="38" fill="#fcd34d" fontSize="11" fontWeight="700" textAnchor="middle">
-            2. RV / LV RATIO
-          </text>
-          <rect x="262" y="54" width="84" height="22" rx="4" fill="#ef4444" opacity="0.85" />
-          <text x="304" y="69" fill="#ffffff" fontSize="10" fontWeight="700" textAnchor="middle">
-            RV &gt; 1.0x
-          </text>
-          <rect x="352" y="54" width="56" height="22" rx="4" fill="#38bdf8" opacity="0.7" />
-          <text x="380" y="69" fill="#ffffff" fontSize="10" fontWeight="700" textAnchor="middle">
-            LV
-          </text>
-          <text x="334" y="102" fill="#e2e8f0" fontSize="10" textAnchor="middle">
-            Septal flattening + IVC reflux
-          </text>
-
-          {box(442, 16, 180, 112, '#38bdf8')}
-          <text x="532" y="38" fill="#7dd3fc" fontSize="11" fontWeight="700" textAnchor="middle">
-            3. ESCALATION
-          </text>
-          <text x="532" y="66" fill="#ffffff" fontSize="12" fontWeight="700" textAnchor="middle">
-            STAT DIRECT CALL
-          </text>
-          <text x="532" y="88" fill="#cbd5e1" fontSize="10" textAnchor="middle">
-            Assess troponin, BNP, BP
-          </text>
-          <text x="532" y="106" fill="#cbd5e1" fontSize="10" textAnchor="middle">
-            &amp; PERT activation
-          </text>
-        </>
-      );
-
-    case 'contrast-phases':
-      return (
-        <>
-          {[
-            { x: 16, t: '0 s', name: 'NON-CON', use: 'Stone · Blood · Fat', c: '#94a3b8' },
-            { x: 172, t: '25–35 s', name: 'ARTERIAL', use: 'CTA · GI Bleed · HCC', c: '#ef4444' },
-            { x: 328, t: '65–75 s', name: 'PORTAL VENOUS', use: 'Appy · SBO · Divertic', c: '#38bdf8' },
-            { x: 484, t: '3–10 m', name: 'DELAYED', use: 'Extrav · Adrenal · GU', c: '#10b981' },
-          ].map((p, i) => (
-            <g key={p.name}>
-              {box(p.x, 22, 140, 100, p.c)}
-              <text x={p.x + 70} y="44" fill={p.c} fontSize="12" fontWeight="700" textAnchor="middle">
-                {p.t}
-              </text>
-              <text x={p.x + 70} y="70" fill="#ffffff" fontSize="11.5" fontWeight="700" textAnchor="middle">
-                {p.name}
-              </text>
-              <text x={p.x + 70} y="96" fill="#cbd5e1" fontSize="10" textAnchor="middle">
-                {p.use}
-              </text>
-              {i < 3 ? <path d={`M${p.x + 143} 72 H${p.x + 153}`} stroke="#64748b" strokeWidth="2" /> : null}
-            </g>
-          ))}
-        </>
-      );
-
-    case 'ich-comparison':
-      return (
-        <>
-          {box(16, 16, 192, 112, '#ef4444')}
-          <text x="112" y="38" fill="#fca5a5" fontSize="11.5" fontWeight="700" textAnchor="middle">
-            EPIDURAL (EDH)
-          </text>
-          <path d="M52 80 Q112 42 172 80 Q112 104 52 80 Z" fill="#ef4444" opacity="0.85" />
-          <text x="112" y="114" fill="#e2e8f0" fontSize="10" textAnchor="middle">
-            Biconvex · Stops at sutures
-          </text>
-
-          {box(224, 16, 192, 112, '#f59e0b')}
-          <text x="320" y="38" fill="#fcd34d" fontSize="11.5" fontWeight="700" textAnchor="middle">
-            SUBDURAL (SDH)
-          </text>
-          <path d="M262 52 Q335 76 268 98 Q318 76 262 52 Z" fill="#f59e0b" opacity="0.9" />
-          <path d="M295 54 C350 54 360 96 295 96" stroke="#f59e0b" strokeWidth="8" fill="none" strokeLinecap="round" />
-          <text x="320" y="114" fill="#e2e8f0" fontSize="10" textAnchor="middle">
-            Crescent · Crosses sutures
-          </text>
-
-          {box(432, 16, 192, 112, '#38bdf8')}
-          <text x="528" y="38" fill="#7dd3fc" fontSize="11.5" fontWeight="700" textAnchor="middle">
-            SUBARACHNOID (SAH)
-          </text>
-          <polygon
-            points="528,48 538,66 558,68 542,80 548,98 528,87 508,98 514,80 498,68 518,66"
-            fill="#f8fafc"
-            opacity="0.9"
-          />
-          <text x="528" y="116" fill="#e2e8f0" fontSize="10" textAnchor="middle">
-            Star sign · Basal cisterns -&gt; CTA
-          </text>
-        </>
-      );
-
-    case 'aortic-dissection':
-      return (
-        <>
-          {box(20, 16, 290, 112, '#ef4444')}
-          <text x="165" y="40" fill="#fca5a5" fontSize="12" fontWeight="700" textAnchor="middle">
-            STANFORD TYPE A (Ascending +/- Arch)
-          </text>
-          <path d="M90 106 V68 A36 32 0 0 1 162 68 V106" stroke="#ef4444" strokeWidth="14" fill="none" />
-          <line x1="88" y1="74" x2="102" y2="104" stroke="#ffffff" strokeWidth="2.5" />
-          <text x="230" y="70" fill="#ffffff" fontSize="11.5" fontWeight="700" textAnchor="middle">
-            EMERGENT OR
-          </text>
-          <text x="230" y="92" fill="#cbd5e1" fontSize="10" textAnchor="middle">
-            Audit Tamponade + Coronaries
-          </text>
-
-          {box(330, 16, 290, 112, '#f59e0b')}
-          <text x="475" y="40" fill="#fcd34d" fontSize="12" fontWeight="700" textAnchor="middle">
-            STANFORD TYPE B (Distal to LSA)
-          </text>
-          <path d="M390 106 V68 A36 32 0 0 1 462 68 V106" stroke="#64748b" strokeWidth="14" fill="none" />
-          <path d="M462 68 V106" stroke="#f59e0b" strokeWidth="14" fill="none" />
-          <line x1="458" y1="72" x2="466" y2="104" stroke="#ffffff" strokeWidth="2.5" />
-          <text x="542" y="70" fill="#ffffff" fontSize="11.5" fontWeight="700" textAnchor="middle">
-            ICU BP / HR CONTROL
-          </text>
-          <text x="542" y="92" fill="#cbd5e1" fontSize="10" textAnchor="middle">
-            TEVAR if Malperfusion/Rupture
-          </text>
-        </>
-      );
-
-    case 'appendicitis-cutoffs':
-      return (
-        <>
-          {box(16, 18, 192, 108, '#10b981')}
-          <text x="112" y="44" fill="#6ee7b7" fontSize="13" fontWeight="700" textAnchor="middle">
-            &lt;= 6 mm
-          </text>
-          <text x="112" y="68" fill="#ffffff" fontSize="11" fontWeight="700" textAnchor="middle">
-            NORMAL APPENDIX
-          </text>
-          <text x="112" y="92" fill="#cbd5e1" fontSize="10" textAnchor="middle">
-            Air-filled or wispy clean fat
-          </text>
-          <text x="112" y="108" fill="#cbd5e1" fontSize="10" textAnchor="middle">
-            Also hunt Meckel / Epiploic
-          </text>
-
-          {box(224, 18, 192, 108, '#f59e0b')}
-          <text x="320" y="44" fill="#fcd34d" fontSize="13" fontWeight="700" textAnchor="middle">
-            &gt; 6–7 mm + Stranding
-          </text>
-          <text x="320" y="68" fill="#ffffff" fontSize="11" fontWeight="700" textAnchor="middle">
-            ACUTE APPENDICITIS
-          </text>
-          <text x="320" y="92" fill="#cbd5e1" fontSize="10" textAnchor="middle">
-            Wall &gt;2 mm · Hyperemia · Stone
-          </text>
-          <text x="320" y="108" fill="#cbd5e1" fontSize="10" textAnchor="middle">
-            Check kidneys / ovaries too!
-          </text>
-
-          {box(432, 18, 192, 108, '#ef4444')}
-          <text x="528" y="44" fill="#fca5a5" fontSize="13" fontWeight="700" textAnchor="middle">
-            Wall Defect / Free Air
-          </text>
-          <text x="528" y="68" fill="#ffffff" fontSize="11" fontWeight="700" textAnchor="middle">
-            PERFORATED / ABSCESS
-          </text>
-          <text x="528" y="92" fill="#cbd5e1" fontSize="10" textAnchor="middle">
-            Dropped appendicolith
-          </text>
-          <text x="528" y="108" fill="#cbd5e1" fontSize="10" textAnchor="middle">
-            Measure collection for IR
-          </text>
-        </>
-      );
-
-    case 'sbo-volvulus':
-      return (
-        <>
-          {box(16, 18, 192, 108, '#38bdf8')}
-          <text x="112" y="44" fill="#7dd3fc" fontSize="12" fontWeight="700" textAnchor="middle">
-            1. CALIBER THRESHOLD
-          </text>
-          <text x="112" y="72" fill="#ffffff" fontSize="12" fontWeight="700" textAnchor="middle">
-            SB &gt;= 3 cm · Cecum &gt;= 9 cm
-          </text>
-          <text x="112" y="98" fill="#cbd5e1" fontSize="10" textAnchor="middle">
-            Track to decompressed loop
-          </text>
-
-          {box(224, 18, 192, 108, '#f59e0b')}
-          <text x="320" y="44" fill="#fcd34d" fontSize="12" fontWeight="700" textAnchor="middle">
-            2. TRANSITION CLUES
-          </text>
-          <text x="320" y="70" fill="#ffffff" fontSize="11" fontWeight="700" textAnchor="middle">
-            Feces Sign · Hernia · 2 Beaks
-          </text>
-          <text x="320" y="96" fill="#cbd5e1" fontSize="10" textAnchor="middle">
-            Whirlpool (Volvulus)
-          </text>
-          <text x="320" y="112" fill="#cbd5e1" fontSize="10" textAnchor="middle">
-            Pneumobilia + Stone (Rigler)
-          </text>
-
-          {box(432, 18, 192, 108, '#ef4444')}
-          <text x="528" y="44" fill="#fca5a5" fontSize="12" fontWeight="700" textAnchor="middle">
-            3. ISCHEMIA ALERT
-          </text>
-          <text x="528" y="70" fill="#ffffff" fontSize="11.5" fontWeight="700" textAnchor="middle">
-            Hypoenhancement · Gas
-          </text>
-          <text x="528" y="96" fill="#cbd5e1" fontSize="10" textAnchor="middle">
-            Mesenteric congestion/fluid
-          </text>
-          <text x="528" y="112" fill="#fca5a5" fontSize="10" fontWeight="700" textAnchor="middle">
-            = STAT GENERAL SURGERY
-          </text>
-        </>
-      );
-
     case 'diverticulitis-pancreatitis':
       return (
         <>
-          {box(20, 16, 290, 112, '#f59e0b')}
-          <text x="165" y="40" fill="#fcd34d" fontSize="11.5" fontWeight="700" textAnchor="middle">
-            DIVERTICULITIS: COMPLICATED?
-          </text>
-          <text x="165" y="68" fill="#ffffff" fontSize="11" fontWeight="700" textAnchor="middle">
-            Pericolic Gas · Abscess &gt;=3–4 cm
-          </text>
-          <text x="165" y="90" fill="#cbd5e1" fontSize="10" textAnchor="middle">
-            Diffuse Free Air -&gt; Emergent Surgery
-          </text>
-          <text x="165" y="108" fill="#cbd5e1" fontSize="10" textAnchor="middle">
-            Follow-up Colonoscopy to exclude CA
-          </text>
+          <line x1="320" y1="34" x2="320" y2="326" stroke="#cbd5e1" strokeWidth="2" />
+          {/* LEFT: Sigmoid Diverticulitis with Perforation */}
+          <g>
+            {/* Amber pericolic fat stranding cloud */}
+            <ellipse cx="165" cy="185" rx="108" ry="110" fill="url(#vgAmberGlow)" opacity="0.45" />
+            {/* Sigmoid tubular bowel with haustra & diverticula */}
+            <path
+              d="M115 58 C100 105, 112 150, 122 185 C132 225, 115 268, 128 310"
+              stroke="#1e293b"
+              strokeWidth="44"
+              strokeLinecap="round"
+              fill="none"
+            />
+            <path
+              d="M115 58 C100 105, 112 150, 122 185 C132 225, 115 268, 128 310"
+              stroke="#93c5fd"
+              strokeWidth="36"
+              strokeLinecap="round"
+              fill="none"
+            />
+            {/* Outpouching diverticula */}
+            <circle cx="90" cy="116" r="11" fill="#60a5fa" stroke="#1e293b" strokeWidth="2.5" />
+            <circle cx="148" cy="128" r="10" fill="#60a5fa" stroke="#1e293b" strokeWidth="2.5" />
+            <circle cx="94" cy="245" r="11" fill="#60a5fa" stroke="#1e293b" strokeWidth="2.5" />
+            {/* Focal crimson inflamed segment & perforated diverticulum */}
+            <path
+              d="M116 154 C122 175, 128 198, 124 222"
+              stroke="#dc2626"
+              strokeWidth="44"
+              strokeLinecap="round"
+              opacity="0.82"
+              fill="none"
+            />
+            <path
+              d="M150 186 C170 184, 180 198, 166 208 C156 214, 146 206, 146 196"
+              fill="#dc2626"
+              stroke="#7f1d1d"
+              strokeWidth="2.5"
+            />
+            {/* Extraluminal gas bubbles */}
+            <circle cx="195" cy="176" r="9" fill="#0f172a" stroke="#dc2626" strokeWidth="2" />
+            <circle cx="212" cy="196" r="6" fill="#0f172a" stroke="#dc2626" strokeWidth="1.8" />
+            <circle cx="188" cy="212" r="7" fill="#0f172a" stroke="#dc2626" strokeWidth="1.8" />
+            <ellipse cx="226" cy="238" rx="22" ry="15" fill="#d97706" opacity="0.72" stroke="#92400e" strokeWidth="2" />
+            <circle cx="226" cy="238" r="6" fill="#0f172a" />
+          </g>
 
-          {box(330, 16, 290, 112, '#38bdf8')}
-          <text x="475" y="40" fill="#7dd3fc" fontSize="11.5" fontWeight="700" textAnchor="middle">
-            REVISED ATLANTA PANCREATITIS
-          </text>
-          <text x="475" y="68" fill="#ffffff" fontSize="11" fontWeight="700" textAnchor="middle">
-            &lt; 4 Weeks: APFC (fluid) / ANC (necrotic)
-          </text>
-          <text x="475" y="90" fill="#cbd5e1" fontSize="10" textAnchor="middle">
-            &gt;= 4 Weeks: Pseudocyst / WON
-          </text>
-          <text x="475" y="108" fill="#cbd5e1" fontSize="10" textAnchor="middle">
-            Check Splenic Vein + Necrosis (&gt;48h)
-          </text>
-        </>
-      );
-
-    case 'adrenal-bosniak':
-      return (
-        <>
-          {box(20, 16, 290, 112, '#10b981')}
-          <text x="165" y="40" fill="#6ee7b7" fontSize="11.5" fontWeight="700" textAnchor="middle">
-            ADRENAL NODULE WORKFLOW
-          </text>
-          <text x="165" y="68" fill="#ffffff" fontSize="11" fontWeight="700" textAnchor="middle">
-            Macro Fat = Myelolipoma (Benign)
-          </text>
-          <text x="165" y="90" fill="#cbd5e1" fontSize="10" textAnchor="middle">
-            Non-Con &lt;=10 HU = Lipid-Rich Adenoma
-          </text>
-          <text x="165" y="108" fill="#cbd5e1" fontSize="10" textAnchor="middle">
-            &gt;10 HU -&gt; Washout (APW &gt;=60% / RPW &gt;=40%)
-          </text>
-
-          {box(330, 16, 290, 112, '#38bdf8')}
-          <text x="475" y="40" fill="#7dd3fc" fontSize="11.5" fontWeight="700" textAnchor="middle">
-            BOSNIAK v2019 RENAL CYST
-          </text>
-          <text x="475" y="68" fill="#ffffff" fontSize="11" fontWeight="700" textAnchor="middle">
-            I &amp; II: Benign (Ignore) · IIF: Follow-Up
-          </text>
-          <text x="475" y="90" fill="#fcd34d" fontSize="10" fontWeight="700" textAnchor="middle">
-            III: Thick &gt;=4 mm / Irregular Enhancing Wall
-          </text>
-          <text x="475" y="108" fill="#fca5a5" fontSize="10" fontWeight="700" textAnchor="middle">
-            IV: Enhancing Nodule &gt;=4 mm = Surgical
-          </text>
-        </>
-      );
-
-    case 'brain-mass-approach':
-      return (
-        <>
-          {box(16, 18, 192, 108, '#38bdf8')}
-          <text x="112" y="42" fill="#7dd3fc" fontSize="11.5" fontWeight="700" textAnchor="middle">
-            1. EXTRA-AXIAL SIGNS
-          </text>
-          <text x="112" y="70" fill="#ffffff" fontSize="11" fontWeight="700" textAnchor="middle">
-            CSF Cleft + Dural Tail
-          </text>
-          <text x="112" y="94" fill="#cbd5e1" fontSize="10" textAnchor="middle">
-            Inward buckled gray-white
-          </text>
-          <text x="112" y="110" fill="#cbd5e1" fontSize="10" textAnchor="middle">
-            (Meningioma · Schwannoma)
-          </text>
-
-          {box(224, 18, 192, 108, '#818cf8')}
-          <text x="320" y="42" fill="#c7d2fe" fontSize="11.5" fontWeight="700" textAnchor="middle">
-            2. POSTERIOR FOSSA
-          </text>
-          <text x="320" y="70" fill="#ffffff" fontSize="11" fontWeight="700" textAnchor="middle">
-            DWI Bright = Medulloblastoma
-          </text>
-          <text x="320" y="94" fill="#cbd5e1" fontSize="10" textAnchor="middle">
-            Squeezes Foramina = Ependymoma
-          </text>
-          <text x="320" y="110" fill="#cbd5e1" fontSize="10" textAnchor="middle">
-            Cyst + Nodule = Pilocytic
-          </text>
-
-          {box(432, 18, 192, 108, '#ef4444')}
-          <text x="528" y="42" fill="#fca5a5" fontSize="11.5" fontWeight="700" textAnchor="middle">
-            3. CRITICAL CHECKS
-          </text>
-          <text x="528" y="70" fill="#ffffff" fontSize="11" fontWeight="700" textAnchor="middle">
-            Hydrocephalus + Tonsils
-          </text>
-          <text x="528" y="94" fill="#cbd5e1" fontSize="10" textAnchor="middle">
-            Order Whole-Spine MRI+C
-          </text>
-          <text x="528" y="110" fill="#fca5a5" fontSize="10" textAnchor="middle">
-            (No LP prior to mass clearance!)
-          </text>
+          {/* RIGHT: Acute Exudative Pancreatitis */}
+          <g>
+            {/* Duodenal C-loop */}
+            <path
+              d="M398 118 C362 126, 355 218, 405 236"
+              stroke="#1e293b"
+              strokeWidth="26"
+              strokeLinecap="round"
+              fill="none"
+            />
+            <path
+              d="M398 118 C362 126, 355 218, 405 236"
+              stroke="#dbeafe"
+              strokeWidth="20"
+              strokeLinecap="round"
+              fill="none"
+            />
+            {/* Swollen peripancreatic fluid halo */}
+            <path
+              d="M385 152 C430 120, 520 124, 578 148 C605 162, 598 205, 558 214 C505 224, 445 245, 396 226 C375 212, 370 172, 385 152 Z"
+              fill="url(#vgTealOrg)"
+              opacity="0.75"
+              stroke="#0f766e"
+              strokeWidth="2"
+              strokeDasharray="6 4"
+            />
+            {/* Edematous pancreas body & tail */}
+            <path
+              d="M402 184 C412 162, 444 166, 488 158 C532 150, 566 146, 576 164 C584 180, 555 198, 502 198 C455 198, 434 218, 408 212 C394 208, 394 194, 402 184 Z"
+              fill="#f59e0b"
+              opacity="0.78"
+              stroke="#1e293b"
+              strokeWidth="2.5"
+            />
+            {/* Necrotic focus / duct */}
+            <path d="M418 190 Q492 178 560 166" stroke="#ffffff" strokeWidth="3" fill="none" strokeLinecap="round" />
+            <ellipse cx="508" cy="176" rx="18" ry="11" fill="#dc2626" opacity="0.85" />
+          </g>
         </>
       );
 
     case 'cxr-landmarks':
       return (
         <>
-          {box(16, 18, 192, 108, '#38bdf8')}
-          <text x="112" y="44" fill="#7dd3fc" fontSize="11.5" fontWeight="700" textAnchor="middle">
-            LINES &amp; TUBES
-          </text>
-          <text x="112" y="68" fill="#ffffff" fontSize="10.5" fontWeight="700" textAnchor="middle">
-            ETT: 3–5 cm above Carina
-          </text>
-          <text x="112" y="88" fill="#cbd5e1" fontSize="10" textAnchor="middle">
-            CVC: Cavoatrial Junction
-          </text>
-          <text x="112" y="106" fill="#cbd5e1" fontSize="10" textAnchor="middle">
-            NGT: Tip &gt;=10 cm past GEJ
-          </text>
-
-          {box(224, 18, 192, 108, '#ef4444')}
-          <text x="320" y="44" fill="#fca5a5" fontSize="11.5" fontWeight="700" textAnchor="middle">
-            PNEUMOTHORAX
-          </text>
-          <text x="320" y="68" fill="#ffffff" fontSize="10.5" fontWeight="700" textAnchor="middle">
-            Upright: Apical Pleural Line
-          </text>
-          <text x="320" y="88" fill="#cbd5e1" fontSize="10" textAnchor="middle">
-            Supine: Deep Sulcus Sign
-          </text>
-          <text x="320" y="106" fill="#fca5a5" fontSize="10" fontWeight="700" textAnchor="middle">
-            Shift = TENSION Emergency
-          </text>
-
-          {box(432, 18, 192, 108, '#f59e0b')}
-          <text x="528" y="44" fill="#fcd34d" fontSize="11.5" fontWeight="700" textAnchor="middle">
-            FREE AIR &amp; EDEMA
-          </text>
-          <text x="528" y="68" fill="#ffffff" fontSize="10.5" fontWeight="700" textAnchor="middle">
-            Subdiaphragmatic Crescent
-          </text>
-          <text x="528" y="88" fill="#cbd5e1" fontSize="10" textAnchor="middle">
-            Verify haustra (Chilaiditi)
-          </text>
-          <text x="528" y="106" fill="#cbd5e1" fontSize="10" textAnchor="middle">
-            Kerley B + Cephalization = CHF
-          </text>
-        </>
-      );
-
-    case 'pocus-fast-ruq':
-      return (
-        <>
-          {box(16, 18, 192, 108, '#10b981')}
-          <text x="112" y="42" fill="#6ee7b7" fontSize="11.5" fontWeight="700" textAnchor="middle">
-            TRAUMA FAST WINDOWS
-          </text>
-          <text x="112" y="68" fill="#ffffff" fontSize="11" fontWeight="700" textAnchor="middle">
-            Morison Pouch (RUQ) Highest Yield
-          </text>
-          <text x="112" y="90" fill="#cbd5e1" fontSize="10" textAnchor="middle">
-            + LUQ · Pelvis · Subxiphoid
-          </text>
-          <text x="112" y="108" fill="#cbd5e1" fontSize="10" textAnchor="middle">
-            Sharp anechoic wedge = Blood
-          </text>
-
-          {box(224, 18, 192, 108, '#f59e0b')}
-          <text x="320" y="42" fill="#fcd34d" fontSize="11.5" fontWeight="700" textAnchor="middle">
-            RUQ CHOLECYSTITIS
-          </text>
-          <text x="320" y="68" fill="#ffffff" fontSize="11" fontWeight="700" textAnchor="middle">
-            Stone + Wall &gt;3 mm
-          </text>
-          <text x="320" y="90" fill="#cbd5e1" fontSize="10" textAnchor="middle">
-            + Sonographic Murphy Sign
-          </text>
-          <text x="320" y="108" fill="#cbd5e1" fontSize="10" textAnchor="middle">
-            + Pericholecystic Fluid
-          </text>
-
-          {box(432, 18, 192, 108, '#38bdf8')}
-          <text x="528" y="42" fill="#7dd3fc" fontSize="11.5" fontWeight="700" textAnchor="middle">
-            DVT &amp; TI-RADS
-          </text>
-          <text x="528" y="68" fill="#ffffff" fontSize="11" fontWeight="700" textAnchor="middle">
-            CFV/Pop Non-Compressible
-          </text>
-          <text x="528" y="90" fill="#cbd5e1" fontSize="10" textAnchor="middle">
-            Thyroid: Score 5 Categories
-          </text>
-          <text x="528" y="108" fill="#cbd5e1" fontSize="10" textAnchor="middle">
-            Anechoic Cyst = TR1 Benign
-          </text>
+          {/* Outer thorax silhouette */}
+          <path
+            d="M150 326 C152 210, 178 102, 240 76 L278 60 L362 60 L400 76 C462 102, 488 210, 490 326"
+            fill="none"
+            stroke="#94a3b8"
+            strokeWidth="2.5"
+          />
+          {/* Right Lung (collapsed at apex for pneumothorax) */}
+          <path
+            d="M294 98 C258 98, 224 134, 210 188 C196 244, 198 286, 206 300 C244 294, 276 292, 294 298 Z"
+            fill="url(#vgBlueOrg)"
+            stroke="#1e293b"
+            strokeWidth="2.2"
+          />
+          {/* Retracted crimson apical visceral pleural edge */}
+          <path
+            d="M210 154 C218 106, 250 84, 286 96"
+            fill="none"
+            stroke="#dc2626"
+            strokeWidth="3.5"
+            strokeDasharray="6 3"
+          />
+          <path
+            d="M206 160 C216 112, 248 90, 286 102 L292 128 C256 122, 226 144, 206 160 Z"
+            fill="#fecaca"
+            opacity="0.55"
+          />
+          {/* Left Lung */}
+          <path
+            d="M346 98 C382 98, 416 134, 430 188 C444 244, 442 286, 434 300 C396 294, 364 292, 346 298 Z"
+            fill="url(#vgBlueOrg)"
+            stroke="#1e293b"
+            strokeWidth="2.2"
+          />
+          {/* Trachea & Carina */}
+          <path
+            d="M306 42 V146 L272 182 M334 42 V146 L368 182 M306 146 Q320 156 334 146"
+            fill="none"
+            stroke="#1e293b"
+            strokeWidth="3"
+            strokeLinecap="round"
+          />
+          {/* Teal Endotracheal Tube terminating cleanly 3-5 cm above carina */}
+          <path d="M320 26 V118" stroke="#0f766e" strokeWidth="6" strokeLinecap="round" />
+          <circle cx="320" cy="118" r="5.5" fill="#0f766e" />
+          {/* Cobalt CVC descending right IJV/SVC to cavoatrial junction */}
+          <path
+            d="M222 46 C248 74, 284 96, 286 142 V198"
+            fill="none"
+            stroke="#0f4c81"
+            strokeWidth="4.5"
+            strokeLinecap="round"
+          />
+          <circle cx="286" cy="198" r="5" fill="#0f4c81" />
+          {/* Right Hemidiaphragm + Free Air Crescent */}
+          <path d="M196 314 Q252 276 306 310" fill="none" stroke="#1e293b" strokeWidth="3" />
+          <path
+            d="M214 302 Q254 274 292 298 Q254 288 214 302 Z"
+            fill="#dc2626"
+            opacity="0.85"
+          />
         </>
       );
 
     case 'msk-meniscus-hip':
       return (
         <>
-          {box(16, 18, 192, 108, '#818cf8')}
-          <text x="112" y="42" fill="#c7d2fe" fontSize="11.5" fontWeight="700" textAnchor="middle">
-            KNEE BUCKET-HANDLE
-          </text>
-          <text x="112" y="68" fill="#ffffff" fontSize="11" fontWeight="700" textAnchor="middle">
-            Double PCL · Absent Bow-Tie
-          </text>
-          <text x="112" y="92" fill="#cbd5e1" fontSize="10" textAnchor="middle">
-            Confirm fragment in notch
-          </text>
-          <text x="112" y="108" fill="#cbd5e1" fontSize="10" textAnchor="middle">
-            Also scan popliteal artery!
-          </text>
+          <line x1="320" y1="34" x2="320" y2="326" stroke="#cbd5e1" strokeWidth="2" />
+          {/* LEFT: Sagittal Knee MRI Bucket-Handle (Double PCL) */}
+          <g>
+            {/* Distal Femur */}
+            <path
+              d="M116 44 L132 138 C134 166, 178 176, 198 152 C214 134, 198 92, 188 44 Z"
+              fill="#e2e8f0"
+              stroke="#1e293b"
+              strokeWidth="2.5"
+            />
+            {/* Proximal Tibia */}
+            <path
+              d="M104 206 C138 198, 192 198, 222 212 L208 318 L120 318 Z"
+              fill="#e2e8f0"
+              stroke="#1e293b"
+              strokeWidth="2.5"
+            />
+            {/* Native Intact PCL */}
+            <path
+              d="M150 156 C164 174, 178 190, 192 206"
+              stroke="#0f4c81"
+              strokeWidth="12"
+              strokeLinecap="round"
+              fill="none"
+            />
+            {/* Displaced crimson Bucket-Handle Meniscus fragment parallel below PCL (Double PCL) */}
+            <path
+              d="M138 174 C150 190, 162 200, 174 208"
+              stroke="#dc2626"
+              strokeWidth="10"
+              strokeLinecap="round"
+              fill="none"
+            />
+            {/* Small triangular posterior horn residual */}
+            <polygon points="196,198 220,186 218,205" fill="#0f766e" stroke="#1e293b" strokeWidth="1.5" />
+          </g>
 
-          {box(224, 18, 192, 108, '#38bdf8')}
-          <text x="320" y="42" fill="#7dd3fc" fontSize="11.5" fontWeight="700" textAnchor="middle">
-            HIP &amp; SHOULDER XR
-          </text>
-          <text x="320" y="68" fill="#ffffff" fontSize="11" fontWeight="700" textAnchor="middle">
-            Trace Shenton Arc + 2 Views
-          </text>
-          <text x="320" y="92" fill="#cbd5e1" fontSize="10" textAnchor="middle">
-            Can&apos;t bear weight + Normal XR
-          </text>
-          <text x="320" y="108" fill="#7dd3fc" fontSize="10" fontWeight="700" textAnchor="middle">
-            -&gt; MRI for Occult Fracture
-          </text>
-
-          {box(432, 18, 192, 108, '#ef4444')}
-          <text x="528" y="42" fill="#fca5a5" fontSize="11.5" fontWeight="700" textAnchor="middle">
-            SOFT-TISSUE MASS RULE
-          </text>
-          <text x="528" y="68" fill="#ffffff" fontSize="11" fontWeight="700" textAnchor="middle">
-            &gt; 5 cm or Deep to Fascia
-          </text>
-          <text x="528" y="92" fill="#cbd5e1" fontSize="10" textAnchor="middle">
-            Fascial Tail Sign on STIR
-          </text>
-          <text x="528" y="108" fill="#fca5a5" fontSize="10" fontWeight="700" textAnchor="middle">
-            Refer Oncology BEFORE Biopsy
-          </text>
+          {/* RIGHT: Hip / Femoral Neck Fracture + Shenton Line */}
+          <g>
+            {/* Acetabulum pelvis */}
+            <path
+              d="M424 52 C432 94, 410 132, 426 174 C446 214, 496 220, 504 176 C474 172, 464 132, 494 114 C480 86, 472 62, 468 46"
+              fill="#e2e8f0"
+              stroke="#1e293b"
+              strokeWidth="2.5"
+            />
+            {/* Proximal Femur Head, Neck & Shaft */}
+            <path
+              d="M482 128 C514 118, 534 152, 514 178 L556 206 L584 188 L592 222 L578 320 L526 320 L524 236 L484 198 C464 182, 460 138, 482 128 Z"
+              fill="#dbeafe"
+              stroke="#1e293b"
+              strokeWidth="2.5"
+            />
+            {/* Crimson femoral neck fracture line */}
+            <path
+              d="M506 146 L548 220"
+              stroke="#dc2626"
+              strokeWidth="5"
+              strokeLinecap="round"
+            />
+            {/* Shenton arc highlight */}
+            <path
+              d="M446 216 Q492 204 526 238"
+              fill="none"
+              stroke="#d97706"
+              strokeWidth="3.5"
+              strokeDasharray="6 4"
+            />
+          </g>
         </>
+      );
+
+    case 'ctpa-rv-strain':
+      return (
+        <g>
+          <path d="M160 220 L290 140 L350 140 L480 220" stroke="#0f4c81" strokeWidth="26" fill="none" strokeLinecap="round" />
+          <ellipse cx="320" cy="140" rx="54" ry="20" fill="#dc2626" />
+        </g>
+      );
+
+    default:
+      return (
+        <g>
+          <rect x="60" y="56" width="520" height="248" rx="18" fill="#ffffff" stroke="#cbd5e1" strokeWidth="2" />
+          <circle cx="200" cy="180" r="64" fill="url(#vgBlueOrg)" stroke="#0f4c81" strokeWidth="3" />
+          <circle cx="440" cy="180" r="64" fill="url(#vgTealOrg)" stroke="#0f766e" strokeWidth="3" />
+          <path d="M274 180 H366" stroke="#d97706" strokeWidth="4" strokeLinecap="round" />
+        </g>
       );
   }
 }

@@ -118,17 +118,26 @@ describe('RadRepPilot v2 open-access routes smoke tests', () => {
     });
     expect(container.textContent).toContain('Usually Appropriate');
 
-    // Toggle FR and verify Imaging Selector translates cleanly
+    // Toggle FR and verify Imaging Selector + Requisition translate cleanly
     const frBtn = Array.from(container.querySelectorAll('button')).find((b) => b.textContent === 'FR');
     act(() => {
       frBtn!.click();
     });
     expect(container.textContent).toContain("Sélecteur d'imagerie en 30 secondes");
     expect(container.textContent).toContain('Habituellement approprié');
+    const frTextarea = container.querySelector('textarea') as HTMLTextAreaElement | null;
+    expect(frTextarea?.value).toContain('Examen demandé :');
+    expect(frTextarea?.value).toContain('Question clinique :');
   });
 
-  it('renders Case Studio with 35 multi-modality cases, scrollable CT stack viewer, clean header without premature staff validation, and embedded Visual Protocol card', () => {
-    mount(<CasePracticePage />, ['/cases']);
+  it('renders Case Studio with 35 multi-modality cases, scrollable CT stack viewer, clean header, live FR toggle, and embedded Visual Protocol card', () => {
+    mount(
+      <>
+        <Navbar />
+        <CasePracticePage />
+      </>,
+      ['/cases'],
+    );
 
     const initText = container.textContent ?? '';
     expect(initText).not.toContain('Awaiting Faculty Validation');
@@ -144,6 +153,19 @@ describe('RadRepPilot v2 open-access routes smoke tests', () => {
     expect(sliceSlider).toBeTruthy();
     expect(Number(sliceSlider?.max)).toBeGreaterThanOrEqual(20);
     expect(container.textContent).toContain('Cine');
+
+    // Switch to FR and confirm Case Studio title, draft headings, and UI translate dynamically
+    const frBtnCase = Array.from(container.querySelectorAll('button')).find((b) => b.textContent === 'FR');
+    expect(frBtnCase).toBeTruthy();
+    act(() => {
+      frBtnCase!.click();
+    });
+    expect(container.textContent).toContain('Angio-TDM thoracique · Dyspnée aiguë et tachycardie');
+
+    const enBtnCase = Array.from(container.querySelectorAll('button')).find((b) => b.textContent === 'EN');
+    act(() => {
+      enBtnCase!.click();
+    });
 
     // Switch to X-ray tab and complete full active-recall workflow on Chest radiographs 03
     const xrayTab = Array.from(container.querySelectorAll<HTMLButtonElement>('button[role="tab"]')).find((b) =>
@@ -188,13 +210,38 @@ describe('RadRepPilot v2 open-access routes smoke tests', () => {
     expect(text).toContain('Image source & license');
   });
 
-  it('renders Visual Guides gallery, filters categories, links to cases, and opens Screenshot View modal', () => {
-    mount(<VisualGuidesPage />, ['/guides']);
+  it('renders Visual Guides gallery with editorial images, translates cleanly to FR, filters categories, and opens Screenshot View modal', () => {
+    mount(
+      <>
+        <Navbar />
+        <VisualGuidesPage />
+      </>,
+      ['/guides'],
+    );
 
     const initText = container.textContent ?? '';
     expect(initText).toContain('Visual Guides');
     expect(initText).toContain('All (12)');
     expect(initText).toContain('CTPA Pulmonary Embolism & RV Strain');
+
+    const ctpaImg = container.querySelector('img.v2-vg-hero-img[src="./guides/ctpa-pe-rv-strain.jpg"]');
+    expect(ctpaImg).toBeTruthy();
+
+    // Switch to French and confirm Visual Guide cards translate 100%
+    const frBtn = Array.from(container.querySelectorAll('button')).find((b) => b.textContent === 'FR');
+    act(() => {
+      frBtn!.click();
+    });
+    const frText = container.textContent ?? '';
+    expect(frText).toContain('Guides visuels');
+    expect(frText).toContain('Angio-TDM thoracique : Embolie pulmonaire et surcharge du VD');
+    expect(frText).toContain('Protocole et étapes');
+    expect(frText).toContain('Seuils clés');
+
+    const enBtn = Array.from(container.querySelectorAll('button')).find((b) => b.textContent === 'EN');
+    act(() => {
+      enBtn!.click();
+    });
 
     const neuroTab = Array.from(container.querySelectorAll<HTMLButtonElement>('button[role="tab"]')).find((b) =>
       b.textContent?.includes('Neuro ('),

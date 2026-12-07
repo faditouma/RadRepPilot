@@ -6,12 +6,13 @@ import {
   type VisualGuide,
   type VisualGuideCategory,
 } from './visualGuidesData';
+import { getLocalizedVisualGuide } from './visualGuidesFr';
 import { VisualGuideCard } from './VisualGuideCard';
 import { exportVisualGuidePng } from './exportGuideCardPng';
 import { DownloadIcon, LayersIcon } from './V2Icons';
 
 export function VisualGuidesPage() {
-  const { text } = useI18n();
+  const { language, text } = useI18n();
   const [category, setCategory] = useState<'All' | VisualGuideCategory>('All');
   const [query, setQuery] = useState('');
   const [modalGuide, setModalGuide] = useState<VisualGuide | null>(null);
@@ -31,10 +32,11 @@ export function VisualGuidesPage() {
       const catOk = category === 'All' || g.category === category;
       if (!catOk) return false;
       if (!q) return true;
-      const hay = `${g.title} ${g.subtitle} ${g.modalityBadge} ${g.takeaway} ${g.referenceNote}`.toLowerCase();
+      const loc = getLocalizedVisualGuide(g, language);
+      const hay = `${g.title} ${g.subtitle} ${g.modalityBadge} ${g.takeaway} ${loc.title} ${loc.takeaway} ${g.referenceNote}`.toLowerCase();
       return hay.includes(q);
     });
-  }, [category, query]);
+  }, [category, language, query]);
 
   return (
     <main className="v2-page">
@@ -124,7 +126,7 @@ export function VisualGuidesPage() {
               <div style={{ display: 'flex', gap: '0.5rem' }}>
                 <button
                   className="primary-button"
-                  onClick={() => exportVisualGuidePng(modalGuide)}
+                  onClick={() => exportVisualGuidePng(getLocalizedVisualGuide(modalGuide, language), language)}
                   type="button"
                 >
                   <DownloadIcon size={14} />

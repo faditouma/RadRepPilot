@@ -5,9 +5,9 @@ export function Disclaimer() {
   const { text } = useI18n();
   return (
     <PageShell
-      eyebrow="Disclaimer"
-      title="Educational and Safety Disclaimer"
-      description="RadRepPilot is provided for educational and report-writing practice only."
+      eyebrow={text('Disclaimer')}
+      title={text('Educational and Safety Disclaimer')}
+      description={text('RadRepPilot is provided for educational and report-writing practice only.')}
     >
       <p>
         {text('It does not interpret medical images, establish diagnoses, recommend management, or replace clinical judgment, local protocols, or radiologist review.')}

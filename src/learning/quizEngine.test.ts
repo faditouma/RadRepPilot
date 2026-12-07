@@ -1,3 +1,5 @@
+import fs from 'node:fs';
+import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import rawCases from './xrayCases.json';
 import { answerIssues, evaluateCaseAnswers, generateReport, type QuizCase } from './quizEngine';
@@ -89,6 +91,13 @@ describe('client-side X-ray quiz engine', () => {
 
     const guideIds = new Set(visualGuides.map((g) => g.id));
     expect(visualGuides.length).toBe(12);
+
+    const guidesWithImages = visualGuides.filter((g) => Boolean(g.illustrationSrc));
+    expect(guidesWithImages.length).toBeGreaterThanOrEqual(9);
+    for (const g of guidesWithImages) {
+      const diskPath = path.resolve(process.cwd(), 'public', g.illustrationSrc!.replace(/^\.\//, ''));
+      expect(fs.existsSync(diskPath)).toBe(true);
+    }
 
     for (const study of cases) {
       expect(study.assets.length).toBeGreaterThan(0);

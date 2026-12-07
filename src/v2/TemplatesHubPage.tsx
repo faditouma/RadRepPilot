@@ -13,6 +13,7 @@ import { CopyButton } from '../components/radrep/RadRepComponents';
 import { buildFullReport } from '../radrep/reportLogic';
 import type { ModuleType, ReportSections, SavedDraft } from '../radrep/types';
 import { useI18n } from '../i18n/I18nContext';
+import { translateReportBlock } from '../learning/caseFrench';
 import { CheckCircleIcon, ClipboardCheckIcon, TemplateIcon } from './V2Icons';
 
 const DRAFT_STORAGE_KEY = 'radreppilot:drafts';
@@ -55,7 +56,7 @@ function ReportingPlaybookView({
   onSaveDraft: (report: ReportSections, structuredData: unknown, title?: string) => void;
   onSwitchToBuilder: () => void;
 }) {
-  const { clinicalText, text } = useI18n();
+  const { clinicalText, language, text } = useI18n();
 
   const scenarios = useMemo<WorkflowQuickFill[]>(() => {
     if (schema.quickFills && schema.quickFills.length > 0) return schema.quickFills;
@@ -93,8 +94,8 @@ function ReportingPlaybookView({
   }, [schema.moduleType, scenarios]);
 
   useEffect(() => {
-    setEditableReport(buildFullReport(generatedSections));
-  }, [generatedSections]);
+    setEditableReport(translateReportBlock(buildFullReport(generatedSections), language, clinicalText));
+  }, [clinicalText, generatedSections, language]);
 
   const teachingSections = useMemo(
     () =>
@@ -294,7 +295,7 @@ function ReportingPlaybookView({
 }
 
 export function TemplatesHubPage() {
-  const { clinicalText, text } = useI18n();
+  const { clinicalText, language, text } = useI18n();
   const [searchParams, setSearchParams] = useSearchParams();
   const initialTab = (searchParams.get('tab') as HubTab) || 'templates';
   const [activeTab, setActiveTab] = useState<HubTab>(
