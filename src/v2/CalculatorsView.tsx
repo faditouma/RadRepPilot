@@ -3,6 +3,7 @@ import { publicCalculatorRegistry } from '../data/calculatorRegistry';
 import type { CalculatorDefinition, CalculatorFieldDefinition, CalculatorValueMap } from '../radrep/types';
 import { CopyButton } from '../components/radrep/RadRepComponents';
 import { useI18n } from '../i18n/I18nContext';
+import { localizeCalculatorResult, translateCalculatorText } from './calculatorFrench';
 import { AlertTriangleIcon, CalculatorIcon, CheckCircleIcon } from './V2Icons';
 
 interface CalculatorsViewProps {
@@ -16,7 +17,8 @@ function getDefaultValues(calc: CalculatorDefinition): CalculatorValueMap {
 }
 
 export function CalculatorsView({ initialHelperId, onHelperOpened, onSaveText }: CalculatorsViewProps) {
-  const { clinicalText, text } = useI18n();
+  const { clinicalText, language, text } = useI18n();
+  const calcText = (value: string) => translateCalculatorText(value, language, clinicalText);
   const [search, setSearch] = useState('');
   const [selectedId, setSelectedId] = useState<string>(
     () => initialHelperId || publicCalculatorRegistry[0]?.id || '',
@@ -38,9 +40,11 @@ export function CalculatorsView({ initialHelperId, onHelperOpened, onSaveText }:
     const q = search.trim().toLowerCase();
     if (!q) return publicCalculatorRegistry;
     return publicCalculatorRegistry.filter((calc) =>
-      `${calc.name} ${calc.modality} ${calc.bodySystem} ${calc.description}`.toLowerCase().includes(q),
+      `${calc.name} ${calc.modality} ${calc.bodySystem} ${calc.description} ${translateCalculatorText(calc.name, language, clinicalText)} ${translateCalculatorText(calc.description, language, clinicalText)}`
+        .toLowerCase()
+        .includes(q),
     );
-  }, [search]);
+  }, [clinicalText, language, search]);
 
   const activeCalc = useMemo(
     () =>
@@ -53,9 +57,9 @@ export function CalculatorsView({ initialHelperId, onHelperOpened, onSaveText }:
   if (!activeCalc) return null;
 
   const currentValues = valuesById[activeCalc.id] ?? getDefaultValues(activeCalc);
-  const computed = activeCalc.compute ? activeCalc.compute(currentValues) : null;
-  const outputSentence =
-    editedSentences[activeCalc.id] ?? (computed?.sentence ? clinicalText(computed.sentence) : '');
+  const rawComputed = activeCalc.compute ? activeCalc.compute(currentValues) : null;
+  const computed = localizeCalculatorResult(activeCalc, currentValues, rawComputed, language, clinicalText);
+  const outputSentence = editedSentences[activeCalc.id] ?? computed?.sentence ?? '';
 
   function updateField(fieldId: string, nextValue: string | string[]) {
     setValuesById((prev) => ({
@@ -97,7 +101,7 @@ export function CalculatorsView({ initialHelperId, onHelperOpened, onSaveText }:
     if (field.type === 'lesion-tracker') {
       return (
         <div className="v2-calc-full" key={field.id}>
-          <span className="v2-group-label">{clinicalText(field.label)}</span>
+          <span className="v2-group-label">{calcText(field.label)}</span>
           <div className="v2-lesion-table">
             <div className="v2-lesion-row head">
               <span>{text('Target lesion')}</span>
@@ -108,7 +112,7 @@ export function CalculatorsView({ initialHelperId, onHelperOpened, onSaveText }:
               <div className="v2-lesion-row" key={num}>
                 <strong>#{num}</strong>
                 <input
-                  aria-label={`Lesion ${num} baseline mm`}
+                  aria-label={`${text('Target lesion')} ${num} · ${text('Baseline (mm)')}`}
                   inputMode="decimal"
                   onChange={(e) => updateField(`lesion${num}Baseline`, e.target.value)}
                   placeholder="mm"
@@ -116,7 +120,7 @@ export function CalculatorsView({ initialHelperId, onHelperOpened, onSaveText }:
                   value={String(currentValues[`lesion${num}Baseline`] ?? '')}
                 />
                 <input
-                  aria-label={`Lesion ${num} current mm`}
+                  aria-label={`${text('Target lesion')} ${num} · ${text('Current (mm)')}`}
                   inputMode="decimal"
                   onChange={(e) => updateField(`lesion${num}Current`, e.target.value)}
                   placeholder="mm"
@@ -134,7 +138,7 @@ export function CalculatorsView({ initialHelperId, onHelperOpened, onSaveText }:
       const selected = Array.isArray(currentValues[field.id]) ? (currentValues[field.id] as string[]) : [];
       return (
         <div className="v2-calc-full" key={field.id}>
-          <span className="v2-calc-label">{clinicalText(field.label)}</span>
+          <span className="v2-calc-label">{calcText(field.label)}</span>
           <div className="v2-calc-pill-grid">
             {(field.options ?? []).map((opt) => {
               const checked = selected.includes(opt.value);
@@ -149,7 +153,7 @@ export function CalculatorsView({ initialHelperId, onHelperOpened, onSaveText }:
                   <span className="v2-calc-box" aria-hidden="true">
                     {checked ? '✓' : ''}
                   </span>
-                  <span>{clinicalText(opt.label)}</span>
+                  <span>{calcText(opt.label)}</span>
                 </button>
               );
             })}
@@ -161,14 +165,14 @@ export function CalculatorsView({ initialHelperId, onHelperOpened, onSaveText }:
     if (field.type === 'select') {
       return (
         <label className="v2-calc-field" key={field.id}>
-          <span>{clinicalText(field.label)}</span>
+          <span>{calcText(field.label)}</span>
           <select
             onChange={(e) => updateField(field.id, e.target.value)}
             value={String(currentValues[field.id] ?? '')}
           >
             {(field.options ?? []).map((opt) => (
               <option key={opt.value} value={opt.value}>
-                {clinicalText(opt.label)}
+                {calcText(opt.label)}
               </option>
             ))}
           </select>
@@ -178,11 +182,11 @@ export function CalculatorsView({ initialHelperId, onHelperOpened, onSaveText }:
 
     return (
       <label className="v2-calc-field" key={field.id}>
-        <span>{clinicalText(field.label)}</span>
+        <span>{calcText(field.label)}</span>
         <input
           inputMode={field.type === 'number' ? 'decimal' : 'text'}
           onChange={(e) => updateField(field.id, e.target.value)}
-          placeholder={field.placeholder ? clinicalText(field.placeholder) : undefined}
+          placeholder={field.placeholder ? calcText(field.placeholder) : undefined}
           type={field.type === 'number' ? 'number' : 'text'}
           value={String(currentValues[field.id] ?? '')}
         />
@@ -212,9 +216,9 @@ export function CalculatorsView({ initialHelperId, onHelperOpened, onSaveText }:
               onClick={() => setSelectedId(calc.id)}
               type="button"
             >
-              <strong>{clinicalText(calc.name)}</strong>
+              <strong>{calcText(calc.name)}</strong>
               <small>
-                {clinicalText(calc.modality)} · {clinicalText(calc.bodySystem)}
+                {calcText(calc.modality)} · {calcText(calc.bodySystem)}
               </small>
             </button>
           ))}
@@ -229,9 +233,9 @@ export function CalculatorsView({ initialHelperId, onHelperOpened, onSaveText }:
             </span>
             <div>
               <span className="v2-group-label" style={{ marginBottom: 2 }}>
-                {clinicalText(activeCalc.modality)} · {clinicalText(activeCalc.bodySystem)}
+                {calcText(activeCalc.modality)} · {calcText(activeCalc.bodySystem)}
               </span>
-              <h2>{clinicalText(activeCalc.name)}</h2>
+              <h2>{calcText(activeCalc.name)}</h2>
             </div>
           </div>
           <button className="v2-disclosure-btn" onClick={resetActive} type="button">
@@ -239,12 +243,12 @@ export function CalculatorsView({ initialHelperId, onHelperOpened, onSaveText }:
           </button>
         </div>
 
-        <p style={{ margin: 0, fontSize: '0.9rem', color: '#475569' }}>{clinicalText(activeCalc.description)}</p>
+        <p style={{ margin: 0, fontSize: '0.9rem', color: '#475569' }}>{calcText(activeCalc.description)}</p>
 
         {activeCalc.applicabilityWarning ? (
           <div className="v2-not-indicated-box">
             <AlertTriangleIcon size={16} style={{ flexShrink: 0, marginTop: 2, color: '#b45309' }} />
-            <span>{clinicalText(activeCalc.applicabilityWarning)}</span>
+            <span>{calcText(activeCalc.applicabilityWarning)}</span>
           </div>
         ) : null}
 
@@ -259,14 +263,19 @@ export function CalculatorsView({ initialHelperId, onHelperOpened, onSaveText }:
                 </span>
                 <div className="v2-calc-summary">
                   <CheckCircleIcon size={18} style={{ color: '#15803d', flexShrink: 0 }} />
-                  <strong>{clinicalText(computed.summary)}</strong>
+                  <strong>{computed.summary}</strong>
                 </div>
               </div>
               <div style={{ display: 'flex', gap: '0.45rem', flexWrap: 'wrap' }}>
                 <CopyButton className="primary-button" label={text('Copy')} text={outputSentence} />
                 <button
                   className="v2-disclosure-btn"
-                  onClick={() => onSaveText(activeCalc.name, outputSentence, { calculatorId: activeCalc.id, values: currentValues })}
+                  onClick={() =>
+                    onSaveText(calcText(activeCalc.name), outputSentence, {
+                      calculatorId: activeCalc.id,
+                      values: currentValues,
+                    })
+                  }
                   type="button"
                 >
                   {text('Save Draft')}
@@ -277,7 +286,7 @@ export function CalculatorsView({ initialHelperId, onHelperOpened, onSaveText }:
             {computed.warning ? (
               <div className="v2-calc-warn">
                 <AlertTriangleIcon size={15} style={{ flexShrink: 0 }} />
-                <span>{clinicalText(computed.warning)}</span>
+                <span>{computed.warning}</span>
               </div>
             ) : null}
 

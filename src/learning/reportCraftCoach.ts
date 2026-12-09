@@ -55,6 +55,12 @@ const PERTINENT_NEGATIVE_REGEX =
 const CLOSED_LOOP_STAT_REGEX =
   /\b(?:stat|urgent(?:ly)?|emergent(?:ly)?|immediate(?:ly)?|critical\s+(?:result|finding|communication)|direct(?:ly)?\s+(?:communicated|notified|called|discussed|escalat)|communicated\s+to|notified\s+(?:the\s+)?(?:ed|emergency|surgery|surgical|neurosurgery|icu|team|clinician|attending)|paged|called\s+(?:the\s+)?(?:ed|team|surgeon|clinician)|pert\s+activation|resultat\s+critique|appel\s+(?:stat|direct|urgent|immediat)|communique\s+directement|communication\s+(?:directe|urgente|immediate)|avise|urgence\s+(?:chirurgicale|neurochirurgicale|vasculaire|vitale)|immediatement|sans\s+delai|en\s+urgence)\b/i;
 
+const NEGATED_URGENCY_REGEX =
+  /\b(?:no|without|neither|aucun[e]?|sans|pas\s+d[e'])\s+(?:acute\s+|significant\s+)?(?:(?:stat|urgent(?:ly)?|emergent(?:ly)?|immediate|critical|anomalie\s+urgente|urgence)(?:\s*(?:,|\/|or|nor|and|ou|ni|et)\s*(?:stat|urgent(?:ly)?|emergent(?:ly)?|immediate|critical|anomalie\s+urgente|urgence))*)\b/gi;
+
+const NON_ACTIONABLE_IMPRESSION_REGEX =
+  /^(?:\[.*\]|(?:please\s+)?see\s+(?:the\s+)?(?:findings(?:\s+above)?|above|body|report)\.?|voir\s+(?:ci-dessus|les\s+constatations(?:\s+ci-dessus)?|constatations|rapport)\.?|pending\.?|none\.?|n\/a\.?)$/i;
+
 export function isUrgentCase(study: QuizCase): boolean {
   if (NON_URGENT_CASE_IDS.has(study.id)) return false;
   if (study.criticalErrors && study.criticalErrors.length > 0) return true;
@@ -86,10 +92,10 @@ export function evaluateReportCraft(
 
   // 1. Actionable Impression First / Clear Primary Takeaway
   const hasActionableImpression =
-    impressionText.length >= 12 &&
-    impressionWords >= 3 &&
+    impressionText.length >= 10 &&
+    impressionWords >= 2 &&
     impressionWords <= 110 &&
-    !/^\[.*\]$/.test(impressionText);
+    !NON_ACTIONABLE_IMPRESSION_REGEX.test(impressionText);
 
   const impressionCheck: ReportCraftCheck = {
     id: 'actionable-impression',
@@ -159,7 +165,8 @@ export function evaluateReportCraft(
         : 'Not required on a routine/normal study — reserving STAT alerts for true critical findings prevents alarm fatigue.',
     };
   } else {
-    const hasStatWording = CLOSED_LOOP_STAT_REGEX.test(normalized);
+    const statAuditText = normalized.replace(NEGATED_URGENCY_REGEX, ' ');
+    const hasStatWording = CLOSED_LOOP_STAT_REGEX.test(statAuditText);
     statCheck = {
       id: 'closed-loop-stat',
       title: isFr ? 'Communication STAT en boucle fermée' : 'Closed-Loop STAT Communication Wording',

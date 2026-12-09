@@ -29,7 +29,7 @@ export interface LocalizedTeachingCallout {
 
 export const CASE_TEACHING_META: Record<string, CaseTeachingMeta> = {
   'ct-001': {
-    keySliceIndex: 11,
+    keySliceIndex: 6,
     keySliceLabelEn: 'Main PA Bifurcation (Saddle Thrombus)',
     keySliceLabelFr: 'Bifurcation de l’AP (thrombus en selle)',
     keyFindingsEn: [
@@ -50,12 +50,12 @@ export const CASE_TEACHING_META: Record<string, CaseTeachingMeta> = {
       'Pertinence clinique canadienne : appliquer PERC / Wells et D-dimères ajustés à l’âge avant l’angio-TDM; si positive, un rapport VD/VG > 1,0 signale une surcharge droite.',
   },
   'ct-002': {
-    keySliceIndex: 14,
-    keySliceLabelEn: 'Horseshoe Kidney Isthmus (Anterior to Aorta)',
-    keySliceLabelFr: 'Isthme du rein en fer à cheval (pré-aortique)',
-    secondarySliceIndex: 22,
-    secondarySliceLabelEn: 'RLQ Dilated Appendix & Stranding',
-    secondarySliceLabelFr: 'Appendice dilaté et infiltration en FID',
+    keySliceIndex: 5,
+    keySliceLabelEn: 'RLQ Dilated Appendix & Stranding',
+    keySliceLabelFr: 'Appendice dilaté et infiltration en FID',
+    secondarySliceIndex: 14,
+    secondarySliceLabelEn: 'Horseshoe Kidney Isthmus (Anterior to Aorta)',
+    secondarySliceLabelFr: 'Isthme du rein en fer à cheval (pré-aortique)',
     keyFindingsEn: [
       'Dilated, thick-walled fluid-filled appendix in the RLQ with surrounding inflammatory fat stranding.',
       'Satisfaction-of-Search catch: fused lower-pole renal parenchymal isthmus crossing anterior to the abdominal aorta (horseshoe kidney).',

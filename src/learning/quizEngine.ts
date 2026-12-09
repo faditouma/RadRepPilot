@@ -129,9 +129,13 @@ export interface StoredCaseAttempt {
 
 const PROGRESS_STORAGE_KEY = 'radreppilot:xray-practice-v1';
 
-export function generateReport(study: QuizCase, answers: Answers): string {
+export function generateReport(
+  study: QuizCase,
+  answers: Answers,
+  indicationOverride?: string,
+): string {
   const sections: ReportSections = {
-    indication: study.context,
+    indication: indicationOverride ?? study.context,
     technique: '',
     findings: '',
     impression: '',

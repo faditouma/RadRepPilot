@@ -1,4 +1,5 @@
 import type { InterfaceLanguage } from '../i18n/I18nContext';
+import { caseLibraryStringsFr } from './caseFrenchLibrary';
 
 export const caseTitlesFr: Record<string, string> = {
   'ct-001': 'Angio-TDM thoracique · Dyspnée aiguë et tachycardie',
@@ -122,8 +123,8 @@ export const caseStringsFr: Record<string, string> = {
   'Thrombus is isolated to the right lobar pulmonary artery.':
     'Thrombus isolé à l’artère pulmonaire lobaire droite.',
   'No intraluminal filling defect.': 'Aucun défaut de remplissage endoluminal.',
-  'Acute large saddle pulmonary embolism with bilateral central extension. Correlate clinically for hemodynamic instability and right-heart strain; urgent direct communication with the treating team is indicated.':
-    'Volumineuse embolie pulmonaire aiguë en selle à extension centrale bilatérale. Corréler cliniquement pour instabilité hémodynamique et surcharge du VD; communication directe urgente avec l’équipe traitante indiquée.',
+  'Acute large saddle pulmonary embolism with bilateral central extension. Assess hemodynamic stability and right-heart strain; urgent direct communication with the treating team is indicated.':
+    'Volumineuse embolie pulmonaire aiguë en selle à extension centrale bilatérale. Évaluer la stabilité hémodynamique et la surcharge du VD; communication directe urgente avec l’équipe traitante indiquée.',
   'Incidental non-urgent finding.': 'Constatation fortuite non urgente.',
   'No acute pulmonary embolism.': 'Aucune embolie pulmonaire aiguë.',
 
@@ -161,10 +162,10 @@ export const caseStringsFr: Record<string, string> = {
     'Rein en fer à cheval fortuit avec isthme parenchymateux pré-aortique.',
   'Missed acute appendicitis in a symptomatic RLQ pain patient.':
     'Appendicite aiguë manquée chez un patient présentant une douleur aiguë en FID.',
-  'Scroll inferiorly into the right iliac fossa (slices 17–26) to trace the cecum and dilated thick-walled appendix with fat stranding.':
-    'Défilez vers le bas dans la fosse iliaque droite (coupes 17–26) pour suivre le cæcum et l’appendice dilaté à paroi épaissie.',
-  'Do NOT stop scrolling once you spot appendicitis! Scroll back up to the mid-abdomen (slices 6–14) and inspect the kidneys anterior to the aorta.':
-    'Ne vous arrêtez PAS dès l’appendicite repérée ! Remontez à l’étage médio-abdominal (coupes 6–14) pour examiner les reins devant l’aorte.',
+  'Scroll through the pelvis and right iliac fossa (slices 3–8) to trace the cecum and dilated thick-walled appendix with periappendiceal fat stranding.':
+    'Défilez dans le pelvis et la fosse iliaque droite (coupes 3 à 8) pour suivre le cæcum et l’appendice dilaté à paroi épaissie avec infiltration péri-appendiculaire.',
+  'Do NOT stop scrolling once you spot appendicitis! Scroll superiorly into the mid-abdomen (slices 13–17) and inspect the kidneys anterior to the aorta.':
+    'Ne vous arrêtez PAS dès l’appendicite repérée ! Remontez à l’étage médio-abdominal (coupes 13 à 17) pour examiner les reins devant l’aorte.',
   'Notice the renal parenchyma crossing the midline anterior to the abdominal aorta — classic horseshoe kidney (important to document prior to any abdominal/pelvic surgery!).':
     'Observez l’isthme parenchymateux rénal franchissant la ligne médiane devant l’aorte — rein en fer à cheval classique (essentiel avant toute chirurgie abdominale !).',
   'Contrast-enhanced CT of the abdomen and pelvis (axial stack).':
@@ -370,6 +371,7 @@ export const caseStringsFr: Record<string, string> = {
     'Choisissez soit une observation positive, soit une réponse exclusive (aucun / incertain / non évaluable).',
   'Unsupported clinical certainty: the supplied image alone does not establish clinically confirmed tension physiology without hemodynamic correlation.':
     'Certitude clinique non étayée : l’image seule ne permet pas d’affirmer un pneumothorax sous tension sans corrélation hémodynamique.',
+  ...caseLibraryStringsFr,
 };
 
 export function getLocalizedCaseTitle(caseId: string, fallbackTitle: string, language: InterfaceLanguage): string {

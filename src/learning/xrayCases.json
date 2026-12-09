@@ -72,7 +72,7 @@
           {
             "id": "urgent_pe",
             "label": "Acute bilateral saddle pulmonary embolism — assess for right-heart strain & urgent clinical communication",
-            "sentence": "Acute large saddle pulmonary embolism with bilateral central extension. Correlate clinically for hemodynamic instability and right-heart strain; urgent direct communication with the treating team is indicated."
+            "sentence": "Acute large saddle pulmonary embolism with bilateral central extension. Assess hemodynamic stability and right-heart strain; urgent direct communication with the treating team is indicated."
           },
           {
             "id": "routine",
@@ -282,8 +282,8 @@
       }
     ],
     "hints": [
-      "Scroll inferiorly into the right iliac fossa (slices 17–26) to trace the cecum and dilated thick-walled appendix with fat stranding.",
-      "Do NOT stop scrolling once you spot appendicitis! Scroll back up to the mid-abdomen (slices 6–14) and inspect the kidneys anterior to the aorta.",
+      "Scroll through the pelvis and right iliac fossa (slices 3–8) to trace the cecum and dilated thick-walled appendix with periappendiceal fat stranding.",
+      "Do NOT stop scrolling once you spot appendicitis! Scroll superiorly into the mid-abdomen (slices 13–17) and inspect the kidneys anterior to the aorta.",
       "Notice the renal parenchyma crossing the midline anterior to the abdominal aorta — classic horseshoe kidney (important to document prior to any abdominal/pelvic surgery!)."
     ],
     "assets": [
@@ -1723,7 +1723,7 @@
           {
             "id": "lusoria_imp",
             "label": "Aberrant right subclavian artery (arteria lusoria) — correlate clinically with dysphagia lusoria / prior to mediastinal procedures",
-            "sentence": "Aberrant right subclavian artery (arteria lusoria) coursing retroesophageally from a left aortic arch. Correlate clinically for dysphagia lusoria and note prior to esophageal/tracheal instrumentation or subclavian catheterization."
+            "sentence": "Aberrant right subclavian artery (arteria lusoria) coursing retroesophageally from a left aortic arch. Evaluate for dysphagia lusoria and note prior to esophageal/tracheal instrumentation or subclavian catheterization."
           },
           {
             "id": "emergent_rupture",
@@ -4003,7 +4003,7 @@
     "referenceDraft": {
       "technique": "Grayscale longitudinal ultrasound of the right kidney.",
       "findings": "Moderate right hydronephrosis with interconnected anechoic dilation of the renal pelvis and multiple calyces. Renal cortex remains preserved. Contralateral kidney and urinary bladder require full-study review.",
-      "impression": "Moderate right hydronephrosis, concerning for urinary tract obstruction. Correlate clinically for fever/infection (obstructed pyelonephritis requires urgent decompression) and consider non-contrast CT KUB to identify the level and cause of obstruction."
+      "impression": "Moderate right hydronephrosis, concerning for urinary tract obstruction. Assess immediately for fever or urosepsis (obstructed pyelonephritis requires urgent decompression) and consider non-contrast CT KUB to identify the level and cause of obstruction."
     },
     "sourceDiagnosis": "Moderate right hydronephrosis",
     "sourceFindings": [

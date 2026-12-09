@@ -783,6 +783,10 @@ const frenchText: Record<string, string> = {
   'On-Call Pitfall': 'Piège de garde',
   'Previous slice': 'Coupe précédente',
   'Next slice': 'Coupe suivante',
+  Caught: 'Repéré ✓',
+  Missed: 'Manqué',
+  'Normal ✓': 'Normal ✓',
+  Overcalled: 'Sur-appel',
 };
 
 export function translateInterfaceText(english: string, language: InterfaceLanguage): string {

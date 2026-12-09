@@ -34,6 +34,7 @@ export function RadiographViewer({
   const caseLabel = (str: string) => translateCaseText(str, language, clinicalText);
   const box = useRef<HTMLDivElement>(null);
   const drag = useRef<{ x: number; y: number; px: number; py: number } | null>(null);
+  const pendingJumpSliceRef = useRef<number | null>(null);
   const [view, setView] = useState(0);
   const [sliceIndex, setSliceIndex] = useState(0);
   const [cinePlaying, setCinePlaying] = useState(false);
@@ -85,7 +86,13 @@ export function RadiographViewer({
   }, [canRevealTeaching]);
 
   useEffect(() => {
-    const startSlice = slices ? Math.max(0, Math.floor(slices.length * 0.25)) : 0;
+    const pendingTarget = pendingJumpSliceRef.current;
+    pendingJumpSliceRef.current = null;
+    const defaultStart = slices ? Math.max(0, Math.floor(slices.length * 0.25)) : 0;
+    const startSlice =
+      slices && pendingTarget !== null
+        ? Math.max(0, Math.min(slices.length - 1, pendingTarget))
+        : defaultStart;
     setSliceIndex(startSlice);
     setCinePlaying(false);
     setScale(1);
@@ -94,40 +101,38 @@ export function RadiographViewer({
     setError(false);
   }, [view, study.id]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  // Allow external "Jump to Key Slice" triggers from Step 3 Attending Review
+  // Allow external "Jump to Key Slice" triggers from Step 3 Attending Review (even from view !== 0)
   useEffect(() => {
-    if (!jumpRequest || !isStack) return;
-    setView(0);
+    if (!jumpRequest) return;
+    const primarySlices = study.assets[0]?.slices;
+    if (!primarySlices || primarySlices.length <= 1) return;
+    const clamped = Math.max(0, Math.min(primarySlices.length - 1, jumpRequest.sliceIndex));
     setCinePlaying(false);
-    setSliceIndex(Math.max(0, Math.min(totalSlices - 1, jumpRequest.sliceIndex)));
-  }, [jumpRequest, isStack, totalSlices]);
+    if (view !== 0) {
+      pendingJumpSliceRef.current = clamped;
+      setView(0);
+    } else {
+      setSliceIndex(clamped);
+    }
+  }, [jumpRequest, study.assets]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  // Preload neighboring stack slices for smooth mouse-wheel scrolling
+  // Gentle neighboring slice preload (-2 to +3) to avoid Wikimedia HTTP 429 burst throttling
   useEffect(() => {
     if (!slices || typeof Image === 'undefined') return;
     const indices: number[] = [];
-    for (let offset = -4; offset <= 6; offset += 1) {
+    for (let offset = -2; offset <= 3; offset += 1) {
+      if (offset === 0) continue;
       const idx = sliceIndex + offset;
       if (idx >= 0 && idx < slices.length) indices.push(idx);
+    }
+    if (canRevealTeaching && keySliceIndex !== undefined && !indices.includes(keySliceIndex)) {
+      indices.push(keySliceIndex);
     }
     indices.forEach((idx) => {
       const img = new Image();
       img.src = slices[idx];
     });
-  }, [sliceIndex, slices]);
-
-  // Background warm-up of all slices when a stack case opens
-  useEffect(() => {
-    if (!slices || typeof Image === 'undefined') return;
-    const preloads = slices.map((url) => {
-      const img = new Image();
-      img.src = url;
-      return img;
-    });
-    return () => {
-      preloads.length = 0;
-    };
-  }, [slices]);
+  }, [canRevealTeaching, keySliceIndex, sliceIndex, slices]);
 
   // Cine loop timer
   useEffect(() => {

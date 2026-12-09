@@ -11,6 +11,9 @@ export interface NightFloatWorklistItem {
   blindedTitleFr: string;
   orderHintEn: string;
   orderHintFr: string;
+  diagnosisFr: string;
+  /** Neutral blinded Step 1 question prompts used while the case is unsubmitted in Night-Float mode. */
+  blindedQuestionLabels?: Record<string, { en: string; fr: string }>;
   /** Checks whether the learner caught the primary emergency (for emergency cases). */
   isPrimaryCaught?: (answers: Answers) => boolean;
   /** Checks whether the learner correctly called a true normal study normal without overcall. */
@@ -76,34 +79,57 @@ export const NIGHT_FLOAT_WORKLIST: NightFloatWorklistItem[] = [
     slotNumber: 1,
     priority: 'STAT',
     category: 'emergency',
-    blindedTitleEn: 'STAT #1 · CTPA Chest',
-    blindedTitleFr: 'STAT n° 1 · Angio-TDM thoracique',
+    blindedTitleEn: 'ON-CALL #1 · CTPA Chest',
+    blindedTitleFr: 'GARDE n° 1 · Angio-TDM thoracique',
     orderHintEn: 'Acute dyspnea, pleuritic chest pain & tachycardia',
     orderHintFr: 'Dyspnée aiguë, douleur pleurale et tachycardie',
+    diagnosisFr: 'Embolie pulmonaire en selle',
     isPrimaryCaught: (a) => a.pe_status === 'saddle_pe',
   },
   {
     caseId: 'ct-002',
     slotNumber: 2,
-    priority: 'STAT',
+    priority: 'URGENT',
     category: 'emergency',
     hasSatisfactionOfSearch: true,
-    blindedTitleEn: 'STAT #2 · CT Abdomen / Pelvis (+C)',
-    blindedTitleFr: 'STAT n° 2 · TDM abdomen / pelvis (+C)',
+    blindedTitleEn: 'ON-CALL #2 · CT Abdomen / Pelvis (+C)',
+    blindedTitleFr: 'GARDE n° 2 · TDM abdomen / pelvis (+C)',
     orderHintEn: 'Acute RLQ pain, low-grade fever & leukocytosis',
     orderHintFr: 'Douleur aiguë en FID, fébricule et leucocytose',
+    diagnosisFr: 'Appendicite aiguë avec rein en fer à cheval fortuit',
+    blindedQuestionLabels: {
+      rlq: {
+        en: 'Evaluate the right lower quadrant:',
+        fr: 'Évaluez la fosse iliaque droite :',
+      },
+      incidental_renal: {
+        en: 'Full-volume survey: Evaluate the kidneys and retroperitoneum:',
+        fr: 'Revue complète du volume : évaluez les reins et le rétropéritoine :',
+      },
+      impression: {
+        en: 'Select your final Impression:',
+        fr: 'Choisissez votre conclusion finale :',
+      },
+    },
     isPrimaryCaught: (a) => a.rlq === 'appendicitis',
     isSecondaryCaught: (a) => a.incidental_renal === 'horseshoe_kidney' && a.impression === 'both',
   },
   {
     caseId: 'ct-011',
     slotNumber: 3,
-    priority: 'URGENT',
+    priority: 'STAT',
     category: 'normal_control',
     blindedTitleEn: 'ON-CALL #3 · CT Abdomen / Pelvis (+C)',
     blindedTitleFr: 'GARDE n° 3 · TDM abdomen / pelvis (+C)',
-    orderHintEn: 'Non-specific diffuse abdominal pain, normal labs',
-    orderHintFr: 'Douleur abdominale diffuse aspécifique, bilans normaux',
+    orderHintEn: 'ED STAT request: diffuse abdominal pain, rule out acute surgical pathology',
+    orderHintFr: 'Demande STAT urgence : douleur abdominale diffuse, éliminer une urgence chirurgicale',
+    diagnosisFr: 'TDM abdomino-pelvienne normale (témoin normal)',
+    blindedQuestionLabels: {
+      impression: {
+        en: 'Select your final Impression:',
+        fr: 'Choisissez votre conclusion finale :',
+      },
+    },
     isNormalPreserved: (a) => a.overall_call === 'normal_abdomen' && a.impression === 'normal_imp',
   },
   {
@@ -115,6 +141,7 @@ export const NIGHT_FLOAT_WORKLIST: NightFloatWorklistItem[] = [
     blindedTitleFr: 'GARDE n° 4 · Radiographie thoracique (PA et profil)',
     orderHintEn: 'Post-incident chest pain evaluation in ED',
     orderHintFr: 'Évaluation de douleur thoracique post-incident à l’urgence',
+    diagnosisFr: 'Radiographie thoracique normale (témoin normal)',
     isNormalPreserved: (a) => a.finding === 'no_injury' && a.impression === 'no_injury',
   },
   {
@@ -122,10 +149,21 @@ export const NIGHT_FLOAT_WORKLIST: NightFloatWorklistItem[] = [
     slotNumber: 5,
     priority: 'STAT',
     category: 'emergency',
-    blindedTitleEn: 'STAT #5 · CT Abdomen / Pelvis',
-    blindedTitleFr: 'STAT n° 5 · TDM abdomen / pelvis',
+    blindedTitleEn: 'ON-CALL #5 · CT Abdomen / Pelvis',
+    blindedTitleFr: 'GARDE n° 5 · TDM abdomen / pelvis',
     orderHintEn: 'Marked abdominal distension & obstipation',
     orderHintFr: 'Distension abdominale majeure et arrêt des matières',
+    diagnosisFr: 'Volvulus du sigmoïde',
+    blindedQuestionLabels: {
+      primary_dx: {
+        en: 'What primary bowel abnormality is demonstrated on this coronal stack?',
+        fr: 'Quelle anomalie digestive principale observez-vous sur cette série coronale ?',
+      },
+      vascular_sign: {
+        en: 'Which secondary sign dictates surgical / ischemia urgency?',
+        fr: 'Quel signe secondaire dicte l’urgence chirurgicale ou ischémique ?',
+      },
+    },
     isPrimaryCaught: (a) => a.primary_dx === 'sigmoid_volvulus',
   },
 ];
@@ -140,6 +178,17 @@ export function getBlindedWorklistTitle(item: NightFloatWorklistItem, language: 
 
 export function getBlindedWorklistHint(item: NightFloatWorklistItem, language: InterfaceLanguage): string {
   return language === 'fr' ? item.orderHintFr : item.orderHintEn;
+}
+
+export function getBlindedQuestionLabel(
+  item: NightFloatWorklistItem | undefined,
+  questionId: string,
+  fallbackLabel: string,
+  language: InterfaceLanguage,
+): string {
+  const override = item?.blindedQuestionLabels?.[questionId];
+  if (!override) return fallbackLabel;
+  return language === 'fr' ? override.fr : override.en;
 }
 
 export function evaluateNightFloatShift(
@@ -173,7 +222,7 @@ export function evaluateNightFloatShift(
       caseId: item.caseId,
       slotNumber: item.slotNumber,
       labelEn: `${item.blindedTitleEn} — ${diag}`,
-      labelFr: `${item.blindedTitleFr} — ${diag}`,
+      labelFr: `${item.blindedTitleFr} — ${item.diagnosisFr}`,
       status: caught ? ('caught' as const) : ('missed' as const),
     };
   });
@@ -216,21 +265,21 @@ export function evaluateNightFloatShift(
 
   const sosSummaryEn =
     sosStatus === 'pending'
-      ? 'Sign STAT #2 to test full-volume search discipline beyond the first obvious finding.'
+      ? 'Sign ON-CALL #2 to test full-volume search discipline beyond the first obvious finding.'
       : sosStatus === 'caught'
         ? 'Caught both acute appendicitis AND the incidental horseshoe kidney before signing.'
         : sosPrimary
           ? 'Identified acute appendicitis, but missed the incidental horseshoe kidney (classic satisfaction of search).'
-          : 'Review STAT #2 carefully — both primary RLQ pathology and renal anatomy were missed.';
+          : 'Review ON-CALL #2 carefully — both primary RLQ pathology and renal anatomy were missed.';
 
   const sosSummaryFr =
     sosStatus === 'pending'
-      ? 'Signez le cas STAT n° 2 pour évaluer la discipline d’analyse complète au-delà de la première anomalie.'
+      ? 'Signez le cas GARDE n° 2 pour évaluer la discipline d’analyse complète au-delà de la première anomalie.'
       : sosStatus === 'caught'
         ? 'Appendicite aiguë ET rein en fer à cheval fortuit tous deux repérés avant validation.'
         : sosPrimary
           ? 'Appendicite aiguë reconnue, mais rein en fer à cheval fortuit manqué (piège classique de satisfaction de recherche).'
-          : 'Révisez attentivement STAT n° 2 — l’anomalie principale en FID et l’anatomie rénale ont été manquées.';
+          : 'Révisez attentivement GARDE n° 2 — l’anomalie principale en FID et l’anatomie rénale ont été manquées.';
 
   const allSigned = completedCount === NIGHT_FLOAT_WORKLIST.length;
 

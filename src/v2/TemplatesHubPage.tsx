@@ -232,7 +232,7 @@ function ReportingPlaybookView({
                     onSaveDraft(
                       { ...generatedSections, findings: editableReport },
                       { scenario: activeScenario?.id },
-                      `${schema.shortTitle} · ${activeScenario?.label ?? 'Draft'}`,
+                      `${clinicalText(schema.shortTitle)} · ${clinicalText(activeScenario?.label ?? 'Draft')}`,
                     )
                   }
                   type="button"
@@ -340,9 +340,11 @@ export function TemplatesHubPage() {
       const matchesMod = modalityFilter === 'All' || item.modality === modalityFilter;
       if (!matchesMod) return false;
       if (!q) return true;
-      return `${item.title} ${item.description} ${item.modality} ${item.bodySystem}`.toLowerCase().includes(q);
+      return `${item.title} ${item.description} ${item.modality} ${item.bodySystem} ${clinicalText(item.title)} ${clinicalText(item.description)} ${clinicalText(item.modality)} ${clinicalText(item.bodySystem)}`
+        .toLowerCase()
+        .includes(q);
     });
-  }, [allTemplates, modalityFilter, search]);
+  }, [allTemplates, clinicalText, modalityFilter, search]);
 
   function switchTab(next: HubTab) {
     setActiveTab(next);

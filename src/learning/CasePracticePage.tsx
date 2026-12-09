@@ -16,6 +16,7 @@ import {
 } from './quizEngine';
 import {
   evaluateNightFloatShift,
+  getBlindedQuestionLabel,
   getBlindedWorklistHint,
   getBlindedWorklistTitle,
   getNightFloatItem,
@@ -206,11 +207,17 @@ export function CasePracticePage() {
     [nightFloatProgress],
   );
 
+  const blindedIndication =
+    studioMode === 'night-float' && activeWorklistItem && !feedback
+      ? getBlindedWorklistHint(activeWorklistItem, language)
+      : undefined;
+
   // Sync saved state when switching active case OR mode
   useEffect(() => {
     if (!activeCase) return;
     const saved =
       studioMode === 'night-float' ? nightFloatProgress[activeCase.id] : progress[activeCase.id];
+    const worklistItem = studioMode === 'night-float' ? getNightFloatItem(activeCase.id) : undefined;
     if (saved) {
       setAnswers(saved.answers);
       setReportDraft(saved.editedReport);
@@ -222,7 +229,8 @@ export function CasePracticePage() {
       }
     } else {
       setAnswers({});
-      setReportDraft(translateReportBlock(generateReport(activeCase, {}), language, clinicalText));
+      const initialInd = worklistItem ? getBlindedWorklistHint(worklistItem, language) : undefined;
+      setReportDraft(translateReportBlock(generateReport(activeCase, {}, initialInd), language, clinicalText));
       setReportEdited(false);
       setFeedback(null);
     }
@@ -234,8 +242,10 @@ export function CasePracticePage() {
 
   useEffect(() => {
     if (!activeCase || reportEdited) return;
-    setReportDraft(translateReportBlock(generateReport(activeCase, answers), language, clinicalText));
-  }, [activeCase, answers, clinicalText, language, reportEdited]);
+    setReportDraft(
+      translateReportBlock(generateReport(activeCase, answers, blindedIndication), language, clinicalText),
+    );
+  }, [activeCase, answers, blindedIndication, clinicalText, language, reportEdited]);
 
   const linkedGuide = useMemo(
     () => (activeCase?.visualGuideId ? visualGuides.find((g) => g.id === activeCase.visualGuideId) ?? null : null),
@@ -364,7 +374,11 @@ export function CasePracticePage() {
       setProgress(updated);
     }
     setAnswers({});
-    setReportDraft(translateReportBlock(generateReport(activeCase, {}), language, clinicalText));
+    const resetInd =
+      studioMode === 'night-float' && activeWorklistItem
+        ? getBlindedWorklistHint(activeWorklistItem, language)
+        : undefined;
+    setReportDraft(translateReportBlock(generateReport(activeCase, {}, resetInd), language, clinicalText));
     setReportEdited(false);
     setFeedback(null);
     setHintsShown(0);
@@ -378,7 +392,8 @@ export function CasePracticePage() {
     setAnswers({});
     const firstCase = caseById.get(NIGHT_FLOAT_WORKLIST[0].caseId);
     if (firstCase) {
-      setReportDraft(translateReportBlock(generateReport(firstCase, {}), language, clinicalText));
+      const firstInd = getBlindedWorklistHint(NIGHT_FLOAT_WORKLIST[0], language);
+      setReportDraft(translateReportBlock(generateReport(firstCase, {}, firstInd), language, clinicalText));
     }
     setReportEdited(false);
     setFeedback(null);
@@ -548,9 +563,20 @@ export function CasePracticePage() {
           <div className="lrn-nf-worklist" role="list" aria-label={text('Blinded Night-Float worklist')}>
             {NIGHT_FLOAT_WORKLIST.map((item) => {
               const isSelected = item.caseId === activeCase.id;
-              const signed = Boolean(nightFloatProgress[item.caseId]);
+              const signedAttempt = nightFloatProgress[item.caseId];
+              const signed = Boolean(signedAttempt);
               const study = caseById.get(item.caseId);
               const sliceCount = study?.assets[0]?.slices?.length ?? 0;
+              let signedLabel = text('Pending');
+              if (signed && signedAttempt) {
+                if (item.category === 'emergency') {
+                  signedLabel = item.isPrimaryCaught?.(signedAttempt.answers) ? text('Caught') : text('Missed');
+                } else {
+                  signedLabel = item.isNormalPreserved?.(signedAttempt.answers)
+                    ? text('Normal ✓')
+                    : text('Overcalled');
+                }
+              }
               return (
                 <button
                   className={`lrn-nf-row ${isSelected ? 'active' : ''} ${signed ? 'signed' : ''}`}
@@ -560,9 +586,7 @@ export function CasePracticePage() {
                 >
                   <div className="lrn-nf-row-top">
                     <span className={`lrn-priority-tag ${item.priority.toLowerCase()}`}>{item.priority}</span>
-                    <span className={`lrn-status-pill ${signed ? 'done' : ''}`}>
-                      {signed ? text('Signed') : text('Pending')}
-                    </span>
+                    <span className={`lrn-status-pill ${signed ? 'done' : ''}`}>{signedLabel}</span>
                   </div>
                   <strong>{getBlindedWorklistTitle(item, language)}</strong>
                   <small>{getBlindedWorklistHint(item, language)}</small>
@@ -749,7 +773,10 @@ export function CasePracticePage() {
                   return (
                     <fieldset className="lrn-question" key={q.id}>
                       <legend>
-                        <span className="lrn-q-num">{index + 1}.</span> {caseText(q.label)}
+                        <span className="lrn-q-num">{index + 1}.</span>{' '}
+                        {isBlindedActive
+                          ? getBlindedQuestionLabel(activeWorklistItem, q.id, caseText(q.label), language)
+                          : caseText(q.label)}
                       </legend>
                       <div className="lrn-options">
                         {q.options.map((opt) => {
@@ -789,7 +816,13 @@ export function CasePracticePage() {
                       className="v2-disclosure-btn"
                       onClick={() => {
                         setReportEdited(false);
-                        setReportDraft(translateReportBlock(generateReport(activeCase, answers), language, clinicalText));
+                        setReportDraft(
+                          translateReportBlock(
+                            generateReport(activeCase, answers, blindedIndication),
+                            language,
+                            clinicalText,
+                          ),
+                        );
                       }}
                       type="button"
                     >

@@ -429,5 +429,57 @@ describe('RadRepPilot v2 open-access routes smoke tests', () => {
     expect(frNf).toContain('Coach de rédaction et communication');
     expect(frNf).toContain('Aller à la coupe clé');
     expect(frNf).toContain('Perle clinique canadienne');
+
+    // Verify blinded ct-011 never leaks normal-control spoilers in DOM or Step 2 textarea
+    const enBtn = Array.from(container.querySelectorAll('button')).find((b) => b.textContent === 'EN');
+    act(() => {
+      enBtn!.click();
+    });
+    const slot3Btn = Array.from(container.querySelectorAll<HTMLButtonElement>('button.lrn-nf-row')).find((b) =>
+      b.textContent?.includes('ON-CALL #3'),
+    );
+    expect(slot3Btn).toBeTruthy();
+    act(() => {
+      slot3Btn!.click();
+    });
+    const draftTextarea = container.querySelector<HTMLTextAreaElement>('textarea.lrn-report-textarea');
+    expect(draftTextarea?.value.toLowerCase()).not.toContain('without overcalling');
+    expect(container.textContent?.toLowerCase()).not.toContain('disciplined negative impression');
+  });
+
+  it('renders clean Canadian medical French across all 7 calculators and library Case Studio cases', () => {
+    mount(
+      <>
+        <Navbar />
+        <TemplatesHubPage />
+      </>,
+      ['/templates?tab=calculators'],
+    );
+    const frToggle = Array.from(container.querySelectorAll('button')).find((b) => b.textContent === 'FR');
+    act(() => {
+      frToggle!.click();
+    });
+    expect(container.textContent).toContain('Calculateur du rapport VD/VG');
+    expect(container.textContent).toContain('Saisissez les diamètres du VD et du VG');
+    expect(container.textContent).not.toContain('Enter RV');
+    expect(container.textContent).not.toContain('provenant de the provided');
+
+    mount(
+      <>
+        <Navbar />
+        <CasePracticePage />
+      </>,
+      ['/cases'],
+    );
+    const hipCaseBtn = Array.from(container.querySelectorAll<HTMLButtonElement>('button.lrn-case-card')).find((b) =>
+      b.textContent?.includes('Radiographie bassin/hanche 07'),
+    );
+    expect(hipCaseBtn).toBeTruthy();
+    act(() => {
+      hipCaseBtn!.click();
+    });
+    expect(container.textContent).toContain('Femme de 79 ans présentant une douleur persistante à la hanche');
+    expect(container.textContent).not.toContain('79-ans-old');
+    expect(container.textContent).not.toContain('femoral cou');
   });
 });

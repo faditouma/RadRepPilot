@@ -1,14 +1,19 @@
 import { describe, expect, it } from 'vitest';
 import rawCases from './xrayCases.json';
-import { evaluateCaseAnswers, type Answers, type QuizCase } from './quizEngine';
+import { evaluateCaseAnswers, generateReport, type Answers, type QuizCase } from './quizEngine';
 import {
   evaluateNightFloatShift,
+  getBlindedQuestionLabel,
   getBlindedWorklistHint,
   getBlindedWorklistTitle,
   NIGHT_FLOAT_WORKLIST,
 } from './nightFloatEngine';
 import { getCaseTeachingCallout } from './caseTeachingMeta';
 import { evaluateReportCraft } from './reportCraftCoach';
+import { translateCaseText } from './caseFrench';
+import { translateClinicalDisplayText } from '../i18n/clinicalFrench';
+import { publicCalculatorRegistry } from '../data/calculatorRegistry';
+import { localizeCalculatorResult, translateCalculatorText } from '../v2/calculatorFrench';
 import { visualGuides } from '../v2/visualGuidesData';
 
 const cases = rawCases as unknown as QuizCase[];
@@ -85,10 +90,15 @@ describe('Case Studio data integrity & clinical depth engines', () => {
       expect(fr!.pitfall.length).toBeGreaterThan(10);
     }
 
-    // Verify ct-002 has secondary slice bookmark for RLQ appendix in addition to horseshoe kidney
+    // Verify ct-001 lands on true PA bifurcation saddle thrombus slice (index 6 = slice 7/23)
+    const ct001Meta = getCaseTeachingCallout('ct-001', 'en', caseById.get('ct-001')!.assets[0].slices!.length);
+    expect(ct001Meta?.keySliceIndex).toBe(6);
+
+    // Verify ct-002 primary bookmark lands on RLQ appendix (index 5) and secondary on horseshoe kidney isthmus (index 14)
     const ct002Count = caseById.get('ct-002')!.assets[0].slices!.length;
     const ct002Meta = getCaseTeachingCallout('ct-002', 'en', ct002Count);
-    expect(ct002Meta?.secondarySliceIndex).toBeDefined();
+    expect(ct002Meta?.keySliceIndex).toBe(5);
+    expect(ct002Meta?.secondarySliceIndex).toBe(14);
     expect(ct002Meta!.secondarySliceIndex!).toBeLessThan(ct002Count);
   });
 
@@ -102,13 +112,26 @@ describe('Case Studio data integrity & clinical depth engines', () => {
   it('scores Night-Float Call Simulator sensitivity, specificity, and satisfaction-of-search accurately', () => {
     expect(NIGHT_FLOAT_WORKLIST.length).toBe(5);
 
-    // Blinded labels must not leak diagnosis spoilers
+    // Blinded labels must not leak diagnosis spoilers AND priority must not correlate 1:1 with emergency vs normal
+    const emergencyPriorities = new Set(NIGHT_FLOAT_WORKLIST.filter((i) => i.category === 'emergency').map((i) => i.priority));
+    const normalPriorities = new Set(NIGHT_FLOAT_WORKLIST.filter((i) => i.category === 'normal_control').map((i) => i.priority));
+    expect(emergencyPriorities.has('STAT') && emergencyPriorities.has('URGENT')).toBe(true);
+    expect(normalPriorities.has('STAT') && normalPriorities.has('URGENT')).toBe(true);
+
     for (const item of NIGHT_FLOAT_WORKLIST) {
       const enTitle = `${getBlindedWorklistTitle(item, 'en')} ${getBlindedWorklistHint(item, 'en')}`.toLowerCase();
       const frTitle = `${getBlindedWorklistTitle(item, 'fr')} ${getBlindedWorklistHint(item, 'fr')}`.toLowerCase();
-      expect(enTitle).not.toMatch(/horseshoe|normal control|saddle|volvulus|appendicitis/);
+      expect(enTitle).not.toMatch(/horseshoe|normal control|saddle|volvulus|appendicitis|without overcalling/);
       expect(frTitle).not.toMatch(/fer à cheval|témoin normal|en selle|volvulus|appendicite/);
     }
+
+    // Blinded question prompts must neutralize spoiler stems on ct-011, ct-002, and ct-005
+    const ct011Item = NIGHT_FLOAT_WORKLIST.find((i) => i.caseId === 'ct-011')!;
+    expect(getBlindedQuestionLabel(ct011Item, 'impression', 'Select disciplined negative Impression:', 'en').toLowerCase()).not.toContain('negative');
+    const ct005Item = NIGHT_FLOAT_WORKLIST.find((i) => i.caseId === 'ct-005')!;
+    expect(getBlindedQuestionLabel(ct005Item, 'primary_dx', 'What acute large-bowel torsion pattern?', 'en').toLowerCase()).not.toContain('torsion');
+    const ct002Item = NIGHT_FLOAT_WORKLIST.find((i) => i.caseId === 'ct-002')!;
+    expect(getBlindedQuestionLabel(ct002Item, 'incidental_renal', 'What congenital renal anomaly?', 'en').toLowerCase()).not.toContain('congenital');
 
     // Empty shift
     const empty = evaluateNightFloatShift({}, cases);
@@ -135,6 +158,9 @@ describe('Case Studio data integrity & clinical depth engines', () => {
     expect(perfect.specificity.correctNormals).toBe(2);
     expect(perfect.specificity.percent).toBe(100);
     expect(perfect.satisfactionOfSearch.status).toBe('caught');
+    // French sensitivity labels must be localized (no English sourceDiagnosis leak)
+    expect(perfect.sensitivity.items[0].labelFr).toContain('Embolie pulmonaire en selle');
+    expect(perfect.sensitivity.items[0].labelFr).not.toContain('Saddle pulmonary embolism');
 
     // Mixed shift: missed ct-001 PE, overcalled ct-011 normal, missed horseshoe kidney on ct-002
     const mixed = evaluateNightFloatShift(
@@ -196,5 +222,68 @@ describe('Case Studio data integrity & clinical depth engines', () => {
     expect(normalEval.applicableCount).toBe(3);
     expect(normalEval.passedCount).toBe(3);
     expect(normalEval.score).toBe(100);
+
+    // Negated urgency must NOT falsely pass closed-loop STAT communication
+    const negatedUrgency = evaluateReportCraft(
+      peCase,
+      'FINDINGS:\nNo acute abnormality.\nIMPRESSION:\nNo urgent or emergent finding identified.',
+      'en',
+    );
+    expect(negatedUrgency.checks.find((c) => c.id === 'closed-loop-stat')?.status).toBe('improve');
+
+    // Concise 2-word actionable impression passes; "See above" fails
+    const xr001 = caseById.get('xr-001')!;
+    expect(
+      evaluateReportCraft(xr001, 'FINDINGS:\nRight clavicle fracture.\nIMPRESSION:\nClavicular fracture.', 'en')
+        .checks.find((c) => c.id === 'actionable-impression')?.status,
+    ).toBe('pass');
+    expect(
+      evaluateReportCraft(xr001, 'FINDINGS:\nRight clavicle fracture.\nIMPRESSION:\nPlease see findings above.', 'en')
+        .checks.find((c) => c.id === 'actionable-impression')?.status,
+    ).toBe('improve');
+
+    // Auto-generated correct drafts for ct-001 and ct-010 must not trigger defensive hedging
+    const ct001Draft = generateReport(peCase, {
+      pe_status: 'saddle_pe',
+      distribution: 'bilateral_central',
+      communication: 'urgent_pe',
+    });
+    expect(
+      evaluateReportCraft(peCase, ct001Draft, 'en').checks.find((c) => c.id === 'no-defensive-hedging')?.status,
+    ).toBe('pass');
+  });
+
+  it('provides clean idiomatic French with zero Franglais leaks across all 35 Case Studio cases and all 7 clinical calculators', () => {
+    const clinicalFr = (s: string) => translateClinicalDisplayText(s, 'fr');
+    const enLeak = /\b(the|with|and|which|what|where|present|showing|findings|scroll|through|check|identify|select|without|is|are|for|this|that|does|not|from|into|should|must|there|how|why)\b/i;
+
+    for (const c of cases) {
+      const uiStrings = [
+        c.context,
+        c.sourceDiagnosis,
+        ...c.assets.flatMap((a) => [a.label, a.seriesLabel].filter(Boolean) as string[]),
+        ...c.questions.flatMap((q) => [q.label, ...q.options.map((o) => o.label)]),
+        ...c.rubric.map((r) => r.title),
+        ...(c.criticalErrors ?? []).map((e) => e.message),
+      ];
+      for (const s of uiStrings) {
+        const fr = translateCaseText(s, 'fr', clinicalFr);
+        expect(enLeak.test(fr), `English leak in ${c.id}: "${fr}"`).toBe(false);
+      }
+    }
+
+    expect(publicCalculatorRegistry.length).toBe(7);
+    for (const calc of publicCalculatorRegistry) {
+      const nameFr = translateCalculatorText(calc.name, 'fr', clinicalFr);
+      const descFr = translateCalculatorText(calc.description, 'fr', clinicalFr);
+      const raw = calc.compute ? calc.compute(calc.defaultValues ?? {}) : null;
+      const loc = localizeCalculatorResult(calc, calc.defaultValues ?? {}, raw, 'fr', clinicalFr);
+      expect(enLeak.test(nameFr), `Calc name leak (${calc.id}): "${nameFr}"`).toBe(false);
+      expect(enLeak.test(descFr), `Calc desc leak (${calc.id}): "${descFr}"`).toBe(false);
+      if (loc) {
+        expect(enLeak.test(loc.summary), `Calc summary leak (${calc.id}): "${loc.summary}"`).toBe(false);
+        expect(enLeak.test(loc.sentence), `Calc sentence leak (${calc.id}): "${loc.sentence}"`).toBe(false);
+      }
+    }
   });
 });
