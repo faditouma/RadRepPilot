@@ -38,11 +38,22 @@ body {
   display: flex;
   flex-direction: column;
   background: var(--v2-bg);
+  overflow-x: clip;
 }
 
 .v2-main {
   flex: 1;
   width: 100%;
+  min-width: 0;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--v2-brand);
+  outline-offset: 2px;
 }
 
 /* Single Sticky Top Navbar */
@@ -258,6 +269,25 @@ body {
   color: var(--v2-brand);
 }
 
+.v2-hero-sublink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  width: fit-content;
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--v2-brand);
+  padding: 0.2rem 0;
+  transition: color 0.14s ease, gap 0.14s ease;
+}
+
+.v2-hero-sublink:hover {
+  color: var(--v2-brand-hover);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 /* Bespoke Hero Workstation Visual */
 .v2-hero-visual {
   background: #0b1220;
@@ -305,6 +335,8 @@ body {
   border: 1px solid rgba(56, 189, 248, 0.25);
   padding: 0.12rem 0.45rem;
   border-radius: 6px;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .v2-hv-body {
@@ -1011,11 +1043,13 @@ body {
   padding: 1rem 1.15rem;
   display: grid;
   gap: 0.2rem;
-  transition: border-color 0.14s ease;
+  transition: border-color 0.14s ease, box-shadow 0.14s ease, transform 0.14s ease;
 }
 
 .v2-utility-link:hover {
   border-color: var(--v2-brand);
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.05);
+  transform: translateY(-1px);
 }
 
 .v2-utility-link strong {
@@ -1615,6 +1649,11 @@ body {
   gap: 0.85rem;
   box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
   border-top: 4px solid var(--v2-brand);
+  transition: box-shadow 0.16s ease, border-color 0.16s ease;
+}
+
+.v2-vg-card:hover {
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.07);
 }
 
 .v2-vg-card.accent-red {
@@ -1933,6 +1972,49 @@ body {
   font-size: 0.84rem;
 }
 
+.v2-canadian-pearl {
+  background: #f0fdfa;
+  border: 1px solid #99f6e4;
+  border-left: 4px solid #0f766e;
+  border-radius: 11px;
+  padding: 0.8rem 1rem;
+  display: grid;
+  gap: 0.2rem;
+}
+
+.v2-canadian-pearl p {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: #115e59;
+}
+
+.v2-canmeds-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.v2-canmeds-item {
+  background: var(--v2-bg);
+  border: 1px solid var(--v2-border);
+  border-radius: 11px;
+  padding: 0.8rem 0.95rem;
+  display: grid;
+  gap: 0.22rem;
+}
+
+.v2-canmeds-item strong {
+  font-size: 0.88rem;
+  color: var(--v2-brand);
+}
+
+.v2-canmeds-item span {
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: var(--v2-ink-2);
+}
+
 @media (max-width: 900px) {
   .v2-hero-split,
   .v2-hv-body,
@@ -1940,6 +2022,7 @@ body {
   .v2-utility-strip,
   .v2-selector-grid,
   .v2-gov-grid,
+  .v2-canmeds-grid,
   .v2-diff-grid,
   .v2-req-inputs,
   .v2-playbook-meta,
@@ -1959,7 +2042,35 @@ body {
 
   .v2-navbar-inner {
     height: auto;
-    padding: 0.65rem 1rem;
+    padding: 0.6rem 1rem 0.5rem;
     flex-wrap: wrap;
+    row-gap: 0.45rem;
+  }
+
+  .v2-brand {
+    order: 1;
+  }
+
+  .v2-nav-right {
+    order: 2;
+  }
+
+  .v2-nav-links {
+    order: 3;
+    width: 100%;
+    border-top: 1px solid var(--v2-border);
+    padding-top: 0.4rem;
+    gap: 0.15rem;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .v2-nav-links a {
+    font-size: 0.84rem;
+    padding: 0.38rem 0.65rem;
+  }
+
+  .v2-segmented {
+    flex-wrap: wrap;
+    max-width: 100%;
   }
 }

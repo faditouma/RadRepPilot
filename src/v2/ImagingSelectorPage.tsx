@@ -85,6 +85,89 @@ const QUICK_PICK_GROUPS: QuickPickGroup[] = [
   },
 ];
 
+const TOPIC_CANADIAN_PEARLS: Record<string, { titleEn: string; titleFr: string; bodyEn: string; bodyFr: string }> = {
+  'head-trauma': {
+    titleEn: 'Canadian CT Head Rule (Stiell et al.)',
+    titleFr: 'Règle canadienne de TDM cérébrale (Stiell et coll.)',
+    bodyEn:
+      'High-risk criteria (GCS <15 at 2h, suspected open/depressed/basilar skull fracture, >=2 vomiting episodes, age >=65) or medium-risk criteria (amnesia >=30 min, dangerous mechanism) guide urgent non-contrast CT Head; use a low threshold in anticoagulated patients.',
+    bodyFr:
+      'Critères à haut risque (GCS < 15 à 2 h, suspicion de fracture crânienne/basilaire, >= 2 vomissements, âge >= 65 ans) ou risque modéré (amnésie >= 30 min, mécanisme dangereux) guident la TDM cérébrale sans contraste; seuil très bas sous anticoagulants.',
+  },
+  'acute-spinal-trauma': {
+    titleEn: 'Canadian C-Spine Rule (CCR)',
+    titleFr: 'Règle canadienne de la colonne cervicale (CCR)',
+    bodyEn:
+      'In alert, stable trauma patients: screen high-risk factors (age >=65, dangerous mechanism, paresthesias), then low-risk factors allowing safe 45° active neck rotation bilaterally to clear the C-spine clinically and reduce unnecessary ionizing radiation.',
+    bodyFr:
+      'Chez le patient alerte et stable : vérifier les facteurs à haut risque (âge >= 65 ans, mécanisme dangereux, paresthésies), puis les facteurs à faible risque permettant d’évaluer la rotation cervicale active à 45° et d’éviter une irradiation inutile.',
+  },
+  'suspected-pulmonary-embolism': {
+    titleEn: 'Wells / PERC & RV/LV Strain Stewardship',
+    titleFr: 'Pertinence Wells / PERC et surcharge du VD',
+    bodyEn:
+      'Apply PERC and Wells criteria with age-adjusted D-dimer before ordering CTPA to protect patients from unnecessary radiation and contrast. On every positive CTPA, evaluate axial RV/LV ratio (>1.0) and septal bowing.',
+    bodyFr:
+      'Appliquer les critères PERC et Wells avec D-dimères ajustés à l’âge avant une angio-TDM thoracique. Sur toute EP confirmée, évaluer le rapport axial VD/VG (> 1,0) et le septum interventriculaire.',
+  },
+  headache: {
+    titleEn: 'Ottawa SAH Rule & 6-Hour CT Rule',
+    titleFr: 'Règle d’Ottawa (HSA) et TDM < 6 heures',
+    bodyEn:
+      'For acute thunderclap headache peaking within 1 hour, high-resolution non-contrast CT within 6 hours provides high sensitivity for aneurysmal SAH; routine uncomplicated migraine/tension headache usually requires no imaging (ALARA).',
+    bodyFr:
+      'En cas de céphalée aiguë en coup de tonnerre, une TDM sans contraste réalisée < 6 heures offre une très haute sensibilité pour l’HSA; les céphalées primaires typiques sans drapeau rouge ne requièrent habituellement aucune imagerie (ALARA).',
+  },
+  'low-back-pain': {
+    titleEn: 'Choosing Wisely Canada · ALARA Stewardship',
+    titleFr: 'Choisir avec soin Canada · Principe ALARA',
+    bodyEn:
+      'Uncomplicated acute low back pain (<6 weeks) without red flags (cauda equina, progressive neurologic deficit, malignancy, infection, or fracture risk) usually requires no imaging—preventing incidental cascades and unnecessary radiation.',
+    bodyFr:
+      'Une lombalgie aiguë non compliquée (< 6 semaines) sans drapeau rouge (queue de cheval, déficit progressif, néoplasie, infection, fracture) ne nécessite habituellement aucune imagerie, évitant irradiation et découvertes fortuites.',
+  },
+  'right-lower-quadrant-pain': {
+    titleEn: 'ALARA Modality Selection in RLQ Pain',
+    titleFr: 'Sélection ALARA dans la douleur en FID',
+    bodyEn:
+      'Graded-compression ultrasound (and non-contrast MRI in pregnancy) minimizes ionizing radiation in children, young adults, and pregnant patients; IV-contrast CT abdomen/pelvis remains the workhorse in typical non-pregnant adults.',
+    bodyFr:
+      'L’échographie à compression graduée (et l’IRM sans contraste en grossesse) limite l’irradiation chez l’enfant, le jeune adulte et la patiente enceinte; la TDM injectée demeure la référence chez l’adulte standard.',
+  },
+  'acute-pancreatitis': {
+    titleEn: 'Revised Atlanta Timing & Classification',
+    titleFr: 'Chronologie et classification d’Atlanta révisée',
+    bodyEn:
+      'Early CT (<48–72h) rarely alters management in clear clinical pancreatitis unless excluding a surgical mimic. Use strict 4-week Revised Atlanta terminology: APFC/ANC (<4 weeks) vs. Pseudocyst/WON (>=4 weeks).',
+    bodyFr:
+      'Une TDM précoce (< 48–72 h) modifie rarement la conduite en pancréatite typique, sauf pour éliminer une urgence chirurgicale. Respecter la barre des 4 semaines (Atlanta révisée) : APFC/ANC (< 4 sem.) vs pseudokyste/WON (>= 4 sem.).',
+  },
+  'thyroid-disease': {
+    titleEn: 'ACR TI-RADS Risk Stratification',
+    titleFr: 'Stratification du risque ACR TI-RADS',
+    bodyEn:
+      'High-resolution neck ultrasound is first-line (zero radiation). Apply all 5 ACR TI-RADS feature categories and size thresholds (TR3 >=2.5 cm, TR4 >=1.5 cm, TR5 >=1.0 cm) to avoid unnecessary FNA of benign nodules.',
+    bodyFr:
+      'L’échographie cervicale haute résolution est l’examen de première intention (sans irradiation). Appliquer les 5 critères ACR TI-RADS et les seuils de taille (TR3 >= 2,5 cm, TR4 >= 1,5 cm, TR5 >= 1,0 cm) pour éviter les cytoponctions inutiles.',
+  },
+  'adrenal-mass-evaluation': {
+    titleEn: 'ACR Incidentalomas & Bosniak v2019 Discipline',
+    titleFr: 'Incidentalomes (ACR) et rigueur Bosniak v2019',
+    bodyEn:
+      'Homogeneous adrenal nodules <=10 HU on non-contrast CT or containing macroscopic fat are benign and require no biopsy or surveillance; evaluate indeterminate lesions with washout CT or chemical-shift MRI.',
+    bodyFr:
+      'Les nodules surrénaliens homogènes <= 10 UH sans contraste ou contenant de la graisse macroscopique sont bénins et ne requièrent ni biopsie ni suivi; caractériser les lésions indéterminées par TDM de lavage ou IRM.',
+  },
+  hematuria: {
+    titleEn: 'Bosniak v2019 & ALARA Urologic Stratification',
+    titleFr: 'Bosniak v2019 et pertinence ALARA en urologie',
+    bodyEn:
+      'Reserve multiphasic CT urography for gross or high-risk hematuria (limiting radiation in low-risk microhematuria). Characterize cystic renal lesions rigorously using Bosniak v2019 wall/septal and enhancing-nodule criteria.',
+    bodyFr:
+      'Réserver l’uro-TDM multiphasique à l’hématurie macroscopique ou à haut risque (principe ALARA). Caractériser les kystes rénaux selon les critères Bosniak v2019 (paroi, septa et nodule rehaussé).',
+  },
+};
+
 function radiationLabel(level: RadiationLevel): string {
   switch (level) {
     case 'O':
@@ -236,6 +319,8 @@ export function ImagingSelectorPage() {
     reqManuallyEdited,
     selectedProcedure,
   ]);
+
+  const activeTopicPearl = activeTopic ? TOPIC_CANADIAN_PEARLS[activeTopic.id] : undefined;
 
   function selectTopic(topicId: string) {
     setSelectedTopicId(topicId);
@@ -480,6 +565,16 @@ export function ImagingSelectorPage() {
                         ))}
                       </div>
                     ) : null}
+                  </div>
+                ) : null}
+
+                {activeTopicPearl ? (
+                  <div className="v2-canadian-pearl" role="note">
+                    <span className="v2-group-label" style={{ marginBottom: 2, color: '#0f766e' }}>
+                      {text('Canadian Clinical Pearl')} ·{' '}
+                      {language === 'fr' ? activeTopicPearl.titleFr : activeTopicPearl.titleEn}
+                    </span>
+                    <p>{language === 'fr' ? activeTopicPearl.bodyFr : activeTopicPearl.bodyEn}</p>
                   </div>
                 ) : null}
               </div>

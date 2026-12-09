@@ -586,7 +586,7 @@ export function TemplatesHubPage() {
                     <div>
                       <strong>{draft.title}</strong>
                       <div style={{ fontSize: '0.78rem', color: '#64748b' }}>
-                        {draft.category} · {new Date(draft.dateTime).toLocaleDateString()}
+                        {text(draft.category ?? 'Radiology report')} · {new Date(draft.dateTime).toLocaleDateString(language === 'fr' ? 'fr-CA' : 'en-CA')}
                       </div>
                     </div>
                     <div style={{ display: 'flex', gap: '0.5rem' }}>

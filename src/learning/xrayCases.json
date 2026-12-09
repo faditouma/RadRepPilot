@@ -2401,7 +2401,7 @@
       {
         "when": {
           "sah_finding": "normal_cisterns",
-          "impression": "cta_aneurysm"
+          "next_imaging": "cta_aneurysm"
         },
         "message": "Findings note normal cisterns while Impression requests urgent aneurysm CTA."
       }
@@ -2888,7 +2888,7 @@
         "id": "panc-atlanta",
         "title": "Check necrosis, splenic/portal vein & Revised Atlanta terminology",
         "expected": {
-          "atlanta_check": [
+          "necrosis_timing": [
             "atlanta_check"
           ]
         },
@@ -3414,7 +3414,7 @@
       {
         "when": {
           "compartment": "normal_mri",
-          "impression": "whole_spine_mri"
+          "spine_workup": "whole_spine_mri"
         },
         "message": "Findings indicate normal MRI while Impression recommends drop-metastasis spine staging."
       }
@@ -3566,7 +3566,7 @@
       {
         "when": {
           "mass_features": "simple_lipoma",
-          "impression": "sarcoma_center"
+          "referral_rule": "sarcoma_center"
         },
         "message": "Simple lipomas suppress on STIR and do not require sarcoma biopsy coordination."
       }
@@ -3726,7 +3726,7 @@
       {
         "when": {
           "popliteal_lesion": "normal_pop",
-          "impression": "cad_paes"
+          "clinical_correlate": "cad_paes"
         },
         "message": "Findings indicate normal vessels while Impression diagnoses cystic adventitial disease."
       }
@@ -3739,7 +3739,7 @@
           "popliteal_lesion": [
             "cystic_adventitial"
           ],
-          "impression": [
+          "clinical_correlate": [
             "cad_paes"
           ]
         },
@@ -4096,7 +4096,7 @@
       {
         "when": {
           "fast_result": "negative_fast",
-          "impression": "unstable_or_stable_ct"
+          "trauma_action": "unstable_or_stable_ct"
         },
         "message": "Findings indicate negative FAST while Impression reports positive hemoperitoneum."
       }
@@ -4109,7 +4109,7 @@
           "fast_result": [
             "free_fluid"
           ],
-          "impression": [
+          "trauma_action": [
             "unstable_or_stable_ct"
           ]
         },
@@ -4344,9 +4344,9 @@
       {
         "when": {
           "nodule_features": "cyst_only",
-          "impression": "five_categories"
+          "tirads_rule": "five_categories"
         },
-        "message": "Findings indicate normal thyroid while Impression scores nodules."
+        "message": "Findings indicate benign cyst only while Impression requests full ACR TI-RADS scoring."
       }
     ],
     "rubric": [
@@ -4948,7 +4948,8 @@
         "title": "Unsupported clinical certainty",
         "explanation": "The source links to a fictional vignette. The supplied image and task do not establish that the source patient had clinically confirmed tension physiology.",
         "evidence": "https://commons.wikimedia.org/wiki/File%3APneumothorax_CXR.jpg",
-        "reviewStatus": "draft"
+        "reviewStatus": "draft",
+        "message": "Unsupported clinical certainty: the supplied image alone does not establish clinically confirmed tension physiology without hemodynamic correlation."
       }
     ],
     "referenceDraft": {

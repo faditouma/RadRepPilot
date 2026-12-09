@@ -322,7 +322,112 @@ describe('RadRepPilot v2 open-access routes smoke tests', () => {
     mount(<About />);
     const govText = container.textContent ?? '';
     expect(govText).toContain('Evidence-Based & Deterministic');
+    expect(govText).toContain('CanMEDS Framework in Daily Practice');
     expect(govText).toContain('Acknowledgments & Clinical References');
     expect(govText).toContain('American College of Radiology (ACR) Appropriateness Criteria');
+    expect(govText).not.toContain('Zero AI Hallucinations');
+    expect(govText).not.toContain('Awaiting Faculty Validation');
+  });
+
+  it('supports Night-Float Call Simulator, Rounds View, Key Slice jump, Teaching Callout, Report Craft Coach, and all 12 Visual Guide JPGs', () => {
+    // 1. Verify all 12 Visual Guides render editorial JPGs including the 3 newly completed illustrations
+    mount(<VisualGuidesPage />, ['/guides']);
+    const heroImgs = Array.from(container.querySelectorAll<HTMLImageElement>('img.v2-vg-hero-img'));
+    expect(heroImgs.length).toBe(12);
+    const srcs = heroImgs.map((img) => img.getAttribute('src'));
+    expect(srcs).toContain('./guides/diverticulitis-pancreatitis-ct.jpg');
+    expect(srcs).toContain('./guides/cxr-emergencies-lines.jpg');
+    expect(srcs).toContain('./guides/msk-knee-fracture-checklist.jpg');
+
+    // 2. Verify Case Studio Rounds View + Night-Float Call Simulator + Report Craft Coach + Key Slice
+    mount(
+      <>
+        <Navbar />
+        <CasePracticePage />
+      </>,
+      ['/cases'],
+    );
+
+    // Toggle Rounds View on & off
+    const roundsBtn = Array.from(container.querySelectorAll('button')).find((b) => b.textContent === 'Rounds View');
+    expect(roundsBtn).toBeTruthy();
+    act(() => {
+      roundsBtn!.click();
+    });
+    expect(container.textContent).toContain('Demo / Rounds View');
+    expect(container.textContent).toContain('Exit Rounds View');
+
+    const exitRoundsBtn = Array.from(container.querySelectorAll('button')).find(
+      (b) => b.textContent === 'Exit Rounds View',
+    );
+    act(() => {
+      exitRoundsBtn!.click();
+    });
+
+    // Switch into Night-Float Call Simulator mode
+    const nfTab = Array.from(container.querySelectorAll('button')).find((b) =>
+      b.textContent?.includes('Night-Float Call Simulator'),
+    );
+    expect(nfTab).toBeTruthy();
+    act(() => {
+      nfTab!.click();
+    });
+
+    const nfText = container.textContent ?? '';
+    expect(nfText).toContain('Blinded On-Call Worklist · 5 Mixed Cases');
+    expect(nfText).toContain('Can’t-Miss Sensitivity');
+    expect(nfText).toContain('Specificity / No-Overcall');
+    expect(nfText).toContain('Satisfaction-of-Search Catch');
+    expect(nfText).toContain('Diagnosis blinded until signed');
+
+    // Complete and sign STAT #1 (ct-001)
+    const fieldsets = container.querySelectorAll('fieldset.lrn-question');
+    expect(fieldsets.length).toBe(3);
+    act(() => {
+      fieldsets.forEach((fs) => {
+        const firstInput = fs.querySelector('input');
+        firstInput!.click();
+      });
+    });
+
+    const signBtn = Array.from(container.querySelectorAll('button')).find((b) =>
+      b.textContent?.includes('Sign Blinded Read & Reveal Attending Review'),
+    );
+    expect(signBtn).toBeTruthy();
+    act(() => {
+      signBtn!.click();
+    });
+
+    const afterSign = container.textContent ?? '';
+    expect(afterSign).toContain('1 / 5 Signed');
+    expect(afterSign).toContain('1 / 3 (100%)');
+    expect(afterSign).toContain('Jump to Key Slice');
+    expect(afterSign).toContain('Attending Teaching Callout');
+    expect(afterSign).toContain('Report Craft & Communication Coach');
+
+    // Toggle Attending Teaching Callout open
+    const calloutBtn = Array.from(container.querySelectorAll('button')).find((b) =>
+      b.textContent?.includes('Attending Teaching Callout'),
+    );
+    expect(calloutBtn).toBeTruthy();
+    act(() => {
+      calloutBtn!.click();
+    });
+    expect(container.textContent).toContain('On-Call Pitfall');
+    expect(container.textContent).toContain('Canadian Clinical Pearl');
+
+    // Switch to FR inside Night-Float & verify clean French translation
+    const frBtn = Array.from(container.querySelectorAll('button')).find((b) => b.textContent === 'FR');
+    act(() => {
+      frBtn!.click();
+    });
+    const frNf = container.textContent ?? '';
+    expect(frNf).toContain('Simulateur de garde de nuit');
+    expect(frNf).toContain('Sensibilité aux urgences');
+    expect(frNf).toContain('Y a-t-il une embolie pulmonaire sur cette série d’angio-TDM thoracique ?');
+    expect(frNf).not.toContain('Is embolie pulmonaire');
+    expect(frNf).toContain('Coach de rédaction et communication');
+    expect(frNf).toContain('Aller à la coupe clé');
+    expect(frNf).toContain('Perle clinique canadienne');
   });
 });

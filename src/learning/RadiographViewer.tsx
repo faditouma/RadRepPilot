@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { QuizCase } from './quizEngine';
+import type { LocalizedTeachingCallout } from './caseTeachingMeta';
+import { translateCaseText } from './caseFrench';
 import { useI18n } from '../i18n/I18nContext';
 
 const WINDOW_PRESETS = [
@@ -9,8 +11,27 @@ const WINDOW_PRESETS = [
   { id: 'bright', label: 'Bright', brightness: 128, contrast: 118 },
 ] as const;
 
-export function RadiographViewer({ study }: { study: QuizCase }) {
-  const { text } = useI18n();
+interface RadiographViewerProps {
+  study: QuizCase;
+  blindedTitle?: string;
+  teachingCallout?: LocalizedTeachingCallout | null;
+  canRevealTeaching?: boolean;
+  roundsMode?: boolean;
+  onToggleRoundsMode?: () => void;
+  jumpRequest?: { sliceIndex: number; nonce: number } | null;
+}
+
+export function RadiographViewer({
+  study,
+  blindedTitle,
+  teachingCallout,
+  canRevealTeaching = false,
+  roundsMode = false,
+  onToggleRoundsMode,
+  jumpRequest,
+}: RadiographViewerProps) {
+  const { clinicalText, language, text } = useI18n();
+  const caseLabel = (str: string) => translateCaseText(str, language, clinicalText);
   const box = useRef<HTMLDivElement>(null);
   const drag = useRef<{ x: number; y: number; px: number; py: number } | null>(null);
   const [view, setView] = useState(0);
@@ -25,11 +46,22 @@ export function RadiographViewer({ study }: { study: QuizCase }) {
   const [error, setError] = useState(false);
   const [fullscreen, setFullscreen] = useState(false);
   const [retry, setRetry] = useState(0);
+  const [showCallout, setShowCallout] = useState(false);
 
   const asset = study.assets[view] || study.assets[0];
   const slices = asset?.slices && asset.slices.length > 1 ? asset.slices : null;
   const isStack = Boolean(slices && slices.length > 1);
   const totalSlices = slices ? slices.length : 1;
+
+  const keySliceIndex =
+    isStack && view === 0 && typeof teachingCallout?.keySliceIndex === 'number'
+      ? Math.max(0, Math.min(totalSlices - 1, teachingCallout.keySliceIndex))
+      : undefined;
+
+  const secondarySliceIndex =
+    isStack && view === 0 && typeof teachingCallout?.secondarySliceIndex === 'number'
+      ? Math.max(0, Math.min(totalSlices - 1, teachingCallout.secondarySliceIndex))
+      : undefined;
 
   const resetView = () => {
     setScale(1);
@@ -42,11 +74,18 @@ export function RadiographViewer({ study }: { study: QuizCase }) {
   useEffect(() => {
     setView(0);
     setCinePlaying(false);
+    setShowCallout(false);
     resetView();
   }, [study.id]);
 
   useEffect(() => {
-    const startSlice = slices ? Math.floor(slices.length / 2) : 0;
+    if (!canRevealTeaching) {
+      setShowCallout(false);
+    }
+  }, [canRevealTeaching]);
+
+  useEffect(() => {
+    const startSlice = slices ? Math.max(0, Math.floor(slices.length * 0.25)) : 0;
     setSliceIndex(startSlice);
     setCinePlaying(false);
     setScale(1);
@@ -54,6 +93,14 @@ export function RadiographViewer({ study }: { study: QuizCase }) {
     setLoaded(false);
     setError(false);
   }, [view, study.id]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Allow external "Jump to Key Slice" triggers from Step 3 Attending Review
+  useEffect(() => {
+    if (!jumpRequest || !isStack) return;
+    setView(0);
+    setCinePlaying(false);
+    setSliceIndex(Math.max(0, Math.min(totalSlices - 1, jumpRequest.sliceIndex)));
+  }, [jumpRequest, isStack, totalSlices]);
 
   // Preload neighboring stack slices for smooth mouse-wheel scrolling
   useEffect(() => {
@@ -105,6 +152,12 @@ export function RadiographViewer({ study }: { study: QuizCase }) {
     setSliceIndex((prev) => Math.max(0, Math.min(totalSlices - 1, prev + delta)));
   };
 
+  const jumpToSlice = (targetIdx: number) => {
+    if (!isStack) return;
+    setCinePlaying(false);
+    setSliceIndex(Math.max(0, Math.min(totalSlices - 1, targetIdx)));
+  };
+
   const clampPan = (x: number, y: number) => {
     const r = box.current?.getBoundingClientRect();
     const maxX = ((r?.width || 600) * Math.max(scale, 1)) / 2;
@@ -115,14 +168,21 @@ export function RadiographViewer({ study }: { study: QuizCase }) {
     });
   };
 
-  const currentSrcBase = isStack && slices ? slices[Math.min(sliceIndex, slices.length - 1)] : asset?.imageUrl || asset?.path || '';
+  const currentSrcBase =
+    isStack && slices
+      ? slices[Math.min(sliceIndex, slices.length - 1)]
+      : asset?.imageUrl || asset?.path || '';
   const imageSrc = retry
     ? `${currentSrcBase}${currentSrcBase.includes('?') ? '&' : '?'}retry=${retry}`
     : currentSrcBase;
   const filterCss = `brightness(${brightness}%) contrast(${contrast}%)${inverted ? ' invert(1)' : ''}`;
+  const isAtKeySlice =
+    canRevealTeaching && keySliceIndex !== undefined && sliceIndex === keySliceIndex;
+  const isAtSecondarySlice =
+    canRevealTeaching && secondarySliceIndex !== undefined && sliceIndex === secondarySliceIndex;
 
   return (
-    <div className="lrn-viewer" ref={box}>
+    <div className={`lrn-viewer ${roundsMode ? 'rounds-expanded' : ''}`} ref={box}>
       <div className="lrn-viewer-toolbar">
         <span>
           {isStack
@@ -141,18 +201,28 @@ export function RadiographViewer({ study }: { study: QuizCase }) {
               {cinePlaying ? `⏸ ${text('Pause')}` : `▶ ${text('Cine')}`}
             </button>
           ) : null}
-          <button aria-label="Zoom out" onClick={() => changeScale(-0.25)} type="button">
+          <button aria-label={text('Zoom out')} onClick={() => changeScale(-0.25)} type="button">
             −
           </button>
-          <button aria-label="Zoom in" onClick={() => changeScale(0.25)} type="button">
+          <button aria-label={text('Zoom in')} onClick={() => changeScale(0.25)} type="button">
             +
           </button>
-          <button aria-pressed={inverted} onClick={() => setInverted((v) => !v)} type="button">
+          <button aria-pressed={inverted} className={inverted ? 'active' : ''} onClick={() => setInverted((v) => !v)} type="button">
             {text('Invert')}
           </button>
           <button onClick={resetView} type="button">
             {text('Reset')}
           </button>
+          {onToggleRoundsMode ? (
+            <button
+              aria-pressed={roundsMode}
+              className={roundsMode ? 'active' : 'lrn-rounds-btn'}
+              onClick={onToggleRoundsMode}
+              type="button"
+            >
+              {roundsMode ? text('Exit Rounds View') : text('Rounds View')}
+            </button>
+          ) : null}
           <button
             onClick={async () => {
               try {
@@ -174,7 +244,7 @@ export function RadiographViewer({ study }: { study: QuizCase }) {
           <label>
             <span>{text('Brightness')}</span>
             <input
-              aria-label="Brightness"
+              aria-label={text('Brightness')}
               max={180}
               min={40}
               onChange={(e) => setBrightness(Number(e.target.value))}
@@ -185,7 +255,7 @@ export function RadiographViewer({ study }: { study: QuizCase }) {
           <label>
             <span>{text('Contrast')}</span>
             <input
-              aria-label="Contrast"
+              aria-label={text('Contrast')}
               max={200}
               min={50}
               onChange={(e) => setContrast(Number(e.target.value))}
@@ -211,13 +281,47 @@ export function RadiographViewer({ study }: { study: QuizCase }) {
         </div>
       </div>
 
+      {/* Post-submission / Rounds Teaching Action Strip */}
+      {canRevealTeaching && teachingCallout ? (
+        <div className="lrn-teaching-bar">
+          <div className="lrn-teaching-actions">
+            {keySliceIndex !== undefined ? (
+              <button
+                className={`lrn-keyslice-btn ${isAtKeySlice ? 'active' : ''}`}
+                onClick={() => jumpToSlice(keySliceIndex)}
+                type="button"
+              >
+                ★ {text('Jump to Key Slice')} ({keySliceIndex + 1}/{totalSlices})
+              </button>
+            ) : null}
+            {secondarySliceIndex !== undefined ? (
+              <button
+                className={`lrn-keyslice-btn secondary ${isAtSecondarySlice ? 'active' : ''}`}
+                onClick={() => jumpToSlice(secondarySliceIndex)}
+                type="button"
+              >
+                ◆ {teachingCallout.secondarySliceLabel} ({secondarySliceIndex + 1}/{totalSlices})
+              </button>
+            ) : null}
+          </div>
+          <button
+            aria-expanded={showCallout}
+            className={`lrn-callout-toggle ${showCallout ? 'active' : ''}`}
+            onClick={() => setShowCallout((v) => !v)}
+            type="button"
+          >
+            {showCallout ? text('Hide Attending Callout') : text('Attending Teaching Callout')}
+          </button>
+        </div>
+      ) : null}
+
       <div
         className="lrn-image-canvas"
         role="region"
         aria-label={
           isStack
-            ? 'Cross-sectional stack: scroll mouse wheel to change slices, drag to pan'
-            : 'Medical image: zoom with controls, drag to pan'
+            ? text('Cross-sectional stack: scroll mouse wheel to change slices, drag to pan')
+            : text('Medical image: zoom with controls, drag to pan')
         }
         tabIndex={0}
         onWheel={(e) => {
@@ -284,7 +388,7 @@ export function RadiographViewer({ study }: { study: QuizCase }) {
           <img
             key={`${isStack ? asset.path : currentSrcBase}-${retry}`}
             src={imageSrc}
-            alt={`${study.title} — ${asset.label}${isStack ? ` (${sliceIndex + 1}/${totalSlices})` : ''}`}
+            alt={`${blindedTitle || study.title} — ${asset.label}${isStack ? ` (${sliceIndex + 1}/${totalSlices})` : ''}`}
             draggable={false}
             onLoad={() => {
               setLoaded(true);
@@ -302,11 +406,12 @@ export function RadiographViewer({ study }: { study: QuizCase }) {
 
         {/* DICOM-style corner HUD */}
         <span className="lrn-hud tl" aria-hidden="true">
-          {study.modality.toUpperCase()} · {asset?.seriesLabel || asset?.label}
+          {text(study.modality).toUpperCase()} · {caseLabel(asset?.seriesLabel || asset?.label || '')}
         </span>
         {isStack ? (
           <span className="lrn-hud tr" aria-hidden="true">
             IM {sliceIndex + 1}/{totalSlices}
+            {isAtKeySlice ? ` · ★ ${text('KEY')}` : ''}
           </span>
         ) : null}
         <span className="lrn-hud bl" aria-hidden="true">
@@ -314,10 +419,38 @@ export function RadiographViewer({ study }: { study: QuizCase }) {
         </span>
       </div>
 
+      {/* Toggleable Attending Teaching Callout Drawer */}
+      {canRevealTeaching && showCallout && teachingCallout ? (
+        <div className="lrn-callout-drawer" role="region" aria-label={text('Attending Teaching Callout')}>
+          <div className="lrn-callout-head">
+            <strong>
+              {text('Attending Teaching Callout')}
+              {teachingCallout.keySliceLabel ? ` · ${teachingCallout.keySliceLabel}` : ''}
+            </strong>
+            <button onClick={() => setShowCallout(false)} type="button">
+              {text('Hide')}
+            </button>
+          </div>
+          <ul>
+            {teachingCallout.keyFindings.map((finding) => (
+              <li key={finding}>{finding}</li>
+            ))}
+          </ul>
+          <p className="lrn-callout-pitfall">
+            <strong>{text('On-Call Pitfall')}:</strong> {teachingCallout.pitfall}
+          </p>
+          {teachingCallout.canadianPearl ? (
+            <p className="lrn-callout-pearl">
+              <strong>{text('Canadian Clinical Pearl')}:</strong> {teachingCallout.canadianPearl}
+            </p>
+          ) : null}
+        </div>
+      ) : null}
+
       {isStack ? (
         <div className="lrn-stack-bar">
           <button
-            aria-label="Previous slice"
+            aria-label={text('Previous slice')}
             disabled={sliceIndex <= 0}
             onClick={() => {
               setCinePlaying(false);
@@ -327,20 +460,30 @@ export function RadiographViewer({ study }: { study: QuizCase }) {
           >
             ◀
           </button>
-          <input
-            aria-label={text('Scroll through slices')}
-            className="lrn-slice-slider"
-            max={totalSlices - 1}
-            min={0}
-            onChange={(e) => {
-              setCinePlaying(false);
-              setSliceIndex(Number(e.target.value));
-            }}
-            type="range"
-            value={sliceIndex}
-          />
+          <div className="lrn-slider-wrap">
+            <input
+              aria-label={text('Scroll through slices')}
+              className="lrn-slice-slider"
+              max={totalSlices - 1}
+              min={0}
+              onChange={(e) => {
+                setCinePlaying(false);
+                setSliceIndex(Number(e.target.value));
+              }}
+              type="range"
+              value={sliceIndex}
+            />
+            {canRevealTeaching && keySliceIndex !== undefined ? (
+              <span
+                aria-hidden="true"
+                className="lrn-key-marker"
+                style={{ left: `${(keySliceIndex / Math.max(1, totalSlices - 1)) * 100}%` }}
+                title={teachingCallout?.keySliceLabel}
+              />
+            ) : null}
+          </div>
           <button
-            aria-label="Next slice"
+            aria-label={text('Next slice')}
             disabled={sliceIndex >= totalSlices - 1}
             onClick={() => {
               setCinePlaying(false);
@@ -366,7 +509,7 @@ export function RadiographViewer({ study }: { study: QuizCase }) {
               onClick={() => setView(i)}
               type="button"
             >
-              {a.label}
+              {caseLabel(a.label)}
             </button>
           ))}
         </div>

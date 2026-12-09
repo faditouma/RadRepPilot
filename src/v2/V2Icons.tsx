@@ -211,9 +211,9 @@ export function HeroWorkstationVisual() {
             loading="eager"
             src={HERO_RADIOGRAPH_URL}
           />
-          <span className="v2-hv-overlay tl" aria-hidden="true">PA CHEST</span>
-          <span className="v2-hv-overlay tr" aria-hidden="true">L</span>
-          <span className="v2-hv-overlay bl" aria-hidden="true">W/L · ZOOM 100%</span>
+          <span className="v2-hv-overlay tl" aria-hidden="true">{text('PA CHEST')}</span>
+          <span className="v2-hv-overlay tr" aria-hidden="true">{text('L')}</span>
+          <span className="v2-hv-overlay bl" aria-hidden="true">{text('W/L · ZOOM 100%')}</span>
         </div>
 
         <div className="v2-hv-steps">

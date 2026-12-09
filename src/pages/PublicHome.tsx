@@ -37,6 +37,10 @@ export function PublicHome() {
               {text('30-Second Imaging Selector')}
             </Link>
           </div>
+          <Link className="v2-hero-sublink" to="/cases?mode=night-float">
+            <ShieldCheckIcon size={14} />
+            <span>{text('Try the blinded 5-case Night-Float Call Simulator')} →</span>
+          </Link>
         </div>
 
         <HeroWorkstationVisual />
@@ -53,14 +57,14 @@ export function PublicHome() {
           <h2>{text('Case Studio')}</h2>
           <p>
             {text(
-              'Scroll real CT & MRI stacks, inspect ultrasound and on-call radiographs with PACS-style windowing, commit findings, and compare against attending reference reports.',
+              'Scroll real CT & MRI stacks, run a blinded 5-case Night-Float Call Simulator, inspect key slices with PACS windowing, and audit your draft report against attending review.',
             )}
           </p>
           <div className="v2-door-meta">
             <span>{text('35 Multi-modality cases')}</span>
-            <span>{text('Scrollable CT & MRI')}</span>
-            <span>{text('US & X-ray')}</span>
-            <span>{text('Visual cheat sheets')}</span>
+            <span>{text('Night-Float Simulator')}</span>
+            <span>{text('Rounds View')}</span>
+            <span>{text('Report Craft Coach')}</span>
           </div>
           <span className="v2-door-cta">{text('Start practicing cases →')}</span>
         </Link>
@@ -75,12 +79,13 @@ export function PublicHome() {
           <h2>{text('30-Second Imaging Selector')}</h2>
           <p>
             {text(
-              'Pick a clinical scenario, see first-line vs. avoid studies, and copy a crisp 2-line requisition.',
+              'Pick a clinical scenario, see first-line vs. avoid studies with ALARA radiation context and Canadian clinical pearls, and copy a crisp 2-line requisition.',
             )}
           </p>
           <div className="v2-door-meta">
             <span>{text('Evidence-based guidance')}</span>
             <span>{text('Radiation scale')}</span>
+            <span>{text('Canadian clinical pearls')}</span>
             <span>{text('2-line requisition')}</span>
           </div>
           <span className="v2-door-cta">{text('Find appropriate imaging →')}</span>

@@ -676,12 +676,113 @@ const frenchText: Record<string, string> = {
   'Jump directly into multi-modality case practice, browse visual protocol cheat sheets, or check imaging appropriateness without signing in. Feedback and case suggestions are always welcome at ':
     'Accédez directement aux cas multimodaux, aux fiches visuelles ou au sélecteur d’imagerie sans inscription. Vos commentaires et suggestions de cas sont toujours bienvenus à ',
   'Open Visual Guides': 'Ouvrir les guides visuels',
+  Introductory: 'Initiation',
   Beginner: 'Débutant',
   Intermediate: 'Intermédiaire',
   Advanced: 'Avancé',
   Clear: 'Effacer',
   'Copy sentence': 'Copier la phrase',
   'Unable to evaluate answers.': 'Impossible d’évaluer les réponses.',
+  'PA CHEST': 'THORAX PA',
+  L: 'G',
+  'W/L · ZOOM 100%': 'F/N · ZOOM 100 %',
+  'Radiology report': 'Rapport radiologique',
+  'Calculator sentence': 'Phrase de calculateur',
+  'Night-Float Call Simulator': 'Simulateur de garde de nuit',
+  'Try the blinded 5-case Night-Float Call Simulator': 'Essayer le simulateur de garde de nuit à l’aveugle (5 cas)',
+  'Night-Float Simulator': 'Simulateur de garde',
+  'Rounds View': 'Mode présentation',
+  'Exit Rounds View': 'Quitter la présentation',
+  'Demo / Rounds View': 'Mode présentation / tournée',
+  'Rounds View controls': 'Contrôles du mode présentation',
+  'Report Craft Coach': 'Coach de rédaction',
+  'Canadian clinical pearls': 'Perles cliniques canadiennes',
+  'Canadian Clinical Pearl': 'Perle clinique canadienne',
+  'Scroll real CT & MRI stacks, run a blinded 5-case Night-Float Call Simulator, inspect key slices with PACS windowing, and audit your draft report against attending review.':
+    'Défilez de vraies séries TDM et IRM, complétez un simulateur de garde de nuit à l’aveugle (5 cas), examinez les coupes clés et comparez votre rapport à la révision du patron.',
+  'Pick a clinical scenario, see first-line vs. avoid studies with ALARA radiation context and Canadian clinical pearls, and copy a crisp 2-line requisition.':
+    'Choisissez un scénario clinique, comparez examens de première intention et examens à éviter avec repères ALARA et perles canadiennes, puis copiez une requête en 2 lignes.',
+  'RadRepPilot connects evidence-based imaging ordering with active-recall image interpretation, blinded night-float simulation, screenshot-ready visual protocols, and structured reporting — with no login, no patient identifiers, and transparent clinical provenance.':
+    'RadRepPilot relie la prescription d’imagerie fondée sur les preuves à l’interprétation active, à la simulation de garde de nuit à l’aveugle, aux protocoles visuels et à la rédaction structurée — sans connexion, sans identifiant patient et avec provenance clinique transparente.',
+  'Educational Philosophy & Clinical Safety Design': 'Philosophie éducative et conception sécuritaire',
+  'Every appropriateness recommendation, scoring calculator, reporting template, and communication audit runs on explicit deterministic rules rather than generative AI — eliminating hallucinated measurements or invented clinical advice while keeping official reference sources one click away.':
+    'Chaque recommandation de pertinence, calculateur, modèle de rapport et audit de communication repose sur des règles déterministes explicites plutôt que sur l’IA générative — éliminant les mesures hallucinées ou conseils inventés tout en gardant les sources officielles à portée de clic.',
+  '2. Active-Recall & Night-Float Discipline': '2. Rappel actif et rigueur de garde de nuit',
+  'Scroll real CT and MRI stacks, commit structured findings before reveal, and test blinded on-call sensitivity, specificity on true-normal controls, and satisfaction-of-search vigilance before comparing side-by-side with attending drafts.':
+    'Défilez de vraies séries TDM et IRM, consignez vos constatations avant la révélation et testez à l’aveugle votre sensibilité de garde, votre spécificité sur témoins normaux et votre vigilance contre la satisfaction de recherche avant la comparaison avec le patron.',
+  '3. CanMEDS-Aligned Clinical Craft': '3. Compétences cliniques alignées sur CanMEDS',
+  'Designed around core residency competencies: Medical Expert (systematic search & key slices), Communicator (actionable impressions & closed-loop STAT wording), Health Advocate (ALARA radiation stewardship & Choosing Wisely), and Scholar (visual teaching sheets & open references).':
+    'Conçu autour des rôles CanMEDS : Expert médical (lecture systématique et coupes clés), Communicateur (conclusions exploitables et alertes STAT en boucle fermée), Promoteur de la santé (principe ALARA et Choisir avec soin) et Érudit (fiches visuelles et références ouvertes).',
+  '4. Zero PHI, Open Licensing & Privacy': '4. Zéro RPS, licences ouvertes et confidentialité',
+  'No user accounts, no remote database, and zero patient-identifying information. Drafts and shift progress stay strictly in the local browser, and every teaching image carries verified open-license provenance (CC0 / CC BY / CC BY-SA) revealed after submission.':
+    'Aucun compte utilisateur, aucune base de données distante et aucun renseignement personnel sur la santé. Brouillons et progression restent dans le navigateur local, et chaque image porte une licence ouverte vérifiée (CC0 / CC BY / CC BY-SA) révélée après soumission.',
+  'CanMEDS Residency Alignment': 'Alignement CanMEDS en résidence',
+  'CanMEDS Framework in Daily Practice': 'Le référentiel CanMEDS en pratique quotidienne',
+  'Medical Expert': 'Expert médical',
+  'Multi-modality active recall, key-slice confirmation, and satisfaction-of-search checks.':
+    'Rappel actif multimodal, validation sur coupe clé et prévention de la satisfaction de recherche.',
+  Communicator: 'Communicateur',
+  'Actionable impressions, pertinent negatives, zero defensive hedging, and closed-loop STAT alerts.':
+    'Conclusions exploitables, négatifs pertinents, zéro réserve défensive et alertes STAT en boucle fermée.',
+  'Health Advocate': 'Promoteur de la santé',
+  'ALARA radiation stewardship, Canadian decision rules (CCHR / CCR), and high-value imaging selection.':
+    'Gestion ALARA de l’irradiation, règles cliniques canadiennes (CCHR / CCR) et pertinence d’imagerie.',
+  Scholar: 'Érudit',
+  'Bilingual EN/FR visual clinical guides, Rounds View teaching mode, and transparent ACR/CAR references.':
+    'Guides cliniques visuels bilingues FR/EN, mode présentation pour tournées et références ACR/CAR transparentes.',
+  'Jump directly into multi-modality case practice, try the blinded 5-case Night-Float Call Simulator, browse visual protocol cheat sheets, or check imaging appropriateness without signing in. Feedback and case suggestions are always welcome at ':
+    'Accédez directement aux cas multimodaux, essayez le simulateur de garde de nuit à l’aveugle (5 cas), parcourez les guides visuels ou vérifiez la pertinence d’imagerie sans inscription. Vos commentaires et suggestions sont toujours bienvenus à ',
+  'Imaging appropriateness pathways in RadRepPilot are internally validated against publicly available American College of Radiology (ACR) Appropriateness Criteria® reference tables and aligned with Canadian Association of Radiologists (CAR) referral, critical-communication, and radiation-stewardship standards. Clinicians should always verify final ordering decisions against official guidelines and local institutional protocols.':
+    'Les parcours de pertinence d’imagerie de RadRepPilot sont validés à l’interne selon les tableaux publics des ACR Appropriateness Criteria® et alignés sur les normes de l’Association canadienne des radiologistes (CAR) en matière de prescription, de résultats critiques et de radioprotection. Les cliniciens doivent toujours vérifier leurs décisions selon les lignes directrices officielles et protocoles locaux.',
+  'Open-license teaching images and scrollable CT/MRI stacks in Case Studio are sourced from Wikimedia Commons contributors (including Hellerhoff, Mikael Häggström, M.D., Cerevisae, Dr. George Jallo, J. Heuser, Drahreg01, Bill Rhodes, and Moustafa A. Mansour) under CC0, Public Domain, CC BY, and CC BY-SA licenses, with individual attribution displayed after case submission.':
+    'Les images éducatives et séries TDM/IRM défilables du Studio de cas proviennent de contributeurs Wikimedia Commons (dont Hellerhoff, Mikael Häggström, M.D., Cerevisae, Dr George Jallo, J. Heuser, Drahreg01, Bill Rhodes et Moustafa A. Mansour) sous licences CC0, domaine public, CC BY et CC BY-SA, avec attribution individuelle affichée après soumission.',
+  'Case Studio mode': 'Mode du Studio de cas',
+  'Case Library': 'Bibliothèque de cas',
+  Prev: 'Préc.',
+  Next: 'Suiv.',
+  'Hide Teaching Key': 'Masquer les points clés',
+  'Reveal Teaching Key': 'Révéler les points clés',
+  'Blinded On-Call Worklist · 5 Mixed Cases': 'Liste de garde à l’aveugle · 5 cas mixtes',
+  'Diagnosis labels are blinded. Mixes can’t-miss emergencies, true-normal controls, and a satisfaction-of-search trap to evaluate real on-call judgment.':
+    'Les titres diagnostiques sont masqués. Combine urgences critiques, témoins normaux et piège de satisfaction de recherche pour évaluer le jugement réel de garde.',
+  Signed: 'Signé',
+  'Reset Shift': 'Réinitialiser la garde',
+  'Can’t-Miss Sensitivity': 'Sensibilité aux urgences',
+  'Critical emergencies caught on blinded read': 'Urgences critiques repérées à l’aveugle',
+  'Specificity / No-Overcall': 'Spécificité / Zéro sur-appel',
+  'True-normal controls called normal cleanly': 'Témoins normaux conclus normaux sans sur-appel',
+  'Satisfaction-of-Search Catch': 'Satisfaction de recherche',
+  'Caught (1/1)': 'Repéré (1/1)',
+  'Missed (0/1)': 'Manqué (0/1)',
+  Pending: 'En attente',
+  'Shift Debrief': 'Débriefing de garde',
+  'Shift Status': 'État de la garde',
+  'Blinded Night-Float worklist': 'Liste de garde de nuit à l’aveugle',
+  '2-view radiograph': 'Radiographie 2 incidences',
+  'Blinded On-Call Order': 'Requête de garde à l’aveugle',
+  'Diagnosis blinded until signed': 'Diagnostic masqué jusqu’à signature',
+  'Update Signed Read': 'Mettre à jour la lecture signée',
+  'Sign Blinded Read & Reveal Attending Review': 'Signer la lecture à l’aveugle et révéler la révision',
+  'Jump to Key Slice': 'Aller à la coupe clé',
+  'Next Blinded Case': 'Cas à l’aveugle suivant',
+  'Report Craft & Communication Coach': 'Coach de rédaction et communication',
+  'Deterministic Communication Audit': 'Audit déterministe de communication',
+  'criteria met': 'critères satisfaits',
+  Pass: 'Conforme',
+  Refine: 'À préciser',
+  'N/A': 'S.O.',
+  'Zoom out': 'Zoom arrière',
+  'Zoom in': 'Zoom avant',
+  'Hide Attending Callout': 'Masquer les notes du patron',
+  'Attending Teaching Callout': 'Notes d’enseignement du patron',
+  'Cross-sectional stack: scroll mouse wheel to change slices, drag to pan':
+    'Série en coupes : faites défiler la molette pour changer de coupe, glissez pour déplacer',
+  'Medical image: zoom with controls, drag to pan':
+    'Image médicale : zoomez avec les boutons, glissez pour déplacer',
+  KEY: 'CLÉ',
+  'On-Call Pitfall': 'Piège de garde',
+  'Previous slice': 'Coupe précédente',
+  'Next slice': 'Coupe suivante',
 };
 
 export function translateInterfaceText(english: string, language: InterfaceLanguage): string {

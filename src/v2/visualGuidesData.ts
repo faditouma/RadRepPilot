@@ -279,6 +279,7 @@ export const visualGuides: VisualGuide[] = [
     modalityBadge: 'CT · GI ACUTE',
     accent: 'amber',
     diagramKind: 'diverticulitis-pancreatitis',
+    illustrationSrc: './guides/diverticulitis-pancreatitis-ct.jpg',
     takeaway: 'Spot tiny extraluminal air bubbles in diverticulitis and use strict 4-week Revised Atlanta terms in pancreatitis.',
     protocolSteps: [
       { step: '1. Acute Diverticulitis Audit', detail: 'Identify thickened colonic wall + diverticula + disproportionate fat stranding.' },
@@ -387,6 +388,7 @@ export const visualGuides: VisualGuide[] = [
     modalityBadge: 'X-RAY · ON-CALL',
     accent: 'blue',
     diagramKind: 'cxr-landmarks',
+    illustrationSrc: './guides/cxr-emergencies-lines.jpg',
     takeaway: 'Sweep apices/costophrenic sulci for hidden supine pneumothorax, check under the right diaphragm, and verify every tube tip in cm.',
     protocolSteps: [
       { step: '1. Check Lines & Tubes First', detail: 'ETT 3–5 cm above carina; CVC/PICC at cavoatrial junction; NGT course & tip below diaphragm.' },
@@ -460,6 +462,7 @@ export const visualGuides: VisualGuide[] = [
     modalityBadge: 'MRI / XR · MSK',
     accent: 'indigo',
     diagramKind: 'msk-meniscus-hip',
+    illustrationSrc: './guides/msk-knee-fracture-checklist.jpg',
     takeaway: 'Check "Double PCL" on knee MRI, get hip MRI if X-ray is negative with weight-bearing pain, and never "whoops" excise a >5 cm mass.',
     protocolSteps: [
       { step: '1. Knee Bucket-Handle Audit', detail: 'Look on sagittal for absent bow-tie sign + "Double PCL" (or flipped anterior horn); confirm coronal notch fragment.' },
